@@ -1,0 +1,81 @@
+# DEMO DATA — illustrative prices for development/testing only. NOT current store prices.
+ingredient,name,package_qty,biedronka,lidl,kaufland
+oats,Płatki owsiane górskie 500 g,500,3.49,3.29,3.69
+milk,Mleko UHT 2% 1 l,1000,3.59,3.49,3.79
+soy_drink,Napój sojowy 1 l,1000,6.99,5.99,7.49
+apple,Jabłka (szt.),1,0.79,0.75,0.85
+banana,Banany (szt.),1,0.89,0.85,0.95
+cinnamon,Cynamon mielony 15 g,15,2.29,1.99,2.49
+honey,Miód wielokwiatowy 400 g,400,16.99,14.99,17.99
+eggs,Jaja z wolnego wybiegu M 10 szt.,10,11.99,11.49,12.49
+butter,Masło ekstra 200 g,200,7.49,6.99,7.99
+chives,Szczypiorek pęczek 50 g,50,1.99,1.89,2.29
+bread,Chleb pszenno-żytni krojony 500 g,500,4.49,4.29,4.99
+twarog,Twaróg półtłusty 250 g,250,3.99,3.79,4.29
+radish,Rzodkiewka pęczek 200 g,200,2.49,2.29,2.69
+sour_cream,Śmietana 18% 200 g,200,2.99,2.79,3.19
+bell_pepper,Papryka czerwona (szt.),1,2.49,2.39,2.79
+tomato,Pomidory (szt.),1,1.19,1.09,1.29
+onion,Cebula (szt.),1,0.39,0.35,0.45
+oil,Olej rzepakowy 1 l,1000,8.99,8.49,9.49
+olive_oil,Oliwa z oliwek extra virgin 500 ml,500,24.99,22.99,26.99
+yogurt,Jogurt naturalny 400 g,400,2.99,2.69,3.19
+peanut_butter,Masło orzechowe 350 g,350,9.99,8.99,10.99
+avocado,Awokado (szt.),1,4.99,4.49,5.49
+lemon,Cytryny (szt.),1,1.29,1.19,1.39
+flour,Mąka pszenna typ 450 1 kg,1000,3.29,2.99,3.49
+sugar,Cukier biały 1 kg,1000,3.99,3.79,4.19
+millet,Kasza jaglana 400 g,400,4.49,3.99,4.79
+tofu,Tofu naturalne 180 g,180,5.49,4.99,
+turmeric,Kurkuma mielona 20 g,20,2.49,2.29,2.69
+chicken_legs,Udka z kurczaka 1 kg,1000,13.99,12.99,14.49
+chicken_breast,Filet z piersi kurczaka 500 g,500,14.99,13.99,15.49
+carrot,Marchew 1 kg,1000,2.99,2.79,3.29
+parsley_root,Pietruszka korzeń 250 g,250,2.99,2.79,3.19
+celeriac,Seler korzeniowy (ok. 500 g),500,2.99,2.89,3.29
+leek,Por (ok. 250 g),250,2.49,2.29,2.79
+egg_noodles,Makaron nitki jajeczne 250 g,250,3.99,3.79,4.29
+pasta,Makaron spaghetti 500 g,500,3.99,3.49,4.29
+rice,Ryż biały długoziarnisty 1 kg,1000,5.99,5.49,6.49
+canned_tomatoes,Pomidory krojone 400 g,400,2.99,2.79,3.19
+tomato_paste,Koncentrat pomidorowy 30% 200 g,200,3.49,3.19,3.69
+curry_powder,Curry przyprawa 20 g,20,2.49,2.29,2.79
+coconut_milk,Mleczko kokosowe 400 ml,400,6.99,5.99,7.49
+mince_pork_beef,Mięso mielone wieprzowo-wołowe 500 g,500,12.99,11.99,13.49
+garlic,Czosnek (główka ok. 50 g),50,1.49,1.39,1.59
+pork_shoulder,Łopatka wieprzowa bez kości 1 kg,1000,19.99,18.99,20.99
+paprika_powder,Papryka słodka mielona 20 g,20,2.29,1.99,2.49
+buckwheat,Kasza gryczana prażona 400 g,400,4.99,4.49,5.29
+potatoes,Ziemniaki 2 kg,2000,5.99,5.49,6.49
+cucumber,Ogórek zielony (ok. 300 g),300,2.49,2.29,2.79
+dill,Koperek pęczek 50 g,50,1.99,1.89,2.19
+salmon,Łosoś filet ze skórą 250 g,250,17.99,16.99,18.99
+broccoli,Brokuł (ok. 500 g),500,4.99,4.49,5.29
+pollock,Mintaj filet mrożony 1 kg,1000,24.99,22.99,26.99
+sausage,Kiełbasa podwawelska 500 g,500,12.99,11.99,13.49
+zucchini,Cukinia (ok. 400 g),400,3.49,3.29,3.79
+pickled_cucumbers,Ogórki kiszone 850 g,850,6.49,5.99,6.99
+pearl_barley,Kasza jęczmienna pęczak 400 g,400,2.99,2.69,3.19
+spinach_frozen,Szpinak rozdrobniony mrożony 450 g,450,4.49,3.99,4.79
+hard_cheese,Ser gouda plastry 300 g,300,9.99,8.99,10.49
+red_beans_canned,Fasola czerwona 400 g,400,3.29,2.99,3.49
+corn_canned,Kukurydza konserwowa 340 g,340,3.49,3.29,3.79
+chickpeas_canned,Ciecierzyca konserwowa 400 g,400,3.49,3.19,3.79
+red_lentils,Soczewica czerwona 400 g,400,5.99,5.49,6.29
+mushrooms,Pieczarki 500 g,500,5.99,5.49,6.49
+breadcrumbs,Bułka tarta 450 g,450,2.99,2.79,3.19
+stirfry_veg_frozen,Mieszanka chińska mrożona 450 g,450,5.99,5.49,6.29
+soy_sauce,Sos sojowy 150 ml,150,4.99,4.49,5.29
+tortilla,Tortille pszenne 25 cm 4 szt.,4,6.99,5.99,7.49
+lettuce,Sałata lodowa (ok. 400 g),400,3.99,3.79,4.29
+feta,Ser sałatkowy typu feta 200 g,200,5.99,5.49,6.29
+olives,Oliwki czarne bez pestek 150 g (masa po odsączeniu),150,5.49,4.99,5.99
+tuna_canned,Tuńczyk w sosie własnym 170 g,170,6.99,6.49,7.49
+white_beans_canned,Fasola biała konserwowa 400 g,400,3.29,2.99,3.49
+salt,Sól warzona jodowana 1 kg,1000,1.99,1.79,2.19
+black_pepper,Pieprz czarny mielony 20 g,20,2.49,2.29,2.69
+parsley_leaves,Natka pietruszki pęczek 50 g,50,1.99,1.89,2.19
+frozen_berries,Owoce leśne mrożone 450 g,450,8.99,7.99,9.49
+cottage_cheese,Serek wiejski 200 g,200,2.99,2.79,3.19
+walnuts,Orzechy włoskie 200 g,200,9.99,8.99,10.99
+marjoram,Majeranek 8 g,8,1.99,1.79,2.19

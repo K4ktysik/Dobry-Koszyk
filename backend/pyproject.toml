@@ -1,0 +1,39 @@
+[project]
+name = "dobry-koszyk-backend"
+version = "0.1.0"
+description = "Dobry Koszyk — meal & grocery planner backend (FastAPI)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.165,<0.200",
+  "uvicorn[standard]>=0.55",
+  "sqlalchemy>=2.1,<2.2",
+  "alembic>=1.20",
+  "psycopg[binary]>=3.3",
+  "pydantic>=2.14",
+  "pydantic-settings>=2.16",
+  "pyjwt>=2.15",
+  "argon2-cffi>=25.1",
+  "httpx>=0.29",
+  "ortools>=9.15",
+  "apscheduler>=3.11,<4",
+  "python-multipart>=0.0.20",
+  "email-validator>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_imports.py" = ["E501"]  # CSV fixture lines

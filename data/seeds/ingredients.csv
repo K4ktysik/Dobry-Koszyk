@@ -1,0 +1,80 @@
+code,category,unit,g_per_unit,kcal,protein,fat,carbs,fiber,flags,allergens,storage,shelf_days,pl,en,ru,aliases
+oats,grains,g,,379,13.2,6.5,67.7,10.1,,gluten,cupboard,365,Płatki owsiane,Rolled oats,Овсяные хлопья,pl:owsianka;pl:płatki górskie;en:oatmeal;ru:геркулес
+milk,dairy,ml,1.03,50,3.3,2,4.8,0,dl,milk,fridge,5,Mleko 2%,Milk 2%,Молоко 2%,en:milk;ru:молоко
+soy_drink,dairy_alt,ml,1.0,39,3.3,1.8,2.5,0.5,,soy,fridge,5,Napój sojowy,Soy drink,Соевый напиток,pl:mleko sojowe;en:soy milk;ru:соевое молоко
+apple,fruit,pcs,180,52,0.3,0.2,13.8,2.4,,,fridge,21,Jabłko,Apple,Яблоко,pl:jabłka;en:apples;ru:яблоки
+banana,fruit,pcs,120,89,1.1,0.3,22.8,2.6,,,cupboard,5,Banan,Banana,Банан,pl:banany;en:bananas;ru:бананы
+cinnamon,spices,g,,247,4,1.2,81,53,,,cupboard,730,Cynamon,Cinnamon,Корица,
+honey,sweets,g,,304,0.3,0,82.4,0.2,h,,cupboard,730,Miód,Honey,Мёд,
+eggs,dairy,pcs,50,143,12.6,9.5,0.7,0,e,eggs,fridge,21,Jajka,Eggs,Яйца,pl:jaja;pl:jajko;en:egg;ru:яйцо
+butter,dairy,g,,717,0.9,81,0.1,0,dl,milk,fridge,30,Masło,Butter,Сливочное масло,pl:masło ekstra;ru:масло сливочное
+chives,vegetables,g,,30,3.3,0.7,4.4,2.5,,,fridge,5,Szczypiorek,Chives,Зелёный лук,pl:szczypior;ru:лук зелёный
+bread,bakery,g,,250,8.5,2.5,48,5,,gluten;~sesame;~milk;~eggs;~soy,cupboard,4,Chleb,Bread,Хлеб,pl:chleb pszenno-żytni;pl:pieczywo;ru:хлеб
+twarog,dairy,g,,133,18.7,4.7,3.7,0,dl,milk,fridge,7,Twaróg półtłusty,Curd cheese,Творог,pl:twarożek;en:quark;en:cottage curd;ru:творог полужирный
+radish,vegetables,g,,16,0.7,0.1,3.4,1.6,,,fridge,5,Rzodkiewka,Radish,Редис,pl:rzodkiewki;ru:редиска
+sour_cream,dairy,g,,184,2.5,18,3.6,0,dl,milk,fridge,10,Śmietana 18%,Sour cream 18%,Сметана 18%,pl:śmietana;en:cream;ru:сметана
+bell_pepper,vegetables,pcs,200,31,1,0.3,6,2.1,,,fridge,7,Papryka czerwona,Red bell pepper,Красный перец,pl:papryka;en:pepper;ru:болгарский перец
+tomato,vegetables,pcs,150,18,0.9,0.2,3.9,1.2,,,cupboard,5,Pomidor,Tomato,Помидор,pl:pomidory;en:tomatoes;ru:помидоры;ru:томат
+onion,vegetables,pcs,110,40,1.1,0.1,9.3,1.7,,,cupboard,30,Cebula,Onion,Лук репчатый,pl:cebula żółta;en:onions;ru:лук
+oil,oils,ml,0.92,884,0,100,0,0,,,cupboard,365,Olej rzepakowy,Rapeseed oil,Рапсовое масло,pl:olej;en:vegetable oil;en:oil;ru:растительное масло
+olive_oil,oils,ml,0.91,884,0,100,0,0,,,cupboard,540,Oliwa z oliwek,Olive oil,Оливковое масло,pl:oliwa
+yogurt,dairy,g,,61,4.3,2,6.2,0,dl,milk,fridge,10,Jogurt naturalny,Natural yogurt,Натуральный йогурт,pl:jogurt;en:yoghurt;ru:йогурт
+peanut_butter,spreads,g,,588,25,50,20,6,,peanuts,cupboard,180,Masło orzechowe,Peanut butter,Арахисовая паста,
+avocado,fruit,pcs,140,160,2,14.7,8.5,6.7,,,cupboard,4,Awokado,Avocado,Авокадо,
+lemon,fruit,pcs,100,29,1.1,0.3,9.3,2.8,,,fridge,21,Cytryna,Lemon,Лимон,pl:cytryny;ru:лимоны
+flour,grains,g,,364,10.3,1,76.3,2.7,,gluten,cupboard,365,Mąka pszenna,Wheat flour,Пшеничная мука,pl:mąka;en:flour;ru:мука
+sugar,sweets,g,,400,0,0,100,0,,,cupboard,1000,Cukier,Sugar,Сахар,
+millet,grains,g,,378,11,4.2,73,8.5,,~gluten,cupboard,365,Kasza jaglana,Millet,Пшено,pl:jaglanka;ru:пшённая крупа
+tofu,protein_plant,g,,121,12,7,2,1,,soy,fridge,7,Tofu naturalne,Tofu,Тофу,
+turmeric,spices,g,,312,9.7,3.3,67,22.7,,,cupboard,730,Kurkuma,Turmeric,Куркума,
+chicken_legs,meat,g,,187,18,12.5,0,0,m,,fridge,2,Udka z kurczaka,Chicken legs,Куриные окорочка,pl:ćwiartka z kurczaka;pl:udziec kurczaka;en:chicken thighs;ru:курица;ru:окорочка
+chicken_breast,meat,g,,120,22.5,2.6,0,0,m,,fridge,2,Filet z piersi kurczaka,Chicken breast fillet,Куриное филе,pl:pierś z kurczaka;pl:kurczak;en:chicken;ru:курица;ru:куриная грудка
+carrot,vegetables,g,,41,0.9,0.2,9.6,2.8,,,fridge,21,Marchew,Carrot,Морковь,pl:marchewka;en:carrots;ru:морковка
+parsley_root,vegetables,g,,55,2.3,0.6,12,4.3,,,fridge,21,Pietruszka (korzeń),Parsley root,Корень петрушки,pl:pietruszka
+celeriac,vegetables,g,,42,1.5,0.3,9.2,1.8,,celery,fridge,30,Seler korzeniowy,Celeriac,Корень сельдерея,pl:seler;en:celery root;ru:сельдерей
+leek,vegetables,g,,61,1.5,0.3,14.2,1.8,,,fridge,14,Por,Leek,Лук-порей,ru:порей
+egg_noodles,grains,g,,384,14,4.4,71,3.3,e,gluten;eggs,cupboard,365,Makaron nitki,Egg noodles,Яичная лапша,pl:nitki;pl:makaron do rosołu;ru:лапша
+pasta,grains,g,,371,13,1.5,75,3.2,,gluten;~eggs,cupboard,730,Makaron pszenny,Wheat pasta,Макароны,pl:spaghetti;pl:penne;pl:makaron;en:spaghetti;ru:паста;ru:спагетти
+rice,grains,g,,360,6.7,0.6,79,1.3,,,cupboard,730,Ryż biały,White rice,Белый рис,pl:ryż;en:rice;ru:рис
+canned_tomatoes,canned,g,,21,1,0.2,4,1,,,cupboard,730,Pomidory krojone (puszka),Chopped tomatoes (tin),Консервированные томаты,pl:pomidory w puszce;pl:pomidory krojone;en:canned tomatoes;ru:томаты в собственном соку
+tomato_paste,canned,g,,82,4.3,0.5,18.9,4.1,,,cupboard,365,Koncentrat pomidorowy,Tomato paste,Томатная паста,pl:przecier pomidorowy
+curry_powder,spices,g,,325,14,14,58,53,,~mustard;~celery,cupboard,730,Curry (przyprawa),Curry powder,Карри,
+coconut_milk,canned,ml,1.0,197,2.2,21,2.8,0,,,cupboard,730,Mleczko kokosowe,Coconut milk,Кокосовое молоко,
+mince_pork_beef,meat,g,,263,17,21.5,0,0,m,,fridge,1,Mięso mielone wieprzowo-wołowe,Pork and beef mince,Фарш свино-говяжий,pl:mielone;en:minced meat;ru:фарш
+garlic,vegetables,g,,149,6.4,0.5,33,2.1,,,cupboard,60,Czosnek,Garlic,Чеснок,
+pork_shoulder,meat,g,,213,17,16,0,0,m,,fridge,2,Łopatka wieprzowa,Pork shoulder,Свиная лопатка,pl:wieprzowina;en:pork;ru:свинина
+paprika_powder,spices,g,,282,14,13,54,35,,,cupboard,730,Papryka słodka mielona,Sweet paprika,Молотая паприка,
+buckwheat,grains,g,,343,13.3,3.4,71.5,10,,~gluten,cupboard,365,Kasza gryczana,Buckwheat groats,Гречка,ru:гречневая крупа
+potatoes,vegetables,g,,77,2,0.1,17.5,2.2,,,cupboard,30,Ziemniaki,Potatoes,Картофель,pl:kartofle;en:potato;ru:картошка
+cucumber,vegetables,g,,15,0.7,0.1,3.6,0.5,,,fridge,7,Ogórek,Cucumber,Огурец,pl:ogórek zielony;ru:огурцы
+dill,vegetables,g,,43,3.5,1.1,7,2.1,,,fridge,5,Koperek,Dill,Укроп,pl:koper
+salmon,fish,g,,208,20,13,0,0,f,fish,fridge,2,Łosoś (filet),Salmon fillet,Лосось,pl:łosoś;ru:сёмга
+broccoli,vegetables,g,,34,2.8,0.4,6.6,2.6,,,fridge,5,Brokuł,Broccoli,Брокколи,pl:brokuły
+pollock,fish,g,,73,16,0.8,0,0,f,fish,freezer,180,Mintaj (filet mrożony),Pollock fillet (frozen),Минтай (филе),pl:mintaj;pl:ryba;en:fish;ru:рыба
+sausage,meat,g,,240,15,20,1,0,m,~mustard;~celery;~soy;~milk,fridge,10,Kiełbasa,Sausage,Колбаса,pl:kiełbasa podwawelska;ru:колбаса
+zucchini,vegetables,g,,17,1.2,0.3,3.1,1,,,fridge,7,Cukinia,Zucchini,Кабачок,pl:kabaczek;en:courgette;ru:цукини
+pickled_cucumbers,canned,g,,12,0.6,0.2,1.7,1.2,,~mustard,cupboard,365,Ogórki kiszone,Pickled cucumbers,Квашеные огурцы,pl:ogórki;ru:солёные огурцы
+pearl_barley,grains,g,,352,9.9,1.2,74,15.6,,gluten,cupboard,365,Kasza jęczmienna (pęczak),Pearl barley,Перловка,ru:перловая крупа
+spinach_frozen,frozen,g,,23,2.9,0.4,3.6,2.2,,,freezer,365,Szpinak mrożony,Frozen spinach,Шпинат замороженный,pl:szpinak;en:spinach;ru:шпинат
+hard_cheese,dairy,g,,356,24.9,27.4,2.2,0,dl,milk,fridge,21,Ser żółty (gouda),Gouda cheese,Сыр гауда,pl:ser gouda;pl:ser;en:cheese;ru:сыр
+red_beans_canned,canned,g,,95,6.5,0.5,13,6,,,cupboard,730,Fasola czerwona (puszka),Red kidney beans (tin),Красная фасоль (консервы),pl:fasola czerwona;en:kidney beans;ru:фасоль
+corn_canned,canned,g,,82,2.5,1.2,15,2.5,,,cupboard,730,Kukurydza (puszka),Sweet corn (tin),Кукуруза (консервы),pl:kukurydza;en:corn;ru:кукуруза
+chickpeas_canned,canned,g,,115,6.5,2,16,5.5,,,cupboard,730,Ciecierzyca (puszka),Chickpeas (tin),Нут (консервы),pl:ciecierzyca;en:chickpeas;ru:нут
+red_lentils,grains,g,,358,24,1.5,63,11,,~gluten,cupboard,365,Soczewica czerwona,Red lentils,Красная чечевица,pl:soczewica;ru:чечевица
+mushrooms,vegetables,g,,22,3.1,0.3,3.3,1,,,fridge,4,Pieczarki,Mushrooms,Шампиньоны,pl:grzyby;en:champignons;ru:грибы
+breadcrumbs,bakery,g,,395,13,5,72,4.5,,gluten;~eggs;~milk;~sesame,cupboard,180,Bułka tarta,Breadcrumbs,Панировочные сухари,
+stirfry_veg_frozen,frozen,g,,35,1.8,0.3,5,2.5,,~celery;~soy,freezer,365,Mieszanka warzyw chińska (mrożona),Stir-fry vegetable mix (frozen),Овощная смесь по-китайски,pl:warzywa na patelnię;ru:овощная смесь
+soy_sauce,sauces,ml,1.1,53,8,0.6,4.9,0.8,,soy;gluten,cupboard,730,Sos sojowy,Soy sauce,Соевый соус,
+tortilla,bakery,pcs,62,310,8.5,7.5,51,3,,gluten;~milk;~soy;~sesame,cupboard,30,Tortilla pszenna,Wheat tortilla,Пшеничная тортилья,pl:placki tortilla;ru:лаваш
+lettuce,vegetables,g,,15,1.4,0.2,2.9,1.3,,,fridge,5,Sałata,Lettuce,Салат латук,pl:sałata lodowa;pl:sałata masłowa;ru:салат
+feta,dairy,g,,264,14,21,4,0,dl,milk,fridge,14,Ser sałatkowy typu feta,Feta-style cheese,Сыр фета,pl:feta;ru:фета;ru:брынза
+olives,canned,g,,115,0.8,10.7,6,3.2,,,cupboard,365,Oliwki czarne,Black olives,Чёрные маслины,pl:oliwki;en:olives;ru:маслины;ru:оливки
+tuna_canned,fish,g,,90,20,1,0,0,f,fish,cupboard,1000,Tuńczyk w sosie własnym,Tuna in brine,Тунец консервированный,pl:tuńczyk;en:tuna;ru:тунец
+white_beans_canned,canned,g,,90,6,0.4,12,5,,,cupboard,730,Fasola biała (puszka),White beans (tin),Белая фасоль (консервы),pl:fasola biała;pl:fasola;ru:фасоль белая
+salt,spices,g,,0,0,0,0,0,,,cupboard,3650,Sól,Salt,Соль,
+black_pepper,spices,g,,251,10.4,3.3,64,25,,,cupboard,730,Pieprz czarny mielony,Ground black pepper,Чёрный перец молотый,pl:pieprz;en:pepper;ru:перец
+parsley_leaves,vegetables,g,,36,3,0.8,6.3,3.3,,,fridge,5,Natka pietruszki,Parsley,Петрушка (зелень),pl:natka;ru:зелень петрушки
+frozen_berries,frozen,g,,50,0.9,0.4,10,4,,,freezer,365,Owoce leśne mrożone,Frozen forest berries,Замороженные лесные ягоды,pl:owoce mrożone;en:berries;ru:ягоды
+cottage_cheese,dairy,g,,97,11,4.5,2,0,dl,milk,fridge,7,Serek wiejski,Cottage cheese,Зернёный творог,pl:serek ziarnisty;ru:творог зернёный
+walnuts,nuts,g,,654,15,65,14,6.7,,nuts,cupboard,180,Orzechy włoskie,Walnuts,Грецкие орехи,pl:orzechy;en:nuts;ru:орехи
+marjoram,spices,g,,271,12.7,7,60.6,40.3,,,cupboard,730,Majeranek,Marjoram,Майоран,
