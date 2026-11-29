@@ -1,0 +1,1039 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get continueLabel => 'Далее';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get skip => 'Пропустить';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get done => 'Готово';
+
+  @override
+  String get add => 'Добавить';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get search => 'Поиск';
+
+  @override
+  String get loading => 'Загрузка…';
+
+  @override
+  String get errorGeneric => 'Что-то пошло не так.';
+
+  @override
+  String get errorNetwork => 'Нет связи с сервером.';
+
+  @override
+  String get offlineBanner => 'Офлайн — изменения синхронизируются позже';
+
+  @override
+  String get demoBadge => 'ДЕМО';
+
+  @override
+  String get demoPricesBanner =>
+      'Демонстрационные цены — это не актуальные цены магазинов.';
+
+  @override
+  String get priceUnknown => 'цена неизвестна';
+
+  @override
+  String get checkPackaging => 'Всегда проверяйте состав на упаковке.';
+
+  @override
+  String get approxNote => 'Приблизительные значения';
+
+  @override
+  String get navMenu => 'Меню';
+
+  @override
+  String get navShopping => 'Покупки';
+
+  @override
+  String get navPantry => 'Запасы';
+
+  @override
+  String get navPromotions => 'Акции';
+
+  @override
+  String get navProfile => 'Профиль';
+
+  @override
+  String obStepOf(String step, String total) {
+    return 'Шаг $step из $total';
+  }
+
+  @override
+  String get obWelcomeTitle => 'Спланируйте неделю за 2 минуты';
+
+  @override
+  String get obLangTitle => 'Язык и местоположение';
+
+  @override
+  String get obLangDesc =>
+      'Местоположение помогает подобрать региональные акции. GPS не обязателен.';
+
+  @override
+  String get cityLabel => 'Город';
+
+  @override
+  String get postalLabel => 'Почтовый индекс (напр. 00-001)';
+
+  @override
+  String get obStoresTitle => 'Где вы покупаете продукты?';
+
+  @override
+  String get obStoresDesc => 'Выберите один или несколько магазинов.';
+
+  @override
+  String get storeStatusDemo => 'демо-цены';
+
+  @override
+  String get storeStatusNone => 'нет данных о ценах';
+
+  @override
+  String get storeStatusManual => 'импортированные цены';
+
+  @override
+  String get storeStatusLive => 'актуальные цены';
+
+  @override
+  String get obWhoTitle => 'Кто будет есть?';
+
+  @override
+  String get obWhoDesc => 'Размер порции можно настроить для каждого.';
+
+  @override
+  String get adults => 'Взрослые';
+
+  @override
+  String get teens => 'Подростки';
+
+  @override
+  String get children => 'Дети';
+
+  @override
+  String get portionSize => 'Порция';
+
+  @override
+  String get portionHint =>
+      '100% = стандартная порция рецепта. Настройте по аппетиту — это не медицинская норма.';
+
+  @override
+  String get memberName => 'Имя';
+
+  @override
+  String get ageAdult => 'Взрослый';
+
+  @override
+  String get ageTeen => 'Подросток';
+
+  @override
+  String get ageChild => 'Ребёнок';
+
+  @override
+  String get obMealsTitle => 'Какие приёмы пищи планируем?';
+
+  @override
+  String get obMealsDesc => 'Выберите любое количество.';
+
+  @override
+  String get mealBreakfast => 'Завтрак';
+
+  @override
+  String get mealSecondBreakfast => 'Второй завтрак';
+
+  @override
+  String get mealLunch => 'Обед';
+
+  @override
+  String get mealAfternoonSnack => 'Полдник';
+
+  @override
+  String get mealDinner => 'Ужин';
+
+  @override
+  String get mealSnack => 'Перекус';
+
+  @override
+  String get obDaysTitle => 'На какие дни?';
+
+  @override
+  String get obDaysDesc =>
+      'Можно готовить впрок — например, в воскресенье на несколько дней.';
+
+  @override
+  String get eatDaysLabel => 'Дни с меню';
+
+  @override
+  String get cookDaysLabel => 'Дни готовки';
+
+  @override
+  String get dayMon => 'Пн';
+
+  @override
+  String get dayTue => 'Вт';
+
+  @override
+  String get dayWed => 'Ср';
+
+  @override
+  String get dayThu => 'Чт';
+
+  @override
+  String get dayFri => 'Пт';
+
+  @override
+  String get daySat => 'Сб';
+
+  @override
+  String get daySun => 'Вс';
+
+  @override
+  String get obKitchenTitle => 'Ваша кухня';
+
+  @override
+  String get obKitchenDesc =>
+      'Покажем только рецепты, которые можно приготовить.';
+
+  @override
+  String get obDietTitle => 'Тип питания';
+
+  @override
+  String get obDietDesc =>
+      'Строгая диета — жёсткое ограничение. Предпочтения только влияют на выбор.';
+
+  @override
+  String get strictLabel => 'строгая';
+
+  @override
+  String get dietNone => 'Без ограничений';
+
+  @override
+  String get dietVegetarian => 'Вегетарианская';
+
+  @override
+  String get dietVegan => 'Веганская';
+
+  @override
+  String get dietPescetarian => 'Пескетарианская';
+
+  @override
+  String get dietKeto => 'Кето';
+
+  @override
+  String get dietLowCarb => 'Низкоуглеводная';
+
+  @override
+  String get dietHighProtein => 'Высокобелковая';
+
+  @override
+  String get dietMediterranean => 'Средиземноморская';
+
+  @override
+  String get dietFasting => 'Постная';
+
+  @override
+  String get dietHome => 'Домашняя кухня';
+
+  @override
+  String get dietLactoseFree => 'Без лактозы';
+
+  @override
+  String get dietGlutenFree => 'Без глютена';
+
+  @override
+  String get dietCustom => 'Индивидуальная';
+
+  @override
+  String get obStyleTitle => 'Стиль приготовления';
+
+  @override
+  String get obStyleDesc =>
+      'Ограничения по времени исключают более долгие рецепты.';
+
+  @override
+  String get styleQuick => 'Быстро и просто';
+
+  @override
+  String get styleUnder15 => 'До 15 минут';
+
+  @override
+  String get styleUnder30 => 'До 30 минут';
+
+  @override
+  String get styleUnder60 => 'До 60 минут';
+
+  @override
+  String get styleOnePan => 'Одна сковорода';
+
+  @override
+  String get styleMinimalDishes => 'Минимум посуды';
+
+  @override
+  String get styleBatchCooking => 'Готовка впрок';
+
+  @override
+  String get styleFamily => 'Семейные блюда';
+
+  @override
+  String get styleClassic => 'Домашняя классика';
+
+  @override
+  String get styleMoreVeg => 'Больше овощей';
+
+  @override
+  String get styleMoreFiber => 'Больше клетчатки';
+
+  @override
+  String get styleRestaurant => 'Ресторанные блюда дома';
+
+  @override
+  String get styleTakeaway => 'Как из доставки';
+
+  @override
+  String get styleBudget => 'Максимально бюджетно';
+
+  @override
+  String get obCaloriesTitle => 'Калории и БЖУ';
+
+  @override
+  String get obCaloriesDesc =>
+      'Расчёты приблизительны и не заменяют консультацию диетолога.';
+
+  @override
+  String get calNone => 'Без подсчёта калорий';
+
+  @override
+  String get calManual => 'Укажу свои цели';
+
+  @override
+  String get calEstimate => 'Рассчитать ориентировочно';
+
+  @override
+  String get kcal => 'ккал';
+
+  @override
+  String get protein => 'Белки';
+
+  @override
+  String get fat => 'Жиры';
+
+  @override
+  String get carbs => 'Углеводы';
+
+  @override
+  String get fiber => 'Клетчатка';
+
+  @override
+  String get goalMaintain => 'Поддержание веса';
+
+  @override
+  String get goalGain => 'Набор массы';
+
+  @override
+  String get goalLose => 'Снижение веса';
+
+  @override
+  String get estimateDisclaimer =>
+      'Формула Миффлина–Сан Жеора × активность. Только для взрослых; цели похудения не применяются к детям.';
+
+  @override
+  String get sexMale => 'Мужчина';
+
+  @override
+  String get sexFemale => 'Женщина';
+
+  @override
+  String get ageLabel => 'Возраст';
+
+  @override
+  String get weightKg => 'Вес (кг)';
+
+  @override
+  String get heightCm => 'Рост (см)';
+
+  @override
+  String get activityLabel => 'Активность';
+
+  @override
+  String get activitySedentary => 'Сидячая';
+
+  @override
+  String get activityLight => 'Лёгкая';
+
+  @override
+  String get activityModerate => 'Умеренная';
+
+  @override
+  String get activityActive => 'Высокая';
+
+  @override
+  String get calculate => 'Рассчитать';
+
+  @override
+  String get obAllergyTitle => 'Аллергии';
+
+  @override
+  String get obAllergyDesc => 'Аллергены строго исключаются из меню.';
+
+  @override
+  String get avoidTraces => 'Исключать и «может содержать»';
+
+  @override
+  String get customAllergen => 'Другой аллерген (введите)';
+
+  @override
+  String get consentHealthTitle => 'Согласие на обработку данных об аллергиях';
+
+  @override
+  String get consentHealthBody =>
+      'Данные об аллергиях — чувствительные данные. Мы используем их только для составления меню и не передаём третьим лицам. Согласие можно отозвать в профиле — данные будут удалены.';
+
+  @override
+  String get consentAgree => 'Я согласен(на)';
+
+  @override
+  String get obDislikeTitle => 'Что вы не любите?';
+
+  @override
+  String get obDislikeDesc => 'Эти продукты не попадут в меню.';
+
+  @override
+  String get noSpicy => 'Острые блюда';
+
+  @override
+  String get obPantryTitle => 'Что уже есть дома?';
+
+  @override
+  String get obPantryDesc => 'Используем запасы, особенно с истекающим сроком.';
+
+  @override
+  String get quantityUnknown => 'Количество неизвестно';
+
+  @override
+  String get expiresOn => 'Срок годности';
+
+  @override
+  String get obLoyaltyTitle => 'Карты лояльности';
+
+  @override
+  String get obLoyaltyDesc =>
+      'Мы не запрашиваем пароли. Просто отметьте программы, которыми пользуетесь.';
+
+  @override
+  String get activatesCoupons => 'Активирую купоны в приложении';
+
+  @override
+  String get obBudgetTitle => 'Ваш бюджет';
+
+  @override
+  String get obBudgetDesc => 'Мы не превысим его без вашего согласия.';
+
+  @override
+  String get budgetAmount => 'Сумма (зл)';
+
+  @override
+  String get periodDay => 'День';
+
+  @override
+  String get periodWeek => 'Неделя';
+
+  @override
+  String get periodTwoWeeks => '2 недели';
+
+  @override
+  String get periodMonth => 'Месяц';
+
+  @override
+  String get allowOverBudget => 'Разрешить превышение бюджета';
+
+  @override
+  String get obGenerateTitle => 'Всё готово!';
+
+  @override
+  String get obGenerateDesc =>
+      'Составим меню и список покупок по вашим настройкам.';
+
+  @override
+  String get generatePlan => 'Составить меню';
+
+  @override
+  String get generatingTitle => 'Составляем ваш план';
+
+  @override
+  String get generatingInProgress => 'Идёт расчёт — обычно несколько секунд.';
+
+  @override
+  String get generationDone => 'Готово. Вот что было сделано:';
+
+  @override
+  String get stage_fetch_offers => 'Получение актуальных предложений';
+
+  @override
+  String get stage_check_pantry => 'Проверка запасов';
+
+  @override
+  String get stage_filter_recipes => 'Фильтрация рецептов';
+
+  @override
+  String get stage_optimize_menu_and_basket =>
+      'Составление меню и оптимизация корзины';
+
+  @override
+  String get stage_calculate_packages => 'Расчёт стоимости упаковок';
+
+  @override
+  String get stage_verify_constraints => 'Проверка ограничений';
+
+  @override
+  String get stage_build_shopping_list => 'Формирование списка покупок';
+
+  @override
+  String get seePlan => 'Открыть меню';
+
+  @override
+  String weekOf(String date) {
+    return 'Неделя с $date';
+  }
+
+  @override
+  String get budgetLabel => 'Бюджет';
+
+  @override
+  String get basketCost => 'Корзина';
+
+  @override
+  String get budgetLeft => 'Остаток';
+
+  @override
+  String get overBudget => 'Сверх бюджета';
+
+  @override
+  String get promoSavings => 'Экономия на акциях';
+
+  @override
+  String pricesAsOf(String date) {
+    return 'Цены на $date';
+  }
+
+  @override
+  String priceCoverage(String pct) {
+    return '$pct% цен подтверждено';
+  }
+
+  @override
+  String itemsToBuy(String count) {
+    return '$count товаров к покупке';
+  }
+
+  @override
+  String get goToShopping => 'Список покупок';
+
+  @override
+  String get usedCost => 'Использованные продукты';
+
+  @override
+  String get leftoverValue => 'Останется в запасах';
+
+  @override
+  String perPortion(String price) {
+    return '$price / порция';
+  }
+
+  @override
+  String portionsCount(String count) {
+    return '$count порц.';
+  }
+
+  @override
+  String minutesShort(String min) {
+    return '$min мин';
+  }
+
+  @override
+  String get replace => 'Заменить';
+
+  @override
+  String get markCooked => 'Приготовлено';
+
+  @override
+  String get noPlanTitle => 'Меню ещё нет';
+
+  @override
+  String get noPlanDesc => 'Составьте план на неделю одним нажатием.';
+
+  @override
+  String get regenerate => 'Пересоставить';
+
+  @override
+  String get alternativesTitle => 'Выберите другое блюдо';
+
+  @override
+  String get autoPick => 'Выбрать за меня';
+
+  @override
+  String preparedAhead(String days) {
+    return 'Приготовлено за $days дн.';
+  }
+
+  @override
+  String get freezeNote => 'Заморозьте порцию';
+
+  @override
+  String usingAlternative(String name) {
+    return 'Вариант для: $name';
+  }
+
+  @override
+  String get changePortions => 'Количество порций';
+
+  @override
+  String errBudgetTooLow(String min) {
+    return 'Бюджет слишком мал. Минимальная стоимость — около $min.';
+  }
+
+  @override
+  String get errNoRecipes =>
+      'Ни один рецепт не подходит под ваши ограничения для некоторых приёмов пищи.';
+
+  @override
+  String get errNoPriceData => 'У выбранных магазинов пока нет данных о ценах.';
+
+  @override
+  String get errStoreLimit =>
+      'Не все продукты доступны в пределах выбранного числа магазинов.';
+
+  @override
+  String get allergenNeverRelaxed =>
+      'Ограничения по аллергенам никогда не ослабляются.';
+
+  @override
+  String get modeLabel => 'Режим планирования';
+
+  @override
+  String get modeCheapest => 'Максимальная экономия';
+
+  @override
+  String get modeBalanced => 'Сбалансированное питание';
+
+  @override
+  String get modeVariety => 'Максимальное разнообразие';
+
+  @override
+  String get modeMinTime => 'Минимум времени';
+
+  @override
+  String get modePantry => 'Использовать запасы';
+
+  @override
+  String get modeSingleStore => 'Всё в одном магазине';
+
+  @override
+  String get modeMultiStore => 'Оптимальная корзина из нескольких магазинов';
+
+  @override
+  String get ingredients => 'Ингредиенты';
+
+  @override
+  String get steps => 'Приготовление';
+
+  @override
+  String get servings => 'Порции';
+
+  @override
+  String get prepTime => 'Подготовка';
+
+  @override
+  String get cookTime => 'Готовка';
+
+  @override
+  String get difficulty => 'Сложность';
+
+  @override
+  String get nutritionPerServing => 'На порцию';
+
+  @override
+  String get costIngredients => 'Стоимость использованных ингредиентов';
+
+  @override
+  String get costPackages => 'Стоимость упаковок';
+
+  @override
+  String get costPerServing => 'Стоимость порции';
+
+  @override
+  String get equipment => 'Техника';
+
+  @override
+  String get allergens => 'Аллергены';
+
+  @override
+  String get mayContain => 'может содержать';
+
+  @override
+  String get storage => 'Хранение';
+
+  @override
+  String get substitutions => 'Замены';
+
+  @override
+  String get favorite => 'Избранное';
+
+  @override
+  String get share => 'Поделиться';
+
+  @override
+  String get rate => 'Оценить';
+
+  @override
+  String get startCooking => 'Режим готовки';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Шаг $step / $total';
+  }
+
+  @override
+  String startTimer(String min) {
+    return 'Таймер $min мин';
+  }
+
+  @override
+  String get timerDone => 'Время вышло!';
+
+  @override
+  String get keepScreenOn => 'Экран не погаснет';
+
+  @override
+  String get forThisStep => 'Для этого шага';
+
+  @override
+  String get optional => 'по желанию';
+
+  @override
+  String get droppedForYou => 'исключено (ваши ограничения)';
+
+  @override
+  String get notEligible => 'Не подходит под ваши ограничения';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get previous => 'Назад';
+
+  @override
+  String get finish => 'Завершить';
+
+  @override
+  String get recipesTitle => 'Рецепты';
+
+  @override
+  String get shoppingTitle => 'Список покупок';
+
+  @override
+  String get byStore => 'Магазины';
+
+  @override
+  String get byCategory => 'Категории';
+
+  @override
+  String get remaining => 'Осталось';
+
+  @override
+  String get total => 'Итого';
+
+  @override
+  String get savings => 'Экономия';
+
+  @override
+  String get addItem => 'Добавить товар';
+
+  @override
+  String get itemName => 'Название товара';
+
+  @override
+  String get toPantry => 'Добавить купленное в запасы';
+
+  @override
+  String addedToPantry(String count) {
+    return 'Добавлено $count товаров в запасы';
+  }
+
+  @override
+  String get exportList => 'Экспорт / поделиться';
+
+  @override
+  String get copiedToClipboard => 'Скопировано в буфер обмена';
+
+  @override
+  String promoUntil(String date) {
+    return 'до $date';
+  }
+
+  @override
+  String get pantryUnknownNote =>
+      'Это есть дома (количество неизвестно) — проверьте';
+
+  @override
+  String get emptyShopping => 'Список пуст. Составьте меню, чтобы его создать.';
+
+  @override
+  String syncPending(String count) {
+    return '$count изменений ждут синхронизации';
+  }
+
+  @override
+  String get compareStores => 'Сравнить магазины';
+
+  @override
+  String get cheapestComplete => 'Самая дешёвая полная корзина';
+
+  @override
+  String get incompleteBasket => 'Неполная корзина';
+
+  @override
+  String missingItems(String count) {
+    return 'Нет $count';
+  }
+
+  @override
+  String get splitTwoStores => 'Лучшее распределение по 2 магазинам';
+
+  @override
+  String packagesShort(String count, String size) {
+    return '$count × $size';
+  }
+
+  @override
+  String needed(String qty) {
+    return 'нужно $qty';
+  }
+
+  @override
+  String get pantryTitle => 'Виртуальный холодильник';
+
+  @override
+  String get storageFridge => 'Холодильник';
+
+  @override
+  String get storageFreezer => 'Морозилка';
+
+  @override
+  String get storageCupboard => 'Шкаф';
+
+  @override
+  String get addProduct => 'Добавить продукт';
+
+  @override
+  String get consume => 'Использовать';
+
+  @override
+  String get discard => 'Списать';
+
+  @override
+  String get setQuantity => 'Указать количество';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String expiresIn(String days) {
+    return '$days дн.';
+  }
+
+  @override
+  String get expired => 'Просрочено';
+
+  @override
+  String get expiringSoon => 'Скоро истекает';
+
+  @override
+  String get emptyPantry => 'Пока пусто. Добавьте то, что есть дома.';
+
+  @override
+  String get quantity => 'Количество';
+
+  @override
+  String get unit => 'Единица';
+
+  @override
+  String get productSearch => 'Поиск продукта (напр. курица, картофель)';
+
+  @override
+  String get history => 'История';
+
+  @override
+  String get promotionsTitle => 'Акции в ваших магазинах';
+
+  @override
+  String requiresCard(String name) {
+    return 'Нужна карта $name';
+  }
+
+  @override
+  String get requiresCoupon => 'Нужно активировать купон';
+
+  @override
+  String get reason_loyalty_required => 'У вас нет этой карты';
+
+  @override
+  String get reason_coupon_not_activated => 'Купон не активирован';
+
+  @override
+  String get reason_wrong_day => 'Действует в другие дни';
+
+  @override
+  String get reason_region => 'Региональная акция';
+
+  @override
+  String get reason_basket_threshold => 'Нужна минимальная сумма покупки';
+
+  @override
+  String validUntil(String date) {
+    return 'Действует до $date';
+  }
+
+  @override
+  String get emptyPromotions => 'В выбранных магазинах нет актуальных акций.';
+
+  @override
+  String regularPrice(String price) {
+    return 'Обычная цена $price';
+  }
+
+  @override
+  String get profileTitle => 'Профиль';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String get householdMembers => 'Члены семьи и порции';
+
+  @override
+  String get dislikes => 'Нелюбимые продукты';
+
+  @override
+  String get stores => 'Магазины';
+
+  @override
+  String get loyalty => 'Карты лояльности';
+
+  @override
+  String get nutritionGoals => 'Цели питания';
+
+  @override
+  String get notifications => 'Уведомления';
+
+  @override
+  String get favorites => 'Избранные рецепты';
+
+  @override
+  String get planHistory => 'История меню';
+
+  @override
+  String get exportData => 'Экспорт моих данных';
+
+  @override
+  String get deleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get deleteConfirm =>
+      'Вы уверены? Аккаунт и все данные будут удалены навсегда. Это действие нельзя отменить.';
+
+  @override
+  String get guestMode => 'Гостевой режим';
+
+  @override
+  String get upgradeAccount => 'Создать аккаунт (данные сохранятся)';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Пароль (мин. 8 символов)';
+
+  @override
+  String get theme => 'Тема';
+
+  @override
+  String get themeSystem => 'Системная';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get editSettings => 'Изменить настройки планирования';
+
+  @override
+  String get maxStores => 'Макс. число магазинов';
+
+  @override
+  String get family => 'Семья';
+
+  @override
+  String inviteCode(String code) {
+    return 'Код приглашения: $code';
+  }
+
+  @override
+  String get joinHousehold => 'Присоединиться к семье';
+
+  @override
+  String get withdrawConsent => 'Отозвать согласие на данные об аллергиях';
+
+  @override
+  String get privacyNote =>
+      'Ваши данные обрабатываются по GDPR. Мы не передаём данные о здоровье внешним ИИ-сервисам.';
+
+  @override
+  String quietHours(String from, String to) {
+    return 'Тихие часы $from–$to';
+  }
+
+  @override
+  String get notifExpiry => 'Истекающий срок продуктов';
+
+  @override
+  String get notifDeals => 'Новые акции на любимые товары';
+
+  @override
+  String get notifPlan => 'Напоминание о меню на новую неделю';
+
+  @override
+  String get notifShopping => 'Напоминание о покупках';
+
+  @override
+  String get dataSources => 'Источники данных о ценах';
+}

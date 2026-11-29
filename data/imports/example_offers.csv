@@ -1,0 +1,4 @@
+store;product_name;brand;ean;ingredient;package_quantity;package_unit;price_pln;region;valid_from;valid_to;source_url;promo_kind;promo_params;promo_valid_from;promo_valid_to;promo_loyalty_program;promo_coupon;promo_min_qty;promo_max_qty;promo_days;promo_description
+lidl;PRZYKŁAD Ryż basmati 1 kg;Przykład;;rice;1;kg;7,99;;;;;percent;{"percent_bp": 2000};2026-11-30;2026-12-06;;;;;;-20% (przykład)
+kaufland;PRZYKŁAD Pomidory krojone 400 g;Przykład;;;400;g;2,49;;;;;;;;;;;;;;
+biedronka;PRZYKŁAD Produkt bez dopasowania;Przykład;;;1;szt;3,00;;;;;;;;;;;;;;

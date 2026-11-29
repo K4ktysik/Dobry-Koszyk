@@ -36,7 +36,8 @@ class Settings(BaseSettings):
     llm_model: str | None = None
 
     open_food_facts_enabled: bool = True
-    open_food_facts_user_agent: str = "DobryKoszyk/0.1 (development build)"
+    # OFF asks for "AppName/Version (contact)" — set a real contact address in production.
+    open_food_facts_user_agent: str = "DobryKoszyk/0.1 (contact: set DK_OPEN_FOOD_FACTS_USER_AGENT)"
 
     optimizer_time_limit_seconds: float = 10.0
     optimizer_workers: int = 8

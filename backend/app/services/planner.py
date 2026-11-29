@@ -75,6 +75,22 @@ FAVORITE_REWARD_GR = 250
 EXPIRING_DAYS = 3
 
 
+class StageTimer:
+    """Measures the real duration of planning stages (shown on the generation screen)."""
+
+    def __init__(self):
+        import time
+
+        self._time = time.perf_counter
+        self._last = self._time()
+        self.stages: list[dict] = []
+
+    def mark(self, code: str, **info) -> None:
+        now = self._time()
+        self.stages.append({"code": code, "ms": round((now - self._last) * 1000), **info})
+        self._last = now
+
+
 class PlanningError(AppError):
     status_code = 422
     code = "planning_failed"
@@ -212,7 +228,11 @@ def build_context(
         e.ingredient_id
         for e in db.scalars(select(ExcludedIngredient).where(ExcludedIngredient.member_id.in_(member_ids)))
     )
-    custom = tuple(sorted({normalize(k) for m in members for k in (m.custom_allergens or []) if k.strip()}))
+    # Custom allergens (health data) and free-text dislikes ("dislike:<text>" preferences) are both matched
+    # as keywords against ingredient names in all languages.
+    keywords = [k for m in members for k in (m.custom_allergens or [])]
+    keywords += [p.split(":", 1)[1] for m in members for p in (m.preferences or []) if p.startswith("dislike:")]
+    custom = tuple(sorted({normalize(k) for k in keywords if k.strip()}))
     avoid_spicy = any("no_spicy" in (m.preferences or []) for m in members)
 
     owned = [ue.equipment_code for ue in db.scalars(select(UserEquipment).where(UserEquipment.user_id == user.id))]
@@ -419,6 +439,7 @@ class PlanComputation:
     wall_time: float
     nutrition: dict[int, object]
     gap: float | None = None
+    timer: StageTimer | None = None
 
 
 def compute_plan(
@@ -432,7 +453,10 @@ def compute_plan(
     portions=None,
 ) -> PlanComputation:
     s = get_settings()
+    timer = StageTimer()
     ctx = build_context(db, user, household, week_start, mode)
+    timer.mark("fetch_offers", offers=sum(len(v) for v in ctx.offers.values()))
+    timer.mark("check_pantry", items=len(ctx.pantry) + len(ctx.pantry_unknown_qty))
     if not ctx.meal_types or not ctx.plan_days:
         raise PlanningError("Choose at least one meal type and one day.", code="nothing_to_plan")
     if not ctx.store_ids:
@@ -456,6 +480,7 @@ def compute_plan(
             fr.eligible = False
             del eligible[rid]
 
+    timer.mark("filter_recipes", eligible=len(eligible), total=len(results))
     metas = build_slots(ctx, week_start, eligible, locked, excluded, portions)
     empty = [m.slot for m in metas if not m.slot.candidates and not m.slot.locked_recipe_id]
     if empty:
@@ -499,8 +524,19 @@ def compute_plan(
     res = two_phase_solve(inp)
     if res.status not in ("optimal", "feasible"):
         _explain_infeasible(inp, ctx, res.status, getattr(res, "phase1", None))
+    timer.mark("optimize_menu_and_basket", solver=res.status)
     return PlanComputation(
-        ctx, metas, eligible, res.assignment, res.units, res.pantry_used, res.status, res.wall_time, nutrition, res.gap
+        ctx,
+        metas,
+        eligible,
+        res.assignment,
+        res.units,
+        res.pantry_used,
+        res.status,
+        res.wall_time,
+        nutrition,
+        res.gap,
+        timer=timer,
     )
 
 
@@ -763,6 +799,10 @@ def persist_plan(
     from app.services.shopping import sync_shopping_list
 
     summary, lines, slot_cost = compute_basket(comp)
+    timer = comp.timer or StageTimer()
+    timer.mark("calculate_packages", lines=len(lines))
+    _verify_constraints(comp, summary)
+    timer.mark("verify_constraints")
     ctx = comp.ctx
     if plan is None:
         for old in db.scalars(
@@ -827,7 +867,25 @@ def persist_plan(
             plan.items.remove(item)
     db.flush()
     sync_shopping_list(db, plan, lines, ctx)
+    timer.mark("build_shopping_list")
+    plan.summary = {**summary, "stages": timer.stages}
     return plan
+
+
+def _verify_constraints(comp: PlanComputation, summary: dict) -> None:
+    """Independent post-check of the solution against hard constraints (defence in depth)."""
+    ctx = comp.ctx
+    for meta in comp.metas:
+        fr = filter_recipe(ctx.recipes[comp.assignment[meta.slot.key]], ctx.ingredients, ctx.constraints)
+        if not fr.eligible:
+            raise PlanningError(
+                "Internal check failed: a meal violates your constraints.",
+                code="internal_check",
+                status_code=500,
+                details={"reasons": fr.reasons},
+            )
+    if ctx.enforce_budget and ctx.budget_grosze is not None and summary["basket_total_grosze"] > ctx.budget_grosze:
+        raise PlanningError("Internal check failed: budget exceeded.", code="internal_check", status_code=500)
 
 
 def default_week_start(today: date) -> date:

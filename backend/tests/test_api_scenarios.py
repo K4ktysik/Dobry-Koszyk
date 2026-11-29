@@ -399,3 +399,26 @@ def test_export_and_delete_account(make_user):
     assert data["meal_plans"] and "preferences" in data
     assert api.delete("/profiles/me").status_code == 204
     assert api.get("/profiles/me").status_code == 401
+
+
+def test_free_text_dislike_excludes_by_keyword(make_user):
+    api = make_user(meals=("lunch", "dinner"), days=(0, 1, 2, 3))
+    api.put("/profiles/me/members", {"members": [{"name": "Ja", "preferences": ["dislike:cebula"]}]})
+    plan = generate(api)
+    for it in plan["items"]:
+        assert "onion" not in recipe_ingredient_codes(it["recipe_id"])
+
+
+def test_generation_reports_all_real_stages(make_user):
+    plan = generate(make_user())
+    codes = [s["code"] for s in plan["summary"]["stages"]]
+    assert codes == [
+        "fetch_offers",
+        "check_pantry",
+        "filter_recipes",
+        "optimize_menu_and_basket",
+        "calculate_packages",
+        "verify_constraints",
+        "build_shopping_list",
+    ]
+    assert all(isinstance(s["ms"], int) and s["ms"] >= 0 for s in plan["summary"]["stages"])

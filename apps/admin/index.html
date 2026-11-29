@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobry Koszyk — Admin</title>
+<style>
+  :root { --green:#43835C; --dark:#28563C; --cream:#F7F5EF; --orange:#EF946C; --text:#242424; --line:#E6E2D8; --muted:#6B6B66; --bg:var(--cream); --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151815; --card:#1F2420; --text:#ECEDE8; --line:#2E3530; --muted:#A9AFA8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; color:var(--green); }
+  nav button { background:none; border:0; padding:8px 12px; border-radius:10px; color:var(--text); cursor:pointer; font-weight:600; }
+  nav button.active { background:var(--green); color:#fff; }
+  main { max-width:1100px; margin:0 auto; padding:20px 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:16px; overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  input, select { padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); }
+  .btn { background:var(--green); color:#fff; border:0; border-radius:10px; padding:8px 14px; font-weight:700; cursor:pointer; }
+  .btn.secondary { background:none; color:var(--green); border:1.5px solid var(--green); }
+  .tag { display:inline-block; padding:2px 8px; border-radius:8px; font-size:12px; font-weight:700; background:var(--line); }
+  .ok { background:#E3EFE6; color:var(--dark); } .err { background:#FCE9DF; color:#7A3A1F; }
+  .muted { color:var(--muted); } pre { white-space:pre-wrap; font-size:12px; }
+  #login { max-width:360px; margin:60px auto; display:grid; gap:10px; }
+</style>
+</head>
+<body>
+<header><h1>Dobry Koszyk · Admin</h1><nav id="nav" hidden></nav><span id="who" class="muted"></span></header>
+<main id="app"></main>
+<script>
+const API = location.origin + '/api/v1';
+let token = sessionStorage.getItem('dk_admin_token');
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, {...opts, headers: {...(opts.body instanceof FormData ? {} : {'Content-Type':'application/json'}), Authorization: 'Bearer ' + token, ...(opts.headers||{})}});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error?.message || r.statusText);
+  return body;
+}
+function loginView() {
+  app.innerHTML = `<form id="login" class="card"><h2>Logowanie administratora</h2>
+    <input name="email" type="email" placeholder="e-mail" required><input name="password" type="password" placeholder="hasło" required>
+    <button class="btn">Zaloguj</button><p id="msg" class="muted"></p></form>`;
+  document.getElementById('login').onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const r = await fetch(API + '/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:f.get('email'), password:f.get('password')})});
+    const b = await r.json();
+    if (!r.ok) return document.getElementById('msg').textContent = b.error?.message || 'Błąd';
+    token = b.access_token; sessionStorage.setItem('dk_admin_token', token); start();
+  };
+}
+const views = {
+  async 'Źródła danych'() {
+    const rows = await api('/admin/providers');
+    return `<div class="card"><table><tr><th>Dostawca</th><th>Status</th><th>Ostatni sukces</th><th>Uwagi</th><th></th></tr>
+      ${rows.map(p => `<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.code)}</span>${p.is_demo?' <span class="tag">DEMO</span>':''}</td>
+      <td><span class="tag ${p.available?'ok':'err'}">${p.available?'dostępny':'niedostępny'}</span></td>
+      <td>${esc(p.last_success_at||'—')}</td><td class="muted">${esc(p.reason||p.last_error||'')}</td>
+      <td>${p.available?`<button class="btn secondary" data-refresh="${esc(p.code)}">Odśwież</button>`:''}</td></tr>`).join('')}</table></div>`;
+  },
+  async 'Import cen'() {
+    const jobs = await api('/admin/imports');
+    return `<div class="card"><h3>Import CSV / JSON</h3><p class="muted">Format: docs/STORE_INTEGRATION_GUIDE.md. Ceny trafiają do systemu z oznaczeniem „manual”.</p>
+      <form id="imp"><input type="file" name="file" accept=".csv,.json" required> <button class="btn">Importuj</button></form><pre id="impres"></pre></div>
+      <div class="card"><h3>Historia importów</h3><table><tr><th>#</th><th>Status</th><th>Start</th><th>Statystyki</th><th>Błędy</th></tr>
+      ${jobs.map(j => `<tr><td>${j.id}</td><td><span class="tag ${j.status==='ok'?'ok':'err'}">${esc(j.status)}</span></td><td>${esc(j.started_at)}</td>
+      <td><pre>${esc(JSON.stringify(j.stats))}</pre></td><td><pre>${esc(JSON.stringify(j.errors.slice(0,3)))}</pre></td></tr>`).join('')}</table></div>`;
+  },
+  async 'Moderacja'() {
+    const r = await api('/admin/products?match_status=auto&limit=200');
+    const u = await api('/admin/products?match_status=unmatched&limit=200');
+    const rows = [...r.items, ...u.items];
+    return `<div class="card"><h3>Dopasowania produktów do składników (${rows.length})</h3><p class="muted">Produkty „unmatched” i „auto” poniżej progu pewności nie są używane przez planer, dopóki nie zostaną zatwierdzone.</p>
+      <table><tr><th>Produkt</th><th>Opakowanie</th><th>Składnik</th><th>Status</th><th></th></tr>
+      ${rows.map(p => `<tr><td>${esc(p.name)}<br><span class="muted">${esc(p.brand)}</span></td><td>${esc(p.package_quantity)} ${esc(p.unit)}</td>
+      <td><input value="${esc(p.ingredient_code||'')}" id="ing-${p.id}" size="16"></td><td><span class="tag">${esc(p.match_status)} ${p.match_confidence??''}</span></td>
+      <td><button class="btn" data-confirm="${p.id}">Zatwierdź</button> <button class="btn secondary" data-reject="${p.id}">Odrzuć</button></td></tr>`).join('') || '<tr><td colspan=5 class="muted">Brak pozycji do moderacji.</td></tr>'}</table></div>`;
+  },
+  async 'Dziennik audytu'() {
+    const rows = await api('/admin/audit-logs?limit=200');
+    return `<div class="card"><table><tr><th>Czas</th><th>Użytkownik</th><th>Akcja</th><th>Obiekt</th><th>Zmiana</th></tr>
+      ${rows.map(a => `<tr><td>${esc(a.created_at)}</td><td>${esc(a.user_id)}</td><td>${esc(a.action)}</td><td>${esc(a.entity)} ${esc(a.entity_id)}</td>
+      <td><pre>${esc(JSON.stringify({before:a.before, after:a.after}))}</pre></td></tr>`).join('')}</table></div>`;
+  },
+  async 'Statystyki'() {
+    const s = await api('/admin/stats');
+    return `<div class="card"><pre>${esc(JSON.stringify(s, null, 2))}</pre></div>`;
+  },
+};
+async function show(name) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.textContent === name));
+  app.innerHTML = '<p class="muted">Ładowanie…</p>';
+  try { app.innerHTML = await views[name](); bind(name); }
+  catch (e) { if (/Administrator|token|User not found/.test(e.message)) { token=null; sessionStorage.removeItem('dk_admin_token'); return start(); } app.innerHTML = `<div class="card err">${esc(e.message)}</div>`; }
+}
+function bind(name) {
+  app.querySelectorAll('[data-refresh]').forEach(b => b.onclick = async () => { await api(`/admin/providers/${b.dataset.refresh}/refresh`, {method:'POST'}); show(name); });
+  app.querySelectorAll('[data-confirm]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.confirm;
+    try { await api(`/admin/products/${id}`, {method:'PATCH', body: JSON.stringify({match_status:'confirmed', ingredient_code: document.getElementById('ing-'+id).value || null})}); show(name); } catch (e) { alert(e.message); }
+  });
+  app.querySelectorAll('[data-reject]').forEach(b => b.onclick = async () => { await api(`/admin/products/${b.dataset.reject}`, {method:'PATCH', body: JSON.stringify({match_status:'rejected'})}); show(name); });
+  const imp = document.getElementById('imp');
+  if (imp) imp.onsubmit = async e => {
+    e.preventDefault();
+    try { const j = await api('/admin/imports', {method:'POST', body: new FormData(imp)}); document.getElementById('impres').textContent = JSON.stringify(j, null, 2); }
+    catch (err) { document.getElementById('impres').textContent = err.message; }
+  };
+}
+async function start() {
+  const nav = document.getElementById('nav');
+  if (!token) { nav.hidden = true; return loginView(); }
+  try { const me = await api('/profiles/me'); if (!me.user.is_admin) throw new Error('Administrator role required'); document.getElementById('who').textContent = me.user.email; }
+  catch { token = null; sessionStorage.removeItem('dk_admin_token'); nav.hidden = true; return loginView(); }
+  nav.hidden = false;
+  nav.innerHTML = Object.keys(views).map(n => `<button>${n}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b => b.onclick = () => show(b.textContent));
+  show(Object.keys(views)[0]);
+}
+start();
+</script>
+</body>
+</html>

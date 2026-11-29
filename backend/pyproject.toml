@@ -37,3 +37,10 @@ ignore = ["B008"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/test_imports.py" = ["E501"]  # CSV fixture lines
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

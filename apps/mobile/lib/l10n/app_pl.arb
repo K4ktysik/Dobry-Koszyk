@@ -1,0 +1,510 @@
+{
+  "@@locale": "pl",
+  "continueLabel": "Dalej",
+  "back": "Wstecz",
+  "skip": "Pomiń",
+  "save": "Zapisz",
+  "cancel": "Anuluj",
+  "retry": "Spróbuj ponownie",
+  "done": "Gotowe",
+  "add": "Dodaj",
+  "delete": "Usuń",
+  "close": "Zamknij",
+  "search": "Szukaj",
+  "loading": "Ładowanie…",
+  "errorGeneric": "Coś poszło nie tak.",
+  "errorNetwork": "Brak połączenia z serwerem.",
+  "offlineBanner": "Tryb offline — zmiany zsynchronizujemy później",
+  "demoBadge": "DEMO",
+  "demoPricesBanner": "Ceny demonstracyjne — to nie są aktualne ceny sklepów.",
+  "priceUnknown": "cena nieznana",
+  "checkPackaging": "Zawsze sprawdzaj skład na opakowaniu produktu.",
+  "approxNote": "Wartości przybliżone",
+  "navMenu": "Menu",
+  "navShopping": "Zakupy",
+  "navPantry": "Zapasy",
+  "navPromotions": "Promocje",
+  "navProfile": "Profil",
+  "obStepOf": "Krok {step} z {total}",
+  "@obStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "obWelcomeTitle": "Zaplanuj tydzień w 2 minuty",
+  "obLangTitle": "Język i lokalizacja",
+  "obLangDesc": "Lokalizacja pomaga dobrać regionalne promocje. GPS nie jest wymagany.",
+  "cityLabel": "Miasto",
+  "postalLabel": "Kod pocztowy (np. 00-001)",
+  "obStoresTitle": "Gdzie robisz zakupy?",
+  "obStoresDesc": "Wybierz jeden lub kilka sklepów.",
+  "storeStatusDemo": "ceny demo",
+  "storeStatusNone": "brak danych o cenach",
+  "storeStatusManual": "ceny importowane",
+  "storeStatusLive": "aktualne ceny",
+  "obWhoTitle": "Kto będzie jeść?",
+  "obWhoDesc": "Porcje możesz dopasować dla każdej osoby.",
+  "adults": "Dorośli",
+  "teens": "Nastolatki",
+  "children": "Dzieci",
+  "portionSize": "Porcja",
+  "portionHint": "100% = standardowa porcja z przepisu. Dostosuj według apetytu — to nie jest norma medyczna.",
+  "memberName": "Imię",
+  "ageAdult": "Dorosły",
+  "ageTeen": "Nastolatek",
+  "ageChild": "Dziecko",
+  "obMealsTitle": "Które posiłki planujemy?",
+  "obMealsDesc": "Zaznacz dowolną liczbę.",
+  "mealBreakfast": "Śniadanie",
+  "mealSecondBreakfast": "Drugie śniadanie",
+  "mealLunch": "Obiad",
+  "mealAfternoonSnack": "Podwieczorek",
+  "mealDinner": "Kolacja",
+  "mealSnack": "Przekąska",
+  "obDaysTitle": "W które dni?",
+  "obDaysDesc": "Możesz gotować na zapas — np. w niedzielę na kilka dni.",
+  "eatDaysLabel": "Dni z menu",
+  "cookDaysLabel": "Dni gotowania",
+  "dayMon": "Pn",
+  "dayTue": "Wt",
+  "dayWed": "Śr",
+  "dayThu": "Cz",
+  "dayFri": "Pt",
+  "daySat": "So",
+  "daySun": "Nd",
+  "obKitchenTitle": "Twoja kuchnia",
+  "obKitchenDesc": "Pokażemy tylko przepisy, które da się przygotować.",
+  "obDietTitle": "Sposób odżywiania",
+  "obDietDesc": "Dieta ścisła to twarde ograniczenie. Preferencje wpływają tylko na wybór.",
+  "strictLabel": "ścisła",
+  "dietNone": "Bez ograniczeń",
+  "dietVegetarian": "Wegetariańska",
+  "dietVegan": "Wegańska",
+  "dietPescetarian": "Peskatariańska",
+  "dietKeto": "Keto",
+  "dietLowCarb": "Niskowęglowodanowa",
+  "dietHighProtein": "Wysokobiałkowa",
+  "dietMediterranean": "Śródziemnomorska",
+  "dietFasting": "Postna",
+  "dietHome": "Kuchnia domowa",
+  "dietLactoseFree": "Bez laktozy",
+  "dietGlutenFree": "Bez glutenu",
+  "dietCustom": "Indywidualna",
+  "obStyleTitle": "Styl gotowania",
+  "obStyleDesc": "Limity czasu wykluczają dłuższe przepisy.",
+  "styleQuick": "Szybko i prosto",
+  "styleUnder15": "Do 15 minut",
+  "styleUnder30": "Do 30 minut",
+  "styleUnder60": "Do 60 minut",
+  "styleOnePan": "Jedna patelnia",
+  "styleMinimalDishes": "Mało zmywania",
+  "styleBatchCooking": "Gotowanie na zapas",
+  "styleFamily": "Dania rodzinne",
+  "styleClassic": "Domowa klasyka",
+  "styleMoreVeg": "Więcej warzyw",
+  "styleMoreFiber": "Więcej błonnika",
+  "styleRestaurant": "Jak w restauracji",
+  "styleTakeaway": "Jak z dostawy",
+  "styleBudget": "Maksymalnie tanio",
+  "obCaloriesTitle": "Kalorie i makroskładniki",
+  "obCaloriesDesc": "Obliczenia są przybliżone i nie zastępują porady dietetyka.",
+  "calNone": "Bez liczenia kalorii",
+  "calManual": "Podam własne cele",
+  "calEstimate": "Oblicz orientacyjnie",
+  "kcal": "kcal",
+  "protein": "Białko",
+  "fat": "Tłuszcz",
+  "carbs": "Węglowodany",
+  "fiber": "Błonnik",
+  "goalMaintain": "Utrzymanie wagi",
+  "goalGain": "Przyrost masy",
+  "goalLose": "Redukcja",
+  "estimateDisclaimer": "Wzór Mifflina–St Jeora × aktywność. Tylko dla dorosłych; nie stosujemy celów redukcji wobec dzieci.",
+  "sexMale": "Mężczyzna",
+  "sexFemale": "Kobieta",
+  "ageLabel": "Wiek",
+  "weightKg": "Waga (kg)",
+  "heightCm": "Wzrost (cm)",
+  "activityLabel": "Aktywność",
+  "activitySedentary": "Siedząca",
+  "activityLight": "Lekka",
+  "activityModerate": "Umiarkowana",
+  "activityActive": "Wysoka",
+  "calculate": "Oblicz",
+  "obAllergyTitle": "Alergie",
+  "obAllergyDesc": "Alergeny są bezwzględnie wykluczane z menu.",
+  "avoidTraces": "Wykluczaj też „może zawierać”",
+  "customAllergen": "Inny alergen (wpisz)",
+  "consentHealthTitle": "Zgoda na przetwarzanie danych o alergiach",
+  "consentHealthBody": "Dane o alergiach to dane wrażliwe. Używamy ich wyłącznie do układania menu i nie przekazujemy ich podmiotom trzecim. Zgodę możesz wycofać w profilu — dane zostaną wtedy usunięte.",
+  "consentAgree": "Wyrażam zgodę",
+  "obDislikeTitle": "Czego nie lubisz?",
+  "obDislikeDesc": "Te produkty nie pojawią się w menu.",
+  "noSpicy": "Ostre potrawy",
+  "obPantryTitle": "Co masz już w domu?",
+  "obPantryDesc": "Wykorzystamy zapasy, zwłaszcza te z krótkim terminem.",
+  "quantityUnknown": "Ilość nieznana",
+  "expiresOn": "Termin ważności",
+  "obLoyaltyTitle": "Karty lojalnościowe",
+  "obLoyaltyDesc": "Nie pytamy o hasła. Zaznacz tylko, z których programów korzystasz.",
+  "activatesCoupons": "Aktywuję kupony w aplikacji",
+  "obBudgetTitle": "Twój budżet",
+  "obBudgetDesc": "Nie przekroczymy go bez Twojej zgody.",
+  "budgetAmount": "Kwota (zł)",
+  "periodDay": "Dzień",
+  "periodWeek": "Tydzień",
+  "periodTwoWeeks": "2 tygodnie",
+  "periodMonth": "Miesiąc",
+  "allowOverBudget": "Pozwól przekroczyć budżet",
+  "obGenerateTitle": "Wszystko gotowe!",
+  "obGenerateDesc": "Ułożymy menu i listę zakupów na podstawie Twoich ustawień.",
+  "generatePlan": "Ułóż menu",
+  "generatingTitle": "Układamy Twój plan",
+  "generatingInProgress": "Trwa obliczanie — to zwykle kilka sekund.",
+  "generationDone": "Gotowe. Tak przebiegło układanie planu:",
+  "stage_fetch_offers": "Pobranie aktualnych ofert",
+  "stage_check_pantry": "Sprawdzenie zapasów",
+  "stage_filter_recipes": "Filtrowanie przepisów",
+  "stage_optimize_menu_and_basket": "Układanie menu i optymalizacja koszyka",
+  "stage_calculate_packages": "Wyliczenie kosztu opakowań",
+  "stage_verify_constraints": "Sprawdzenie ograniczeń",
+  "stage_build_shopping_list": "Utworzenie listy zakupów",
+  "seePlan": "Zobacz menu",
+  "weekOf": "Tydzień od {date}",
+  "@weekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLabel": "Budżet",
+  "basketCost": "Koszyk",
+  "budgetLeft": "Zostaje",
+  "overBudget": "Ponad budżet",
+  "promoSavings": "Oszczędność na promocjach",
+  "pricesAsOf": "Ceny z {date}",
+  "@pricesAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priceCoverage": "{pct}% cen potwierdzonych",
+  "@priceCoverage": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsToBuy": "{count} produktów do kupienia",
+  "@itemsToBuy": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "goToShopping": "Lista zakupów",
+  "usedCost": "Zużyte składniki",
+  "leftoverValue": "Zostanie w zapasach",
+  "perPortion": "{price} / porcja",
+  "@perPortion": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "portionsCount": "{count} porcji",
+  "@portionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesShort": "{min} min",
+  "@minutesShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "replace": "Zamień",
+  "markCooked": "Ugotowane",
+  "noPlanTitle": "Nie masz jeszcze menu",
+  "noPlanDesc": "Ułóż plan na ten tydzień jednym przyciskiem.",
+  "regenerate": "Ułóż od nowa",
+  "alternativesTitle": "Wybierz inne danie",
+  "autoPick": "Wybierz za mnie",
+  "preparedAhead": "Przygotowane {days} dni wcześniej",
+  "@preparedAhead": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "freezeNote": "Zamroź porcję",
+  "usingAlternative": "Wersja na: {name}",
+  "@usingAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changePortions": "Liczba porcji",
+  "errBudgetTooLow": "Budżet jest za niski. Minimalny koszt to ok. {min}.",
+  "@errBudgetTooLow": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "errNoRecipes": "Żaden przepis nie spełnia Twoich ograniczeń dla niektórych posiłków.",
+  "errNoPriceData": "Wybrane sklepy nie mają jeszcze danych o cenach.",
+  "errStoreLimit": "Nie wszystkie produkty są dostępne w wybranej liczbie sklepów.",
+  "allergenNeverRelaxed": "Ograniczeń alergenowych nigdy nie łagodzimy.",
+  "modeLabel": "Tryb planowania",
+  "modeCheapest": "Maksymalna oszczędność",
+  "modeBalanced": "Zbilansowane odżywianie",
+  "modeVariety": "Maksymalna różnorodność",
+  "modeMinTime": "Najmniej czasu",
+  "modePantry": "Wykorzystaj zapasy",
+  "modeSingleStore": "Wszystko w jednym sklepie",
+  "modeMultiStore": "Najlepszy koszyk z kilku sklepów",
+  "ingredients": "Składniki",
+  "steps": "Przygotowanie",
+  "servings": "Porcje",
+  "prepTime": "Przygotowanie",
+  "cookTime": "Gotowanie",
+  "difficulty": "Trudność",
+  "nutritionPerServing": "Na porcję",
+  "costIngredients": "Koszt zużytych składników",
+  "costPackages": "Koszt opakowań",
+  "costPerServing": "Koszt porcji",
+  "equipment": "Sprzęt",
+  "allergens": "Alergeny",
+  "mayContain": "może zawierać",
+  "storage": "Przechowywanie",
+  "substitutions": "Zamienniki",
+  "favorite": "Ulubione",
+  "share": "Udostępnij",
+  "rate": "Oceń",
+  "startCooking": "Tryb gotowania",
+  "stepOf": "Krok {step} / {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "startTimer": "Minutnik {min} min",
+  "@startTimer": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "timerDone": "Czas minął!",
+  "keepScreenOn": "Ekran nie wygaśnie",
+  "forThisStep": "W tym kroku",
+  "optional": "opcjonalnie",
+  "droppedForYou": "pominięte (Twoje ograniczenia)",
+  "notEligible": "Nie pasuje do Twoich ograniczeń",
+  "next": "Dalej",
+  "previous": "Wstecz",
+  "finish": "Zakończ",
+  "recipesTitle": "Przepisy",
+  "shoppingTitle": "Lista zakupów",
+  "byStore": "Sklepy",
+  "byCategory": "Kategorie",
+  "remaining": "Pozostało",
+  "total": "Razem",
+  "savings": "Oszczędzasz",
+  "addItem": "Dodaj produkt",
+  "itemName": "Nazwa produktu",
+  "toPantry": "Dodaj kupione do zapasów",
+  "addedToPantry": "Dodano {count} produktów do zapasów",
+  "@addedToPantry": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "exportList": "Eksportuj / udostępnij",
+  "copiedToClipboard": "Skopiowano do schowka",
+  "promoUntil": "do {date}",
+  "@promoUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryUnknownNote": "Masz to w domu (ilość nieznana) — sprawdź przed zakupem",
+  "emptyShopping": "Lista jest pusta. Ułóż menu, aby ją utworzyć.",
+  "syncPending": "{count} zmian czeka na synchronizację",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "compareStores": "Porównaj sklepy",
+  "cheapestComplete": "Najtańszy pełny koszyk",
+  "incompleteBasket": "Niepełny koszyk",
+  "missingItems": "Brakuje {count}",
+  "@missingItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "splitTwoStores": "Najlepszy podział na 2 sklepy",
+  "packagesShort": "{count} × {size}",
+  "@packagesShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "needed": "potrzeba {qty}",
+  "@needed": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryTitle": "Wirtualna lodówka",
+  "storageFridge": "Lodówka",
+  "storageFreezer": "Zamrażarka",
+  "storageCupboard": "Szafka",
+  "addProduct": "Dodaj produkt",
+  "consume": "Zużyj",
+  "discard": "Wyrzuć",
+  "setQuantity": "Ustaw ilość",
+  "undo": "Cofnij",
+  "expiresIn": "{days} dni",
+  "@expiresIn": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "expired": "Po terminie",
+  "expiringSoon": "Kończy się termin",
+  "emptyPantry": "Brak produktów. Dodaj to, co masz w domu.",
+  "quantity": "Ilość",
+  "unit": "Jednostka",
+  "productSearch": "Szukaj produktu (np. kurczak, ziemniaki)",
+  "history": "Historia",
+  "promotionsTitle": "Promocje w Twoich sklepach",
+  "requiresCard": "Wymaga karty {name}",
+  "@requiresCard": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requiresCoupon": "Wymaga aktywacji kuponu",
+  "reason_loyalty_required": "Nie masz tej karty",
+  "reason_coupon_not_activated": "Kupon nieaktywowany",
+  "reason_wrong_day": "Obowiązuje w inne dni",
+  "reason_region": "Promocja regionalna",
+  "reason_basket_threshold": "Wymaga minimalnej wartości koszyka",
+  "validUntil": "Ważna do {date}",
+  "@validUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyPromotions": "Brak aktualnych promocji w wybranych sklepach.",
+  "regularPrice": "Cena regularna {price}",
+  "@regularPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTitle": "Profil",
+  "language": "Język",
+  "householdMembers": "Domownicy i porcje",
+  "dislikes": "Nielubiane produkty",
+  "stores": "Sklepy",
+  "loyalty": "Karty lojalnościowe",
+  "nutritionGoals": "Cele żywieniowe",
+  "notifications": "Powiadomienia",
+  "favorites": "Ulubione przepisy",
+  "planHistory": "Historia menu",
+  "exportData": "Eksportuj moje dane",
+  "deleteAccount": "Usuń konto",
+  "deleteConfirm": "Na pewno? Usuniemy trwale konto i wszystkie dane gospodarstwa. Tej operacji nie można cofnąć.",
+  "guestMode": "Tryb gościa",
+  "upgradeAccount": "Załóż konto (zachowasz dane)",
+  "email": "E-mail",
+  "password": "Hasło (min. 8 znaków)",
+  "theme": "Motyw",
+  "themeSystem": "Systemowy",
+  "themeLight": "Jasny",
+  "themeDark": "Ciemny",
+  "editSettings": "Zmień ustawienia planowania",
+  "maxStores": "Maks. liczba sklepów",
+  "family": "Rodzina",
+  "inviteCode": "Kod zaproszenia: {code}",
+  "@inviteCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "joinHousehold": "Dołącz do rodziny",
+  "withdrawConsent": "Wycofaj zgodę na dane o alergiach",
+  "privacyNote": "Twoje dane są przetwarzane zgodnie z RODO. Nie przekazujemy danych o zdrowiu do zewnętrznych usług AI.",
+  "quietHours": "Cisza nocna {from}–{to}",
+  "@quietHours": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "notifExpiry": "Kończący się termin produktów",
+  "notifDeals": "Nowe promocje na ulubione produkty",
+  "notifPlan": "Przypomnienie o menu na nowy tydzień",
+  "notifShopping": "Przypomnienie o zakupach",
+  "dataSources": "Źródła danych o cenach"
+}

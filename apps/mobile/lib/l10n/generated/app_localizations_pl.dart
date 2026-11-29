@@ -1,0 +1,1042 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Polish (`pl`).
+class AppLocalizationsPl extends AppLocalizations {
+  AppLocalizationsPl([String locale = 'pl']) : super(locale);
+
+  @override
+  String get continueLabel => 'Dalej';
+
+  @override
+  String get back => 'Wstecz';
+
+  @override
+  String get skip => 'Pomiń';
+
+  @override
+  String get save => 'Zapisz';
+
+  @override
+  String get cancel => 'Anuluj';
+
+  @override
+  String get retry => 'Spróbuj ponownie';
+
+  @override
+  String get done => 'Gotowe';
+
+  @override
+  String get add => 'Dodaj';
+
+  @override
+  String get delete => 'Usuń';
+
+  @override
+  String get close => 'Zamknij';
+
+  @override
+  String get search => 'Szukaj';
+
+  @override
+  String get loading => 'Ładowanie…';
+
+  @override
+  String get errorGeneric => 'Coś poszło nie tak.';
+
+  @override
+  String get errorNetwork => 'Brak połączenia z serwerem.';
+
+  @override
+  String get offlineBanner => 'Tryb offline — zmiany zsynchronizujemy później';
+
+  @override
+  String get demoBadge => 'DEMO';
+
+  @override
+  String get demoPricesBanner =>
+      'Ceny demonstracyjne — to nie są aktualne ceny sklepów.';
+
+  @override
+  String get priceUnknown => 'cena nieznana';
+
+  @override
+  String get checkPackaging => 'Zawsze sprawdzaj skład na opakowaniu produktu.';
+
+  @override
+  String get approxNote => 'Wartości przybliżone';
+
+  @override
+  String get navMenu => 'Menu';
+
+  @override
+  String get navShopping => 'Zakupy';
+
+  @override
+  String get navPantry => 'Zapasy';
+
+  @override
+  String get navPromotions => 'Promocje';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String obStepOf(String step, String total) {
+    return 'Krok $step z $total';
+  }
+
+  @override
+  String get obWelcomeTitle => 'Zaplanuj tydzień w 2 minuty';
+
+  @override
+  String get obLangTitle => 'Język i lokalizacja';
+
+  @override
+  String get obLangDesc =>
+      'Lokalizacja pomaga dobrać regionalne promocje. GPS nie jest wymagany.';
+
+  @override
+  String get cityLabel => 'Miasto';
+
+  @override
+  String get postalLabel => 'Kod pocztowy (np. 00-001)';
+
+  @override
+  String get obStoresTitle => 'Gdzie robisz zakupy?';
+
+  @override
+  String get obStoresDesc => 'Wybierz jeden lub kilka sklepów.';
+
+  @override
+  String get storeStatusDemo => 'ceny demo';
+
+  @override
+  String get storeStatusNone => 'brak danych o cenach';
+
+  @override
+  String get storeStatusManual => 'ceny importowane';
+
+  @override
+  String get storeStatusLive => 'aktualne ceny';
+
+  @override
+  String get obWhoTitle => 'Kto będzie jeść?';
+
+  @override
+  String get obWhoDesc => 'Porcje możesz dopasować dla każdej osoby.';
+
+  @override
+  String get adults => 'Dorośli';
+
+  @override
+  String get teens => 'Nastolatki';
+
+  @override
+  String get children => 'Dzieci';
+
+  @override
+  String get portionSize => 'Porcja';
+
+  @override
+  String get portionHint =>
+      '100% = standardowa porcja z przepisu. Dostosuj według apetytu — to nie jest norma medyczna.';
+
+  @override
+  String get memberName => 'Imię';
+
+  @override
+  String get ageAdult => 'Dorosły';
+
+  @override
+  String get ageTeen => 'Nastolatek';
+
+  @override
+  String get ageChild => 'Dziecko';
+
+  @override
+  String get obMealsTitle => 'Które posiłki planujemy?';
+
+  @override
+  String get obMealsDesc => 'Zaznacz dowolną liczbę.';
+
+  @override
+  String get mealBreakfast => 'Śniadanie';
+
+  @override
+  String get mealSecondBreakfast => 'Drugie śniadanie';
+
+  @override
+  String get mealLunch => 'Obiad';
+
+  @override
+  String get mealAfternoonSnack => 'Podwieczorek';
+
+  @override
+  String get mealDinner => 'Kolacja';
+
+  @override
+  String get mealSnack => 'Przekąska';
+
+  @override
+  String get obDaysTitle => 'W które dni?';
+
+  @override
+  String get obDaysDesc =>
+      'Możesz gotować na zapas — np. w niedzielę na kilka dni.';
+
+  @override
+  String get eatDaysLabel => 'Dni z menu';
+
+  @override
+  String get cookDaysLabel => 'Dni gotowania';
+
+  @override
+  String get dayMon => 'Pn';
+
+  @override
+  String get dayTue => 'Wt';
+
+  @override
+  String get dayWed => 'Śr';
+
+  @override
+  String get dayThu => 'Cz';
+
+  @override
+  String get dayFri => 'Pt';
+
+  @override
+  String get daySat => 'So';
+
+  @override
+  String get daySun => 'Nd';
+
+  @override
+  String get obKitchenTitle => 'Twoja kuchnia';
+
+  @override
+  String get obKitchenDesc =>
+      'Pokażemy tylko przepisy, które da się przygotować.';
+
+  @override
+  String get obDietTitle => 'Sposób odżywiania';
+
+  @override
+  String get obDietDesc =>
+      'Dieta ścisła to twarde ograniczenie. Preferencje wpływają tylko na wybór.';
+
+  @override
+  String get strictLabel => 'ścisła';
+
+  @override
+  String get dietNone => 'Bez ograniczeń';
+
+  @override
+  String get dietVegetarian => 'Wegetariańska';
+
+  @override
+  String get dietVegan => 'Wegańska';
+
+  @override
+  String get dietPescetarian => 'Peskatariańska';
+
+  @override
+  String get dietKeto => 'Keto';
+
+  @override
+  String get dietLowCarb => 'Niskowęglowodanowa';
+
+  @override
+  String get dietHighProtein => 'Wysokobiałkowa';
+
+  @override
+  String get dietMediterranean => 'Śródziemnomorska';
+
+  @override
+  String get dietFasting => 'Postna';
+
+  @override
+  String get dietHome => 'Kuchnia domowa';
+
+  @override
+  String get dietLactoseFree => 'Bez laktozy';
+
+  @override
+  String get dietGlutenFree => 'Bez glutenu';
+
+  @override
+  String get dietCustom => 'Indywidualna';
+
+  @override
+  String get obStyleTitle => 'Styl gotowania';
+
+  @override
+  String get obStyleDesc => 'Limity czasu wykluczają dłuższe przepisy.';
+
+  @override
+  String get styleQuick => 'Szybko i prosto';
+
+  @override
+  String get styleUnder15 => 'Do 15 minut';
+
+  @override
+  String get styleUnder30 => 'Do 30 minut';
+
+  @override
+  String get styleUnder60 => 'Do 60 minut';
+
+  @override
+  String get styleOnePan => 'Jedna patelnia';
+
+  @override
+  String get styleMinimalDishes => 'Mało zmywania';
+
+  @override
+  String get styleBatchCooking => 'Gotowanie na zapas';
+
+  @override
+  String get styleFamily => 'Dania rodzinne';
+
+  @override
+  String get styleClassic => 'Domowa klasyka';
+
+  @override
+  String get styleMoreVeg => 'Więcej warzyw';
+
+  @override
+  String get styleMoreFiber => 'Więcej błonnika';
+
+  @override
+  String get styleRestaurant => 'Jak w restauracji';
+
+  @override
+  String get styleTakeaway => 'Jak z dostawy';
+
+  @override
+  String get styleBudget => 'Maksymalnie tanio';
+
+  @override
+  String get obCaloriesTitle => 'Kalorie i makroskładniki';
+
+  @override
+  String get obCaloriesDesc =>
+      'Obliczenia są przybliżone i nie zastępują porady dietetyka.';
+
+  @override
+  String get calNone => 'Bez liczenia kalorii';
+
+  @override
+  String get calManual => 'Podam własne cele';
+
+  @override
+  String get calEstimate => 'Oblicz orientacyjnie';
+
+  @override
+  String get kcal => 'kcal';
+
+  @override
+  String get protein => 'Białko';
+
+  @override
+  String get fat => 'Tłuszcz';
+
+  @override
+  String get carbs => 'Węglowodany';
+
+  @override
+  String get fiber => 'Błonnik';
+
+  @override
+  String get goalMaintain => 'Utrzymanie wagi';
+
+  @override
+  String get goalGain => 'Przyrost masy';
+
+  @override
+  String get goalLose => 'Redukcja';
+
+  @override
+  String get estimateDisclaimer =>
+      'Wzór Mifflina–St Jeora × aktywność. Tylko dla dorosłych; nie stosujemy celów redukcji wobec dzieci.';
+
+  @override
+  String get sexMale => 'Mężczyzna';
+
+  @override
+  String get sexFemale => 'Kobieta';
+
+  @override
+  String get ageLabel => 'Wiek';
+
+  @override
+  String get weightKg => 'Waga (kg)';
+
+  @override
+  String get heightCm => 'Wzrost (cm)';
+
+  @override
+  String get activityLabel => 'Aktywność';
+
+  @override
+  String get activitySedentary => 'Siedząca';
+
+  @override
+  String get activityLight => 'Lekka';
+
+  @override
+  String get activityModerate => 'Umiarkowana';
+
+  @override
+  String get activityActive => 'Wysoka';
+
+  @override
+  String get calculate => 'Oblicz';
+
+  @override
+  String get obAllergyTitle => 'Alergie';
+
+  @override
+  String get obAllergyDesc => 'Alergeny są bezwzględnie wykluczane z menu.';
+
+  @override
+  String get avoidTraces => 'Wykluczaj też „może zawierać”';
+
+  @override
+  String get customAllergen => 'Inny alergen (wpisz)';
+
+  @override
+  String get consentHealthTitle => 'Zgoda na przetwarzanie danych o alergiach';
+
+  @override
+  String get consentHealthBody =>
+      'Dane o alergiach to dane wrażliwe. Używamy ich wyłącznie do układania menu i nie przekazujemy ich podmiotom trzecim. Zgodę możesz wycofać w profilu — dane zostaną wtedy usunięte.';
+
+  @override
+  String get consentAgree => 'Wyrażam zgodę';
+
+  @override
+  String get obDislikeTitle => 'Czego nie lubisz?';
+
+  @override
+  String get obDislikeDesc => 'Te produkty nie pojawią się w menu.';
+
+  @override
+  String get noSpicy => 'Ostre potrawy';
+
+  @override
+  String get obPantryTitle => 'Co masz już w domu?';
+
+  @override
+  String get obPantryDesc =>
+      'Wykorzystamy zapasy, zwłaszcza te z krótkim terminem.';
+
+  @override
+  String get quantityUnknown => 'Ilość nieznana';
+
+  @override
+  String get expiresOn => 'Termin ważności';
+
+  @override
+  String get obLoyaltyTitle => 'Karty lojalnościowe';
+
+  @override
+  String get obLoyaltyDesc =>
+      'Nie pytamy o hasła. Zaznacz tylko, z których programów korzystasz.';
+
+  @override
+  String get activatesCoupons => 'Aktywuję kupony w aplikacji';
+
+  @override
+  String get obBudgetTitle => 'Twój budżet';
+
+  @override
+  String get obBudgetDesc => 'Nie przekroczymy go bez Twojej zgody.';
+
+  @override
+  String get budgetAmount => 'Kwota (zł)';
+
+  @override
+  String get periodDay => 'Dzień';
+
+  @override
+  String get periodWeek => 'Tydzień';
+
+  @override
+  String get periodTwoWeeks => '2 tygodnie';
+
+  @override
+  String get periodMonth => 'Miesiąc';
+
+  @override
+  String get allowOverBudget => 'Pozwól przekroczyć budżet';
+
+  @override
+  String get obGenerateTitle => 'Wszystko gotowe!';
+
+  @override
+  String get obGenerateDesc =>
+      'Ułożymy menu i listę zakupów na podstawie Twoich ustawień.';
+
+  @override
+  String get generatePlan => 'Ułóż menu';
+
+  @override
+  String get generatingTitle => 'Układamy Twój plan';
+
+  @override
+  String get generatingInProgress =>
+      'Trwa obliczanie — to zwykle kilka sekund.';
+
+  @override
+  String get generationDone => 'Gotowe. Tak przebiegło układanie planu:';
+
+  @override
+  String get stage_fetch_offers => 'Pobranie aktualnych ofert';
+
+  @override
+  String get stage_check_pantry => 'Sprawdzenie zapasów';
+
+  @override
+  String get stage_filter_recipes => 'Filtrowanie przepisów';
+
+  @override
+  String get stage_optimize_menu_and_basket =>
+      'Układanie menu i optymalizacja koszyka';
+
+  @override
+  String get stage_calculate_packages => 'Wyliczenie kosztu opakowań';
+
+  @override
+  String get stage_verify_constraints => 'Sprawdzenie ograniczeń';
+
+  @override
+  String get stage_build_shopping_list => 'Utworzenie listy zakupów';
+
+  @override
+  String get seePlan => 'Zobacz menu';
+
+  @override
+  String weekOf(String date) {
+    return 'Tydzień od $date';
+  }
+
+  @override
+  String get budgetLabel => 'Budżet';
+
+  @override
+  String get basketCost => 'Koszyk';
+
+  @override
+  String get budgetLeft => 'Zostaje';
+
+  @override
+  String get overBudget => 'Ponad budżet';
+
+  @override
+  String get promoSavings => 'Oszczędność na promocjach';
+
+  @override
+  String pricesAsOf(String date) {
+    return 'Ceny z $date';
+  }
+
+  @override
+  String priceCoverage(String pct) {
+    return '$pct% cen potwierdzonych';
+  }
+
+  @override
+  String itemsToBuy(String count) {
+    return '$count produktów do kupienia';
+  }
+
+  @override
+  String get goToShopping => 'Lista zakupów';
+
+  @override
+  String get usedCost => 'Zużyte składniki';
+
+  @override
+  String get leftoverValue => 'Zostanie w zapasach';
+
+  @override
+  String perPortion(String price) {
+    return '$price / porcja';
+  }
+
+  @override
+  String portionsCount(String count) {
+    return '$count porcji';
+  }
+
+  @override
+  String minutesShort(String min) {
+    return '$min min';
+  }
+
+  @override
+  String get replace => 'Zamień';
+
+  @override
+  String get markCooked => 'Ugotowane';
+
+  @override
+  String get noPlanTitle => 'Nie masz jeszcze menu';
+
+  @override
+  String get noPlanDesc => 'Ułóż plan na ten tydzień jednym przyciskiem.';
+
+  @override
+  String get regenerate => 'Ułóż od nowa';
+
+  @override
+  String get alternativesTitle => 'Wybierz inne danie';
+
+  @override
+  String get autoPick => 'Wybierz za mnie';
+
+  @override
+  String preparedAhead(String days) {
+    return 'Przygotowane $days dni wcześniej';
+  }
+
+  @override
+  String get freezeNote => 'Zamroź porcję';
+
+  @override
+  String usingAlternative(String name) {
+    return 'Wersja na: $name';
+  }
+
+  @override
+  String get changePortions => 'Liczba porcji';
+
+  @override
+  String errBudgetTooLow(String min) {
+    return 'Budżet jest za niski. Minimalny koszt to ok. $min.';
+  }
+
+  @override
+  String get errNoRecipes =>
+      'Żaden przepis nie spełnia Twoich ograniczeń dla niektórych posiłków.';
+
+  @override
+  String get errNoPriceData =>
+      'Wybrane sklepy nie mają jeszcze danych o cenach.';
+
+  @override
+  String get errStoreLimit =>
+      'Nie wszystkie produkty są dostępne w wybranej liczbie sklepów.';
+
+  @override
+  String get allergenNeverRelaxed =>
+      'Ograniczeń alergenowych nigdy nie łagodzimy.';
+
+  @override
+  String get modeLabel => 'Tryb planowania';
+
+  @override
+  String get modeCheapest => 'Maksymalna oszczędność';
+
+  @override
+  String get modeBalanced => 'Zbilansowane odżywianie';
+
+  @override
+  String get modeVariety => 'Maksymalna różnorodność';
+
+  @override
+  String get modeMinTime => 'Najmniej czasu';
+
+  @override
+  String get modePantry => 'Wykorzystaj zapasy';
+
+  @override
+  String get modeSingleStore => 'Wszystko w jednym sklepie';
+
+  @override
+  String get modeMultiStore => 'Najlepszy koszyk z kilku sklepów';
+
+  @override
+  String get ingredients => 'Składniki';
+
+  @override
+  String get steps => 'Przygotowanie';
+
+  @override
+  String get servings => 'Porcje';
+
+  @override
+  String get prepTime => 'Przygotowanie';
+
+  @override
+  String get cookTime => 'Gotowanie';
+
+  @override
+  String get difficulty => 'Trudność';
+
+  @override
+  String get nutritionPerServing => 'Na porcję';
+
+  @override
+  String get costIngredients => 'Koszt zużytych składników';
+
+  @override
+  String get costPackages => 'Koszt opakowań';
+
+  @override
+  String get costPerServing => 'Koszt porcji';
+
+  @override
+  String get equipment => 'Sprzęt';
+
+  @override
+  String get allergens => 'Alergeny';
+
+  @override
+  String get mayContain => 'może zawierać';
+
+  @override
+  String get storage => 'Przechowywanie';
+
+  @override
+  String get substitutions => 'Zamienniki';
+
+  @override
+  String get favorite => 'Ulubione';
+
+  @override
+  String get share => 'Udostępnij';
+
+  @override
+  String get rate => 'Oceń';
+
+  @override
+  String get startCooking => 'Tryb gotowania';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Krok $step / $total';
+  }
+
+  @override
+  String startTimer(String min) {
+    return 'Minutnik $min min';
+  }
+
+  @override
+  String get timerDone => 'Czas minął!';
+
+  @override
+  String get keepScreenOn => 'Ekran nie wygaśnie';
+
+  @override
+  String get forThisStep => 'W tym kroku';
+
+  @override
+  String get optional => 'opcjonalnie';
+
+  @override
+  String get droppedForYou => 'pominięte (Twoje ograniczenia)';
+
+  @override
+  String get notEligible => 'Nie pasuje do Twoich ograniczeń';
+
+  @override
+  String get next => 'Dalej';
+
+  @override
+  String get previous => 'Wstecz';
+
+  @override
+  String get finish => 'Zakończ';
+
+  @override
+  String get recipesTitle => 'Przepisy';
+
+  @override
+  String get shoppingTitle => 'Lista zakupów';
+
+  @override
+  String get byStore => 'Sklepy';
+
+  @override
+  String get byCategory => 'Kategorie';
+
+  @override
+  String get remaining => 'Pozostało';
+
+  @override
+  String get total => 'Razem';
+
+  @override
+  String get savings => 'Oszczędzasz';
+
+  @override
+  String get addItem => 'Dodaj produkt';
+
+  @override
+  String get itemName => 'Nazwa produktu';
+
+  @override
+  String get toPantry => 'Dodaj kupione do zapasów';
+
+  @override
+  String addedToPantry(String count) {
+    return 'Dodano $count produktów do zapasów';
+  }
+
+  @override
+  String get exportList => 'Eksportuj / udostępnij';
+
+  @override
+  String get copiedToClipboard => 'Skopiowano do schowka';
+
+  @override
+  String promoUntil(String date) {
+    return 'do $date';
+  }
+
+  @override
+  String get pantryUnknownNote =>
+      'Masz to w domu (ilość nieznana) — sprawdź przed zakupem';
+
+  @override
+  String get emptyShopping => 'Lista jest pusta. Ułóż menu, aby ją utworzyć.';
+
+  @override
+  String syncPending(String count) {
+    return '$count zmian czeka na synchronizację';
+  }
+
+  @override
+  String get compareStores => 'Porównaj sklepy';
+
+  @override
+  String get cheapestComplete => 'Najtańszy pełny koszyk';
+
+  @override
+  String get incompleteBasket => 'Niepełny koszyk';
+
+  @override
+  String missingItems(String count) {
+    return 'Brakuje $count';
+  }
+
+  @override
+  String get splitTwoStores => 'Najlepszy podział na 2 sklepy';
+
+  @override
+  String packagesShort(String count, String size) {
+    return '$count × $size';
+  }
+
+  @override
+  String needed(String qty) {
+    return 'potrzeba $qty';
+  }
+
+  @override
+  String get pantryTitle => 'Wirtualna lodówka';
+
+  @override
+  String get storageFridge => 'Lodówka';
+
+  @override
+  String get storageFreezer => 'Zamrażarka';
+
+  @override
+  String get storageCupboard => 'Szafka';
+
+  @override
+  String get addProduct => 'Dodaj produkt';
+
+  @override
+  String get consume => 'Zużyj';
+
+  @override
+  String get discard => 'Wyrzuć';
+
+  @override
+  String get setQuantity => 'Ustaw ilość';
+
+  @override
+  String get undo => 'Cofnij';
+
+  @override
+  String expiresIn(String days) {
+    return '$days dni';
+  }
+
+  @override
+  String get expired => 'Po terminie';
+
+  @override
+  String get expiringSoon => 'Kończy się termin';
+
+  @override
+  String get emptyPantry => 'Brak produktów. Dodaj to, co masz w domu.';
+
+  @override
+  String get quantity => 'Ilość';
+
+  @override
+  String get unit => 'Jednostka';
+
+  @override
+  String get productSearch => 'Szukaj produktu (np. kurczak, ziemniaki)';
+
+  @override
+  String get history => 'Historia';
+
+  @override
+  String get promotionsTitle => 'Promocje w Twoich sklepach';
+
+  @override
+  String requiresCard(String name) {
+    return 'Wymaga karty $name';
+  }
+
+  @override
+  String get requiresCoupon => 'Wymaga aktywacji kuponu';
+
+  @override
+  String get reason_loyalty_required => 'Nie masz tej karty';
+
+  @override
+  String get reason_coupon_not_activated => 'Kupon nieaktywowany';
+
+  @override
+  String get reason_wrong_day => 'Obowiązuje w inne dni';
+
+  @override
+  String get reason_region => 'Promocja regionalna';
+
+  @override
+  String get reason_basket_threshold => 'Wymaga minimalnej wartości koszyka';
+
+  @override
+  String validUntil(String date) {
+    return 'Ważna do $date';
+  }
+
+  @override
+  String get emptyPromotions =>
+      'Brak aktualnych promocji w wybranych sklepach.';
+
+  @override
+  String regularPrice(String price) {
+    return 'Cena regularna $price';
+  }
+
+  @override
+  String get profileTitle => 'Profil';
+
+  @override
+  String get language => 'Język';
+
+  @override
+  String get householdMembers => 'Domownicy i porcje';
+
+  @override
+  String get dislikes => 'Nielubiane produkty';
+
+  @override
+  String get stores => 'Sklepy';
+
+  @override
+  String get loyalty => 'Karty lojalnościowe';
+
+  @override
+  String get nutritionGoals => 'Cele żywieniowe';
+
+  @override
+  String get notifications => 'Powiadomienia';
+
+  @override
+  String get favorites => 'Ulubione przepisy';
+
+  @override
+  String get planHistory => 'Historia menu';
+
+  @override
+  String get exportData => 'Eksportuj moje dane';
+
+  @override
+  String get deleteAccount => 'Usuń konto';
+
+  @override
+  String get deleteConfirm =>
+      'Na pewno? Usuniemy trwale konto i wszystkie dane gospodarstwa. Tej operacji nie można cofnąć.';
+
+  @override
+  String get guestMode => 'Tryb gościa';
+
+  @override
+  String get upgradeAccount => 'Załóż konto (zachowasz dane)';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Hasło (min. 8 znaków)';
+
+  @override
+  String get theme => 'Motyw';
+
+  @override
+  String get themeSystem => 'Systemowy';
+
+  @override
+  String get themeLight => 'Jasny';
+
+  @override
+  String get themeDark => 'Ciemny';
+
+  @override
+  String get editSettings => 'Zmień ustawienia planowania';
+
+  @override
+  String get maxStores => 'Maks. liczba sklepów';
+
+  @override
+  String get family => 'Rodzina';
+
+  @override
+  String inviteCode(String code) {
+    return 'Kod zaproszenia: $code';
+  }
+
+  @override
+  String get joinHousehold => 'Dołącz do rodziny';
+
+  @override
+  String get withdrawConsent => 'Wycofaj zgodę na dane o alergiach';
+
+  @override
+  String get privacyNote =>
+      'Twoje dane są przetwarzane zgodnie z RODO. Nie przekazujemy danych o zdrowiu do zewnętrznych usług AI.';
+
+  @override
+  String quietHours(String from, String to) {
+    return 'Cisza nocna $from–$to';
+  }
+
+  @override
+  String get notifExpiry => 'Kończący się termin produktów';
+
+  @override
+  String get notifDeals => 'Nowe promocje na ulubione produkty';
+
+  @override
+  String get notifPlan => 'Przypomnienie o menu na nowy tydzień';
+
+  @override
+  String get notifShopping => 'Przypomnienie o zakupach';
+
+  @override
+  String get dataSources => 'Źródła danych o cenach';
+}

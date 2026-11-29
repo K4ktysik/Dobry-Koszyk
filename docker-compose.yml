@@ -1,0 +1,56 @@
+# Local / staging stack: PostgreSQL, Redis, API, background worker, nightly backups.
+# Usage: cp .env.example .env && docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dk}
+      POSTGRES_DB: ${POSTGRES_DB:-dobry_koszyk}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dk}"]
+      interval: 5s
+      retries: 10
+    ports: ["5432:5432"]
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  api:
+    build: {context: ., dockerfile: infrastructure/docker/backend.Dockerfile}
+    env_file: .env
+    environment:
+      DK_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-dk}:${POSTGRES_PASSWORD:-dk}@db:5432/${POSTGRES_DB:-dobry_koszyk}
+      DK_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+
+  worker:
+    build: {context: ., dockerfile: infrastructure/docker/backend.Dockerfile}
+    env_file: .env
+    environment:
+      DK_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-dk}:${POSTGRES_PASSWORD:-dk}@db:5432/${POSTGRES_DB:-dobry_koszyk}
+    command: ["python", "-m", "app.workers.scheduler"]
+    depends_on:
+      api: {condition: service_healthy}
+
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-dk}
+    volumes: [./backups:/backups, ./scripts/backup.sh:/backup.sh:ro]
+    entrypoint: ["sh", "-c", "while true; do sh /backup.sh; sleep 86400; done"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:

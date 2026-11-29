@@ -1,7 +1,9 @@
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api.v1 import (
     admin,
@@ -36,6 +38,10 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     for r in (auth, profiles, catalog, recipes, meal_plans, shopping_lists, pantry, prices, households, admin):
         app.include_router(r.router, prefix="/api/v1")
+
+    admin_dir = Path(__file__).resolve().parents[2] / "apps" / "admin"
+    if admin_dir.is_dir():  # web admin panel (static SPA talking to /api/v1/admin)
+        app.mount("/admin", StaticFiles(directory=admin_dir, html=True), name="admin")
 
     @app.get("/health", tags=["meta"])
     def health():
