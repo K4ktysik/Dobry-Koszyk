@@ -67,6 +67,14 @@ cd backend && .venv/bin/uvicorn app.main:app --reload
 cd apps/mobile && flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
 ```
 
+## Testing the APK on a phone (same Wi-Fi)
+
+1. Start the backend reachable from the network: `docker compose up` (port 8000 on all interfaces) or
+   `cd backend && .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000`. Allow port 8000 in the firewall.
+2. Find the computer's LAN IP (`ipconfig` on Windows, `ip addr` / `ifconfig` on Linux/macOS).
+3. Download the `android-apk` artifact from GitHub Actions (or run the CI workflow manually with your address),
+   install it, and if needed set **Profile → Server address** (also offered on the connection-error screen).
+
 ## Tests
 
 ```bash

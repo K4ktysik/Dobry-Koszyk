@@ -62,6 +62,11 @@ class ApiClient {
   }
 
   final TokenStorage _tokens;
+
+  /// Server root, e.g. http://192.168.1.10:8000 (without /api/v1).
+  String get baseUrl => dio.options.baseUrl.replaceFirst(RegExp(r'/api/v1$'), '');
+
+  void setBaseUrl(String url) => dio.options.baseUrl = '${normalizeServerUrl(url)}/api/v1';
   final Dio dio;
   String? _token;
   String language = 'pl';
@@ -102,4 +107,12 @@ class ApiClient {
   Future<T> patch<T>(String path, Object body) =>
       _wrap<T>(() => dio.patch(path, data: body, queryParameters: {'lang': language}));
   Future<T> delete<T>(String path) => _wrap<T>(() => dio.delete(path, queryParameters: {'lang': language}));
+}
+
+/// "192.168.1.10:8000" → "http://192.168.1.10:8000"; strips trailing slashes and /api/v1.
+String normalizeServerUrl(String input) {
+  var u = input.trim();
+  if (!u.startsWith('http://') && !u.startsWith('https://')) u = 'http://$u';
+  u = u.replaceFirst(RegExp(r'/+$'), '').replaceFirst(RegExp(r'/api/v1$'), '');
+  return u;
 }

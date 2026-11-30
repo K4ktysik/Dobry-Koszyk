@@ -75,7 +75,14 @@ void main() {
   });
 
   testWidgets('network error shows a retry state', (tester) async {
-    final adapter = FakeAdapter({'GET /profiles/me': (_) => (500, {'error': {'code': 'boom', 'message': 'Server error', 'details': null}})});
+    final adapter = FakeAdapter({
+      'GET /profiles/me': (_) => (
+        500,
+        {
+          'error': {'code': 'boom', 'message': 'Server error', 'details': null},
+        },
+      ),
+    });
     await tester.pumpWidget(await scope(adapter, lang: 'ru'));
     await tester.pumpAndSettle();
     expect(find.text('Что-то пошло не так.'), findsOneWidget);

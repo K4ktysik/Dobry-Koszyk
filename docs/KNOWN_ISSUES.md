@@ -5,7 +5,7 @@
 | K-01 | No licensed real-time price source for any chain | Plans use DEMO or manually imported prices | S0-04, S5-09..11 |
 | K-02 | Optimality not proven on full-week plans: with 103 recipes the reported bound gap is 50–75 % after 10 s (`summary.solver.gap_pct`). The bound is weak (LP relaxation of the meal assignment); actual plans are valid and varied (≈16 distinct dishes / 21 meals). If the solver finds nothing in time, a verified greedy plan is used (`solver.status = heuristic`). | Plans may not be the cheapest possible | S4-19 (LNS/decomposition, tighter bounds) |
 | K-03 | Generation takes up to `DK_OPTIMIZER_TIME_LIMIT_SECONDS` (default 10 s), synchronous | Waiting screen | S4-23 async jobs |
-| K-04 | Release APK builds in GitHub Actions (artifact `android-apk`, unsigned debug-key release build, API URL defaults to the emulator host `10.0.2.2`), but it has not been tested on a device; iOS not built | Unverified on devices; a phone needs `API_BASE_URL` pointing at a reachable server | S8-07/08, S9-02 |
+| K-04 | Release APK builds in GitHub Actions (artifact `android-apk`, unsigned debug-key release build, API URL defaults to `http://192.168.1.10:8000` and can be changed in the app), but it has not been tested on a device; iOS not built | Unverified on devices; a phone needs `API_BASE_URL` pointing at a reachable server | S8-07/08, S9-02 |
 | K-05 | Nutrition values are approximate generic reference values (`nutrition_verified=false`) | Shown with "~" and "approximate" | S3-07 |
 | K-06 | 103 recipes; few are keto/low-carb | Strict keto plans may be infeasible | S3-12 |
 | K-07 | Regional promotions are never applied (no verified postal-code → region mapping) | Conservative: possible missed savings | S5-16 |
@@ -17,3 +17,4 @@
 | K-13 | Rate limiter is per-process unless `DK_REDIS_URL` is set | Multi-worker deployments | set Redis |
 | K-14 | Mobile uses untyped JSON maps for API data | Refactoring risk | S2-35 |
 | K-15 | Barcode endpoint exists; camera scanner UI not yet | — | S6-01 |
+| K-16 | Android manifest allows cleartext HTTP (`usesCleartextTraffic`) for testing against a LAN server | Must be removed and HTTPS used before a store release | S9-02 |

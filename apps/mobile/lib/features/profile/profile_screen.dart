@@ -13,6 +13,7 @@ import '../../data/providers.dart';
 import '../../design/badges.dart';
 import '../../design/states.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'server_dialog.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -164,6 +165,12 @@ class ProfileScreen extends ConsumerWidget {
                     (prefs['quiet_hours'] as Map)['to'] as String,
                   ),
                 ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.dns_outlined),
+                title: Text(t.serverAddress),
+                subtitle: Text(ref.read(apiProvider).baseUrl),
+                onTap: () => showServerUrlDialog(context, ref),
               ),
               section(t.dataSources),
               Consumer(

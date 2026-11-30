@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/config.dart';
 import 'data/providers.dart';
 import 'design/states.dart';
+import 'features/profile/server_dialog.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'router.dart';
 import 'theme/theme.dart';
@@ -56,7 +57,19 @@ class DobryKoszykApp extends ConsumerWidget {
         localeResolutionCallback: resolveLocale,
         home: Scaffold(
           body: session.hasError
-              ? ErrorState(error: session.error!, onRetry: () => ref.invalidate(sessionProvider))
+              ? Builder(
+                  builder: (context) => Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ErrorState(error: session.error!, onRetry: () => ref.invalidate(sessionProvider)),
+                      TextButton.icon(
+                        icon: const Icon(Icons.dns_outlined),
+                        label: Text('${AppLocalizations.of(context).serverAddress}: ${ref.read(apiProvider).baseUrl}'),
+                        onPressed: () => showServerUrlDialog(context, ref),
+                      ),
+                    ],
+                  ),
+                )
               : const _Splash(),
         ),
       );

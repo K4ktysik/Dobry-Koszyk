@@ -9,7 +9,13 @@ typedef Json = Map<String, dynamic>;
 
 /// Overridden in main() after SharedPreferences is opened.
 final cacheProvider = Provider<LocalCache>((ref) => throw UnimplementedError('cacheProvider not overridden'));
-final apiProvider = Provider<ApiClient>((ref) => ApiClient(TokenStorage()));
+
+/// The server address can be changed at runtime (Profile → Server, or from the connection error screen);
+/// it is stored locally and overrides the build-time default.
+final apiProvider = Provider<ApiClient>((ref) {
+  final saved = ref.read(cacheProvider).getString('settings:api_url');
+  return ApiClient(TokenStorage(), baseUrl: saved == null ? null : normalizeServerUrl(saved));
+});
 
 // ------------------------------------------------------------------ settings (locale, theme)
 
@@ -35,6 +41,17 @@ class SettingsNotifier extends Notifier<AppSettings> {
     await ref.read(cacheProvider).setString('settings:lang', lang);
     ref.read(apiProvider).language = lang;
     state = AppSettings(locale: Locale(lang), themeMode: state.themeMode);
+  }
+
+  /// Changing the server means a different account database: the old token is dropped.
+  Future<void> setServerUrl(String url) async {
+    final normalized = normalizeServerUrl(url);
+    final api = ref.read(apiProvider);
+    if (normalized == api.baseUrl) return;
+    await ref.read(cacheProvider).setString('settings:api_url', normalized);
+    api.setBaseUrl(normalized);
+    await api.clearToken();
+    ref.invalidate(sessionProvider);
   }
 
   Future<void> setTheme(ThemeMode mode) async {

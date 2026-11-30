@@ -506,5 +506,8 @@
   "notifDeals": "Nowe promocje na ulubione produkty",
   "notifPlan": "Przypomnienie o menu na nowy tydzień",
   "notifShopping": "Przypomnienie o zakupach",
-  "dataSources": "Źródła danych o cenach"
+  "dataSources": "Źródła danych o cenach",
+  "serverAddress": "Adres serwera",
+  "serverAddressHint": "np. http://192.168.1.10:8000",
+  "serverAddressHelp": "Adres komputera z uruchomionym serwerem w tej samej sieci Wi-Fi. Zmiana serwera rozpoczyna nową sesję."
 }

@@ -57,8 +57,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoBadge => 'DEMO';
 
   @override
-  String get demoPricesBanner =>
-      'Demo prices — these are not current store prices.';
+  String get demoPricesBanner => 'Demo prices — these are not current store prices.';
 
   @override
   String get priceUnknown => 'price unknown';
@@ -96,8 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obLangTitle => 'Language and location';
 
   @override
-  String get obLangDesc =>
-      'Location helps match regional deals. GPS is not required.';
+  String get obLangDesc => 'Location helps match regional deals. GPS is not required.';
 
   @override
   String get cityLabel => 'City';
@@ -142,8 +140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portionSize => 'Portion';
 
   @override
-  String get portionHint =>
-      '100% = a standard recipe serving. Adjust to appetite — this is not a medical norm.';
+  String get portionHint => '100% = a standard recipe serving. Adjust to appetite — this is not a medical norm.';
 
   @override
   String get memberName => 'Name';
@@ -185,8 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obDaysTitle => 'Which days?';
 
   @override
-  String get obDaysDesc =>
-      'You can cook ahead — e.g. on Sunday for several days.';
+  String get obDaysDesc => 'You can cook ahead — e.g. on Sunday for several days.';
 
   @override
   String get eatDaysLabel => 'Days with meals';
@@ -219,15 +215,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obKitchenTitle => 'Your kitchen';
 
   @override
-  String get obKitchenDesc =>
-      'We\'ll only suggest recipes you can actually make.';
+  String get obKitchenDesc => 'We\'ll only suggest recipes you can actually make.';
 
   @override
   String get obDietTitle => 'Diet';
 
   @override
-  String get obDietDesc =>
-      'A strict diet is a hard constraint. Preferences only influence choices.';
+  String get obDietDesc => 'A strict diet is a hard constraint. Preferences only influence choices.';
 
   @override
   String get strictLabel => 'strict';
@@ -323,8 +317,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obCaloriesTitle => 'Calories and macros';
 
   @override
-  String get obCaloriesDesc =>
-      'Calculations are approximate and not a substitute for a dietitian.';
+  String get obCaloriesDesc => 'Calculations are approximate and not a substitute for a dietitian.';
 
   @override
   String get calNone => 'Don\'t count calories';
@@ -431,8 +424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obPantryTitle => 'What do you already have?';
 
   @override
-  String get obPantryDesc =>
-      'We\'ll use your stock, especially items expiring soon.';
+  String get obPantryDesc => 'We\'ll use your stock, especially items expiring soon.';
 
   @override
   String get quantityUnknown => 'Amount unknown';
@@ -444,8 +436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obLoyaltyTitle => 'Loyalty cards';
 
   @override
-  String get obLoyaltyDesc =>
-      'We never ask for passwords. Just tick the programmes you use.';
+  String get obLoyaltyDesc => 'We never ask for passwords. Just tick the programmes you use.';
 
   @override
   String get activatesCoupons => 'I activate coupons in the app';
@@ -478,8 +469,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obGenerateTitle => 'All set!';
 
   @override
-  String get obGenerateDesc =>
-      'We\'ll build your menu and shopping list from your settings.';
+  String get obGenerateDesc => 'We\'ll build your menu and shopping list from your settings.';
 
   @override
   String get generatePlan => 'Build my menu';
@@ -503,8 +493,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stage_filter_recipes => 'Filtering recipes';
 
   @override
-  String get stage_optimize_menu_and_basket =>
-      'Composing the menu and optimising the basket';
+  String get stage_optimize_menu_and_basket => 'Composing the menu and optimising the basket';
 
   @override
   String get stage_calculate_packages => 'Calculating package costs';
@@ -626,8 +615,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errNoPriceData => 'The selected stores have no price data yet.';
 
   @override
-  String get errStoreLimit =>
-      'Not all items are available within your store limit.';
+  String get errStoreLimit => 'Not all items are available within your store limit.';
 
   @override
   String get allergenNeverRelaxed => 'Allergen restrictions are never relaxed.';
@@ -797,8 +785,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pantryUnknownNote =>
-      'You have this at home (amount unknown) — check first';
+  String get pantryUnknownNote => 'You have this at home (amount unknown) — check first';
 
   @override
   String get emptyShopping => 'The list is empty. Build a menu to create it.';
@@ -1012,8 +999,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get withdrawConsent => 'Withdraw allergy-data consent';
 
   @override
-  String get privacyNote =>
-      'Your data is processed under GDPR. We never send health data to external AI services.';
+  String get privacyNote => 'Your data is processed under GDPR. We never send health data to external AI services.';
 
   @override
   String quietHours(String from, String to) {
@@ -1034,4 +1020,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataSources => 'Price data sources';
+
+  @override
+  String get serverAddress => 'Server address';
+
+  @override
+  String get serverAddressHint => 'e.g. http://192.168.1.10:8000';
+
+  @override
+  String get serverAddressHelp =>
+      'Address of the computer running the server on the same Wi-Fi. Changing the server starts a new session.';
 }

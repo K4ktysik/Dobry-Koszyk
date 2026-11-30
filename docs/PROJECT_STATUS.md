@@ -26,7 +26,7 @@ Stages 6–9 are partially started. The MVP user flow (spec §34, steps 1–12) 
 
 ## Not done / limitations (see KNOWN_ISSUES.md)
 - No real store prices (no licensed source). Demo + manual import only.
-- Android APK builds in GitHub Actions (first run green, artifact `android-apk`), but is **not device-tested**; it points at `10.0.2.2:8000` unless built with `API_BASE_URL`. iOS not built (needs macOS).
+- Android APK builds in GitHub Actions (first run green, artifact `android-apk`), but is **not device-tested**; server address defaults to `http://192.168.1.10:8000` and can be changed in the app (Profile → Server address, or on the connection-error screen). iOS not built (needs macOS).
 - Optimizer reports a large *bound* gap (50–75 %) on 21-slot plans with 103 recipes; plans are valid and varied but optimality is not proven.
 - Nutrition values are approximate, unverified reference values; no recipe photos yet.
 - Not implemented: receipt OCR, barcode scanner UI, statistics, push notifications, LLM integration, recipe admin CRUD, feature flags, error monitoring.

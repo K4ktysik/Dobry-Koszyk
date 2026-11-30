@@ -329,6 +329,9 @@ S = {
  "notifPlan": ("Przypomnienie o menu na nowy tydzień", "Reminder to plan the next week", "Напоминание о меню на новую неделю"),
  "notifShopping": ("Przypomnienie o zakupach", "Shopping reminder", "Напоминание о покупках"),
  "dataSources": ("Źródła danych o cenach", "Price data sources", "Источники данных о ценах"),
+ "serverAddress": ("Adres serwera", "Server address", "Адрес сервера"),
+ "serverAddressHint": ("np. http://192.168.1.10:8000", "e.g. http://192.168.1.10:8000", "напр. http://192.168.1.10:8000"),
+ "serverAddressHelp": ("Adres komputera z uruchomionym serwerem w tej samej sieci Wi-Fi. Zmiana serwera rozpoczyna nową sesję.", "Address of the computer running the server on the same Wi-Fi. Changing the server starts a new session.", "Адрес компьютера с сервером в той же сети Wi-Fi. Смена сервера начинает новую сессию."),
 }
 
 PLACEHOLDER = __import__("re").compile(r"\{(\w+)\}")
