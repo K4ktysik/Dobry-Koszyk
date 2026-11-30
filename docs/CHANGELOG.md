@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0] — 2026-11-30
+### Added
+- 59 new own recipes (total 103): Polish classics (bigos, gołąbki, barszcz, kapuśniak, chłodnik, kopytka,
+  leniwe, ryba po grecku…), soups, vegan/vegetarian mains, salads, desserts, more breakfasts.
+- 15 new ingredients (cabbage, sauerkraut, beetroot, cauliflower, peas, green beans, kefir, ham, couscous,
+  bulgur, cocoa, ginger, chili, pumpkin, semolina) with PL/EN/RU names and demo prices.
+- Greedy heuristic used as CP-SAT hint and verified fallback (`solver.status = heuristic`).
+- Pantry mode: fixed bonus per pantry ingredient used (doubled when expiring).
+- Seed integrity tests (`tests/test_seeds.py`); loader reads all `data/seeds/recipes*.json`.
+### Fixed
+- Optimizer timeouts on full-week plans with the larger catalog.
+
 ## [0.1.0] — 2026-11-29
 ### Added
 - Backend: data model (45 tables) + Alembic migration; pricing/promotion engine; recipe filter; CP-SAT

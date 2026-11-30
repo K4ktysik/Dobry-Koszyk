@@ -148,7 +148,9 @@ def load_ingredients(db: Session, seed_dir: Path = SEED_DIR) -> None:
 
 
 def load_recipes(db: Session, seed_dir: Path = SEED_DIR) -> None:
-    data = json.loads((seed_dir / "recipes.json").read_text(encoding="utf-8"))
+    data = []
+    for path in sorted(seed_dir.glob("recipes*.json")):  # recipes.json, recipes_extra.json, ...
+        data.extend(json.loads(path.read_text(encoding="utf-8")))
     ingredients = {i.code: i for i in db.scalars(select(Ingredient))}
     cats = {c.code: c for c in db.scalars(select(RecipeCategory))}
     for r in data:

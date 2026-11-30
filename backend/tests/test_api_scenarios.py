@@ -191,12 +191,23 @@ def test_excluded_ingredient(make_user):
 
 
 def test_pantry_used_and_insufficient(make_user):
+    # Realistic pantry: a pasta dish needs almost nothing extra, so pantry mode should use the stock.
     api = make_user(meals=("lunch",), days=(0,), mode="pantry")
-    api.post("/pantry", {"ingredient_code": "pasta", "quantity": 1, "unit": "kg"})
-    api.post("/pantry", {"ingredient_code": "canned_tomatoes", "quantity": 400, "unit": "g"})
+    stock = {
+        "pasta": (1, "kg"),
+        "canned_tomatoes": (400, "g"),
+        "garlic": (50, "g"),
+        "olive_oil": (500, "ml"),
+        "oil": (1, "l"),
+        "salt": (1, "kg"),
+    }
+    for code, (qty, unit) in stock.items():
+        api.post("/pantry", {"ingredient_code": code, "quantity": qty, "unit": unit})
     plan = generate(api)
-    used = {u["ingredient_id"] for u in plan["summary"]["pantry_used"]}
+    pantry = {p["ingredient_id"]: Decimal(str(p["quantity"])) for p in api.get("/pantry").json()["items"]}
+    used = {u["ingredient_id"]: Decimal(u["quantity"]) for u in plan["summary"]["pantry_used"]}
     assert used, "pantry stock should be used"
+    assert all(q <= pantry[i] for i, q in used.items()), "never more than the stock"
     sl = check_math(api, plan)
     # pantry stock not counted beyond its quantity: anything still needed is on the list
     for i in sl["items"]:
@@ -380,7 +391,7 @@ def test_pantry_transactions_and_undo(make_user):
 
 def test_recipe_detail_scaling(make_user):
     api = make_user()
-    rid = next(r["id"] for r in api.get("/recipes").json()["items"] if r["code"] == "spaghetti_bolognese")
+    rid = next(r["id"] for r in api.get("/recipes?limit=200").json()["items"] if r["code"] == "spaghetti_bolognese")
     base = api.get(f"/recipes/{rid}").json()
     double = api.get(f"/recipes/{rid}?servings=8").json()
     q = {i["code"]: Decimal(str(i["quantity"])) for i in base["ingredients"]}

@@ -78,3 +78,18 @@ frozen_berries,frozen,g,,50,0.9,0.4,10,4,,,freezer,365,Owoce leśne mrożone,Fro
 cottage_cheese,dairy,g,,97,11,4.5,2,0,dl,milk,fridge,7,Serek wiejski,Cottage cheese,Зернёный творог,pl:serek ziarnisty;ru:творог зернёный
 walnuts,nuts,g,,654,15,65,14,6.7,,nuts,cupboard,180,Orzechy włoskie,Walnuts,Грецкие орехи,pl:orzechy;en:nuts;ru:орехи
 marjoram,spices,g,,271,12.7,7,60.6,40.3,,,cupboard,730,Majeranek,Marjoram,Майоран,
+cabbage,vegetables,g,,25,1.3,0.1,5.8,2.5,,,fridge,30,Kapusta biała,White cabbage,Белокочанная капуста,pl:kapusta;en:cabbage;ru:капуста
+sauerkraut,canned,g,,19,0.9,0.1,4.3,2.9,,,fridge,30,Kapusta kiszona,Sauerkraut,Квашеная капуста,pl:kiszona kapusta;ru:квашеная капуста
+beetroot,vegetables,g,,43,1.6,0.2,9.6,2.8,,,fridge,30,Buraki,Beetroot,Свёкла,pl:burak;en:beets;ru:свекла
+cauliflower,vegetables,g,,25,1.9,0.3,5,2,,,fridge,7,Kalafior,Cauliflower,Цветная капуста,
+frozen_peas,frozen,g,,81,5.4,0.4,14.5,5.1,,,freezer,365,Groszek zielony mrożony,Frozen green peas,Зелёный горошек (замороженный),pl:groszek;en:peas;ru:горошек
+green_beans_frozen,frozen,g,,31,1.8,0.2,7,2.7,,,freezer,365,Fasolka szparagowa mrożona,Frozen green beans,Стручковая фасоль (замороженная),pl:fasolka szparagowa;ru:стручковая фасоль
+kefir,dairy,ml,1.03,51,3.4,2,4.7,0,dl,milk,fridge,10,Kefir,Kefir,Кефир,
+ham,meat,g,,110,18,3.5,1.5,0,m,~soy;~milk,fridge,7,Szynka gotowana,Cooked ham,Варёная ветчина,pl:szynka;en:ham;ru:ветчина
+couscous,grains,g,,376,12.8,0.6,77.4,5,,gluten,cupboard,365,Kuskus,Couscous,Кускус,
+bulgur,grains,g,,342,12.3,1.3,75.9,12.5,,gluten,cupboard,365,Kasza bulgur,Bulgur,Булгур,pl:bulgur
+cocoa,sweets,g,,228,19.6,13.7,57.9,37,,~milk,cupboard,730,Kakao,Cocoa powder,Какао,
+ginger,spices,g,,80,1.8,0.8,17.8,2,,,fridge,21,Imbir świeży,Fresh ginger,Свежий имбирь,pl:imbir;en:ginger;ru:имбирь
+chili_pepper,vegetables,g,,40,1.9,0.4,8.8,1.5,x,,fridge,14,Papryczka chili,Chili pepper,Перец чили,pl:chili;ru:чили
+pumpkin,vegetables,g,,26,1,0.1,6.5,0.5,,,cupboard,30,Dynia,Pumpkin,Тыква,pl:dynia hokkaido;ru:тыква
+semolina,grains,g,,360,12.7,1.1,72.8,3.9,,gluten,cupboard,365,Kasza manna,Semolina,Манная крупа,pl:manna;ru:манка

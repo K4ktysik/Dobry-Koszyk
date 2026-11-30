@@ -16,3 +16,5 @@
 | D-012 | 2026-11-29 | No store scraping; store providers fail honestly until a licensed source exists | Legal risk; spec §12. |
 | D-013 | 2026-11-29 | Weekly budget conversion: day×days, week, two_weeks/2, month×7/30 (floor) | Transparent; documented in MEAL_OPTIMIZER. |
 | D-014 | 2026-11-29 | Repeat cap 2 servings/recipe/week (3 with batch cooking), auto-raised if too few candidates | Without it the cost objective repeated cheap dishes 6×. |
+| D-015 | 2026-11-30 | Greedy constructive solution as CP-SAT hint and fallback (only if it satisfies all hard constraints) | With 100+ recipes single-worker CP-SAT found no feasible plan within the time budget. |
+| D-016 | 2026-11-30 | Recipes may be split across `data/seeds/recipes*.json` | Keeps files reviewable as the catalog grows. |

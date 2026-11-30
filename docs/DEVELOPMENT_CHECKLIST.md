@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 182 tasks** · BLOCKED: 6 · DONE: 118 · IN_PROGRESS: 3 · TESTING: 1 · TODO: 54
+**Total: 184 tasks** · BLOCKED: 6 · DONE: 122 · IN_PROGRESS: 3 · TESTING: 1 · TODO: 52
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -99,13 +99,13 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S3-02 | Loyalty programmes | P0 | S3-01 | DONE | data/seeds | 6 programmes | - |
 | S3-03 | EU-14 allergens | P0 | S1-03 | DONE | data/seeds | 14 allergens PL/EN/RU | - |
 | S3-04 | Kitchen equipment + capabilities (hob) | P0 | S1-03 | DONE | data/seeds | provides mapping | test_no_oven |
-| S3-05 | 79 base ingredients with synonyms PL/EN/RU | P0 | S1-03 | DONE | data/seeds | aliases searchable | API test |
+| S3-05 | 94 base ingredients with synonyms PL/EN/RU | P0 | S1-03 | DONE | data/seeds | aliases searchable | API test |
 | S3-06 | Ingredient nutrition (approx. reference values) | P0 | S3-05 | DONE | data/seeds | flagged unverified | - |
 | S3-07 | Verify nutrition against official tables (IŻŻ/USDA) | P1 | S3-06 | TODO | data | nutrition_verified=true with source | - |
 | S3-08 | Ingredient substitutions dataset | P2 | S3-05 | TODO | data | ≥50 substitutions | - |
 | S3-09 | Polish name normalisation (diacritics) | P0 | S3-05 | DONE | backend/core/text | ą→a, ł→l | matcher tests |
-| S3-10 | 44 own recipes (PL/EN/RU, steps, timers) | P0 | S3-05 | DONE | data/seeds | validated refs | seed loads |
-| S3-11 | Extend to 100 recipes (first full version) | P0 | S3-10 | TODO | data/seeds | 100 reviewed recipes | seed validation |
+| S3-10 | Own recipes (PL/EN/RU, steps, timers) | P0 | S3-05 | DONE | data/seeds | validated refs | seed loads |
+| S3-11 | Extend to 100 recipes (first full version) | P0 | S3-10 | DONE | data/seeds | 100 reviewed recipes | seed validation |
 | S3-12 | Extend to 300–500 recipes | P2 | S3-11 | TODO | content | - | - |
 | S3-13 | Recipe categories | P0 | S3-10 | DONE | data/seeds | 16 categories | - |
 | S3-14 | Verified alternative methods (oven→air fryer…) | P1 | S3-10 | DONE | data/seeds | used in planning | test_oven_alternative_air_fryer_used |
@@ -113,7 +113,7 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S3-16 | Products / barcodes / packages model | P0 | S1-03 | DONE | backend/models | product ≠ ingredient ≠ offer | - |
 | S3-17 | Recipe admin CRUD API + panel | P1 | S7-01 | TODO | backend+admin | create/edit recipes | API tests |
 | S3-18 | Product translations table | P3 | S3-16 | TODO | backend | - | - |
-| S3-19 | Seed validation script in CI | P1 | S3-10 | TODO | scripts, ci | fails on broken refs | CI |
+| S3-19 | Seed validation tests (run in CI) | P1 | S3-10 | DONE | backend/tests/test_seeds.py | fails on broken refs | test_seeds |
 
 ## Stage 4 — Menu planning
 
@@ -142,6 +142,8 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S4-21 | Per-member nutrition targets | P2 | S4-06 | TODO | backend | - | - |
 | S4-22 | Leftover-aware weekly planning across weeks | P2 | S4-09 | TODO | backend | - | - |
 | S4-23 | Async generation job + progress events | P2 | S4-07 | TODO | backend+mobile | real streamed progress | - |
+| S4-25 | Greedy heuristic: CP-SAT hint + verified fallback | P0 | S4-14 | DONE | backend/optimizer | no timeouts with 100+ recipes | test_greedy_* |
+| S4-26 | Pantry-mode per-item usage bonus | P1 | S4-09 | DONE | backend/optimizer | pantry mode uses stock | test_pantry_mode_item_bonus |
 | S4-24 | Planner performance benchmark suite | P1 | S4-07 | TODO | backend/tests | timings tracked | pytest -m bench |
 
 ## Stage 5 — Stores & promotions

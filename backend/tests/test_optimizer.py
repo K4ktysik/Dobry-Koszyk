@@ -126,3 +126,35 @@ def test_no_offer_and_no_pantry_excludes_recipe():
     inp = base_input(offers={1: [], 2: [offer(201, 2, 1, 399, 500)], 3: []})
     inp.slots = [Slot(0, D, "lunch", 200, (10, 20))]
     assert solve(inp).assignment == {0: 20}
+
+
+def test_greedy_heuristic_is_complete_and_feasible():
+    from app.optimizer.model import greedy_solution
+
+    inp = base_input(max_repeats=1)
+    inp.slots = [Slot(i, date(2026, 12, 7 + i), "lunch", 200, (10, 20, 30)) for i in range(3)]
+    g = greedy_solution(inp)
+    assert g is not None and g.status == "heuristic"
+    assert sorted(g.assignment.values()) == [10, 20, 30]  # repeat cap respected
+    # packages cover the needs: rice 200 g, pasta 250 g, eggs 4 pcs
+    assert g.units == {101: 1, 201: 1, 301: 1} and g.model_cost == 599 + 399 + 1199
+
+
+def test_greedy_used_as_hint_does_not_change_optimum():
+    from app.optimizer.model import greedy_solution
+
+    inp = base_input()
+    assert solve(inp, hint=greedy_solution(inp)).model_cost == solve(inp).model_cost == 399
+
+
+def test_pantry_mode_item_bonus_prefers_using_stock():
+    # Rice in the pantry covers recipe 10 fully; pasta (recipe 20) is cheaper to buy than rice would be.
+    inp = base_input(pantry={1: PantryStock(1, Decimal(100))}, weights=MODES["cheapest"][0])
+    inp.slots = [Slot(0, D, "lunch", 100, (10, 20))]  # rice 100 g needed → fully from pantry
+    assert solve(inp).assignment == {0: 10}
+    # Only part of the need in stock: cheapest mode buys pasta, pantry mode uses the rice and tops up.
+    inp.pantry = {1: PantryStock(1, Decimal(60))}
+    assert solve(inp).assignment == {0: 20}
+    inp.weights = MODES["pantry"][0]
+    r = solve(inp)
+    assert r.assignment == {0: 10} and r.pantry_used == {1: Decimal(60)}

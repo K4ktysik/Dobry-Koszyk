@@ -36,7 +36,7 @@ from app.models import (
     UserLoyaltyProgram,
     UserStore,
 )
-from app.optimizer.model import MODES, OptimizerInput, PantryStock, Slot, solve
+from app.optimizer.model import MODES, OptimizerInput, PantryStock, Slot, greedy_solution, solve
 from app.services.catalog import load_ingredients, load_recipes
 from app.services.domain import IngredientData, RecipeData
 from app.services.imports import AUTO_MATCH_MIN_CONFIDENCE
@@ -522,7 +522,7 @@ def compute_plan(
         max_repeats=_max_repeats(ctx, metas),
     )
     res = two_phase_solve(inp)
-    if res.status not in ("optimal", "feasible"):
+    if res.status not in ("optimal", "feasible", "heuristic"):
         _explain_infeasible(inp, ctx, res.status, getattr(res, "phase1", None))
     timer.mark("optimize_menu_and_basket", solver=res.status)
     return PlanComputation(
@@ -565,8 +565,12 @@ def two_phase_solve(inp: OptimizerInput):
             "time_limit_s": max(1.0, inp.time_limit_s * 0.35),
         }
     )
-    p1 = solve(p1_input)
-    if p1.status not in ("optimal", "feasible"):
+    greedy = greedy_solution(inp)
+    p1 = solve(p1_input, hint=greedy)
+    if p1.status not in ("optimal", "feasible") and greedy is not None and greedy.status == "heuristic":
+        # The solver found nothing in time, but the heuristic plan satisfies every hard constraint.
+        p1 = greedy
+    if p1.status not in ("optimal", "feasible", "heuristic"):
         p1.phase1 = p1
         return p1
     within_budget = not inp.enforce_budget or inp.budget_grosze is None or (p1.model_cost or 0) <= inp.budget_grosze
@@ -576,7 +580,8 @@ def two_phase_solve(inp: OptimizerInput):
         p2.phase1 = p1
         return p2
     if within_budget and p2.status == "unknown":
-        p1.status = "feasible"  # fall back to the cheapest plan found
+        if p1.status != "heuristic":
+            p1.status = "feasible"  # fall back to the cheapest plan found
         p1.phase1 = p1
         return p1
     p2.phase1 = p1

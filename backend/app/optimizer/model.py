@@ -43,6 +43,7 @@ class Weights:
     expiring_factor: Decimal = Decimal("3")  # replaces pantry_factor for soon-expiring stock
     store_gr: int = 300
     pref_factor: Decimal = Decimal("1")
+    pantry_item_gr: int = 0  # fixed reward for each pantry ingredient used at all (doubled if expiring soon)
 
 
 MODES: dict[str, tuple[Weights, int | None]] = {
@@ -53,7 +54,10 @@ MODES: dict[str, tuple[Weights, int | None]] = {
     "balanced": (Weights(600, Decimal(3), Decimal(8), Decimal(3)), None),
     "variety": (Weights(variety_gr=3000), None),
     "min_time": (Weights(minute_gr=Decimal(40)), None),
-    "pantry": (Weights(waste_factor=Decimal("0.8"), pantry_factor=Decimal(3), expiring_factor=Decimal(6)), None),
+    "pantry": (
+        Weights(waste_factor=Decimal("0.8"), pantry_factor=Decimal(3), expiring_factor=Decimal(6), pantry_item_gr=400),
+        None,
+    ),
     "single_store": (Weights(), 1),
     "multi_store": (Weights(store_gr=50), None),
 }
@@ -188,6 +192,11 @@ def solve(inp: OptimizerInput, hint: OptimizerResult | None = None) -> Optimizer
             m.Add(p <= need)
             pantry_vars[i] = p
             supply_terms.append(p)
+            if full and w.pantry_item_gr:
+                used = m.NewBoolVar(f"pu_{i}")
+                m.Add(p >= 1).OnlyEnforceIf(used)
+                bonus = w.pantry_item_gr * (2 if stock.expiring_soon else 1)
+                obj_terms.append(-K * bonus * used)
         offers = inp.offers.get(i, [])
         cheapest_unit_value = None  # grosze per scaled unit
         purchased = []
@@ -322,4 +331,90 @@ def solve(inp: OptimizerInput, hint: OptimizerResult | None = None) -> Optimizer
     res.model_cost = int(solver.Value(total_cost)) if cost_vars else 0
     res.objective = solver.ObjectiveValue()
     res.best_bound = solver.BestObjectiveBound()
+    return res
+
+
+def greedy_solution(inp: OptimizerInput) -> OptimizerResult | None:
+    """Constructive heuristic used as a CP-SAT hint and as a last-resort fallback.
+
+    Stores: the `max_stores` stores covering the most needed ingredients (cheapest first on ties).
+    Slots: cheapest candidate by stand-alone ingredient cost, respecting the repeat cap and avoiding the
+    same recipe twice a day. Packages: the cheapest offer per ingredient within the chosen stores, enough
+    packages to cover the need left after pantry stock. Returns None if no complete assignment exists.
+    """
+    all_offers = [o for lst in inp.offers.values() for o in lst]
+    coverage: dict[int, set[int]] = {}
+    for o in all_offers:
+        coverage.setdefault(o.store_id, set()).add(o.ingredient_id)
+    stores = sorted(coverage, key=lambda s: (-len(coverage[s]), s))
+    if inp.max_stores is not None:
+        stores = stores[: inp.max_stores]
+    allowed = set(stores)
+
+    def unit_cost(i: int) -> Decimal | None:
+        best = None
+        for o in inp.offers.get(i, []):
+            if o.store_id in allowed:
+                c = Decimal(o.regular_price_grosze) / o.package_quantity
+                best = c if best is None else min(best, c)
+        return best
+
+    unit = {i: unit_cost(i) for i in inp.ingredients}
+    pantry_left = {i: s.available for i, s in inp.pantry.items()}
+    counts: dict[int, int] = {}
+    day_used: set[tuple[date, int]] = set()
+    assignment: dict[int, int] = {}
+    need: dict[int, Decimal] = {}
+    cap = inp.max_repeats or 10**6
+    for s in inp.slots:
+        cands = (s.locked_recipe_id,) if s.locked_recipe_id else s.candidates
+        best, best_cost = None, None
+        for r in cands:
+            if not s.locked_recipe_id and (counts.get(r, 0) >= cap or (s.day, r) in day_used):
+                continue
+            cost, ok = Decimal(0), True
+            for ri in inp.recipe_ingredients[r]:
+                q = ri.quantity * s.portions_pct / (100 * inp.recipe_servings[r])
+                free = min(q, pantry_left.get(ri.ingredient_id, Decimal(0)))
+                if q - free > 0:
+                    u = unit[ri.ingredient_id] if ri.ingredient_id in unit else None
+                    if u is None:
+                        ok = False
+                        break
+                    cost += (q - free) * u
+            if ok and (best_cost is None or cost < best_cost):
+                best, best_cost = r, cost
+        if best is None:
+            return None
+        assignment[s.key] = best
+        counts[best] = counts.get(best, 0) + 1
+        day_used.add((s.day, best))
+        for ri in inp.recipe_ingredients[best]:
+            q = ri.quantity * s.portions_pct / (100 * inp.recipe_servings[best])
+            take = min(q, pantry_left.get(ri.ingredient_id, Decimal(0)))
+            if take:
+                pantry_left[ri.ingredient_id] -= take
+            need[ri.ingredient_id] = need.get(ri.ingredient_id, Decimal(0)) + q
+
+    res = OptimizerResult("heuristic", assignment=assignment)
+    total = 0
+    for i, q in need.items():
+        stock = inp.pantry.get(i)
+        used = min(q, stock.available) if stock else Decimal(0)
+        if used:
+            res.pantry_used[i] = used
+        rest = q - used
+        if rest <= 0:
+            continue
+        offers = [o for o in inp.offers.get(i, []) if o.store_id in allowed]
+        if not offers:
+            return None
+        o = min(offers, key=lambda o: (Decimal(o.regular_price_grosze) / o.package_quantity, o.id))
+        # Need is modelled rounded up to 1/SCALE units; cover that rounded amount.
+        n = max(1, math.ceil(Decimal(math.ceil(rest * SCALE)) / int(o.package_quantity * SCALE)))
+        res.units[o.id] = res.units.get(o.id, 0) + n
+        total += cost_table(o, n, inp.ctx)[-1]
+    res.model_cost = total
+    if inp.enforce_budget and inp.budget_grosze is not None and total > inp.budget_grosze:
+        res.status = "heuristic_over_budget"
     return res
