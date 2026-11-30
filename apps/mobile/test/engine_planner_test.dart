@@ -85,8 +85,9 @@ void checkMath(PlanOutput out) {
       greaterThanOrEqualTo(i['quantity_needed'] as num),
     );
   }
-  if (s['budget_grosze'] != null)
+  if (s['budget_grosze'] != null) {
     expect(s['budget_remaining_grosze'], (s['budget_grosze'] as int) - (s['basket_total_grosze'] as int));
+  }
 }
 
 void main() {

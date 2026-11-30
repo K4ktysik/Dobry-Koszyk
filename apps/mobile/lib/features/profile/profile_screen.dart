@@ -222,8 +222,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 title: Text(t.exportData),
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: ref.read(sessionProvider.notifier).exportData()));
-                  if (context.mounted)
+                  if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.copiedToClipboard)));
+                  }
                 },
               ),
               if (user['consent_health_data'] == true)

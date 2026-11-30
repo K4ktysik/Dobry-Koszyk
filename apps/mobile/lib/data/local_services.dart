@@ -67,8 +67,9 @@ List<Json> storesJson(Catalog cat) {
   final fresh = <int, DateTime>{};
   for (final o in cat.offers) {
     counts[o.storeId] = (counts[o.storeId] ?? 0) + 1;
-    if (o.fetchedAt != null && (fresh[o.storeId] == null || o.fetchedAt!.isAfter(fresh[o.storeId]!)))
+    if (o.fetchedAt != null && (fresh[o.storeId] == null || o.fetchedAt!.isAfter(fresh[o.storeId]!))) {
       fresh[o.storeId] = o.fetchedAt!;
+    }
   }
   return [
     for (final s in cat.stores.values)
@@ -513,7 +514,7 @@ List<Json> alternativesFor(Catalog cat, Json profile, Json item, String lang, Da
       }
       cost += est['used_cost_grosze'] as int;
     }
-    if (ok)
+    if (ok) {
       out.add({
         'recipe_id': r.id,
         'title': r.title(lang),
@@ -521,6 +522,7 @@ List<Json> alternativesFor(Catalog cat, Json profile, Json item, String lang, Da
         'estimated_cost_grosze': cost,
         'tags': r.tags,
       });
+    }
   }
   out.sort((a, b) => (a['estimated_cost_grosze'] as int).compareTo(b['estimated_cost_grosze'] as int));
   return out.take(30).toList();

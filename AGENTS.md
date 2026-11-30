@@ -21,7 +21,7 @@ Read in this order before changing anything: `docs/PROJECT_STATUS.md` → `docs/
 - No stubs pretending to work. If something can't be done, make it fail honestly and document it.
 - After changing a module, run its tests. Do not claim something works without running it.
 - Backend: `cd backend && .venv/bin/ruff check app tests && .venv/bin/pytest` (needs Postgres; see TESTING_GUIDE).
-- Mobile: `cd apps/mobile && flutter analyze && flutter test`. Use `package:material_ui/material_ui.dart`
+- Mobile: `cd apps/mobile && dart format -l 120 lib test && flutter analyze && flutter test` — always analyze AFTER formatting (CI fails on any analyzer info). Use `package:material_ui/material_ui.dart`
   (not the deprecated `package:flutter/material.dart`); use `appLocalizationDelegates` from `app.dart`.
 - New DB columns ⇒ new Alembic migration (`alembic revision --autogenerate`), then `alembic check` must pass.
 - Keep `docs/PROJECT_STATUS.md`, `docs/DEVELOPMENT_CHECKLIST.md` (via `scripts/checklist_source.py`),
