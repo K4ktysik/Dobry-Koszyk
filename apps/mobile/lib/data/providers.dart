@@ -17,6 +17,7 @@ import '../engine/catalog.dart';
 import '../engine/nutrition.dart';
 import '../engine/plan_service.dart';
 import '../engine/planner.dart';
+import '../engine/receipt.dart';
 import 'local_services.dart';
 import 'local_store.dart';
 
@@ -712,8 +713,81 @@ class MyPricesNotifier extends Notifier<List<Json>> {
     ref.invalidate(recipeProvider);
   }
 
+  /// Prices read from a receipt (already reviewed by the user). `observedAt` is the receipt date, so old receipts
+  /// expire sooner. Confirmed receipt names are remembered for the next receipt.
+  Future<int> addFromReceipt(
+    List<ReceiptPriceInput> items, {
+    required String storeCode,
+    required DateTime observedAt,
+  }) async {
+    final cat = await ref.read(catalogProvider.future);
+    final store = cat.storesByCode[storeCode];
+    if (store == null) throw ApiException('invalid_price', 'Unknown store');
+    final local = ref.read(storeProvider);
+    final added = <Json>[];
+    final learned = Map<String, int>.from(ref.read(receiptNamesProvider));
+    for (final it in items) {
+      final ing = cat.ingredients[it.ingredientId];
+      if (ing == null || it.priceGrosze <= 0 || it.packageMilli <= 0 || it.packageCount <= 0) continue;
+      added.add({
+        'id': local.nextId('my_price'),
+        'ingredient_id': ing.id,
+        'store_id': store.id,
+        'store_code': storeCode,
+        'product_name': it.receiptName,
+        'unit': ing.unit,
+        'package_milli': it.packageMilli,
+        'price': it.priceGrosze,
+        'package_count': it.packageCount,
+        'total_grosze': it.priceGrosze * it.packageCount,
+        'discounted': it.discounted,
+        'observed_at': observedAt.toIso8601String(),
+        'source': 'receipt',
+      });
+      final key = receiptKey(it.receiptName);
+      if (key.isNotEmpty) learned[key] = ing.id;
+    }
+    if (added.isEmpty) return 0;
+    await _save([...state, ...added]);
+    await ref.read(receiptNamesProvider.notifier).replace(learned);
+    ref.invalidate(recipeProvider);
+    return added.length;
+  }
+
   Future<void> clear() => _save([]);
 }
+
+/// One reviewed receipt line to be stored as the user's own price.
+class ReceiptPriceInput {
+  const ReceiptPriceInput({
+    required this.receiptName,
+    required this.ingredientId,
+    required this.packageMilli,
+    required this.packageCount,
+    required this.priceGrosze,
+    required this.discounted,
+  });
+  final String receiptName;
+  final int ingredientId;
+  final int packageMilli;
+  final int packageCount;
+  final int priceGrosze;
+  final bool discounted;
+}
+
+/// Receipt names the user has confirmed → ingredient id (kept on the device only).
+class ReceiptNamesNotifier extends Notifier<Map<String, int>> {
+  @override
+  Map<String, int> build() =>
+      ((ref.read(storeProvider).read('receipt_names')?['map'] as Map?) ?? {}).cast<String, int>();
+
+  Future<void> replace(Map<String, int> map) async {
+    await ref.read(storeProvider).write('receipt_names', {'map': map});
+    state = map;
+  }
+}
+
+final receiptNamesProvider = NotifierProvider<ReceiptNamesNotifier, Map<String, int>>(ReceiptNamesNotifier.new);
 
 final myPricesProvider = NotifierProvider<MyPricesNotifier, List<Json>>(MyPricesNotifier.new);
 

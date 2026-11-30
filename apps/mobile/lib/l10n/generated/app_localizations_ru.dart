@@ -1075,6 +1075,94 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get receiptScan => 'Сканировать чек';
+
+  @override
+  String get receiptTitle => 'Чек';
+
+  @override
+  String get receiptHelp =>
+      'Цены из чека сохраняются как ваши цены — самый надёжный источник для планирования. Фото распознаётся только на телефоне, никуда не отправляется и не сохраняется.';
+
+  @override
+  String get receiptTakePhoto => 'Сфотографировать';
+
+  @override
+  String get receiptFromGallery => 'Выбрать из галереи';
+
+  @override
+  String get receiptPasteText => 'Вставить текст чека';
+
+  @override
+  String get receiptPasteHint => 'Например, электронный чек из приложения магазина';
+
+  @override
+  String get receiptRecognize => 'Распознать';
+
+  @override
+  String get receiptNoOcr =>
+      'Распознавание фото работает в приложении для Android и iOS. Здесь можно вставить текст чека.';
+
+  @override
+  String get receiptNothingFound =>
+      'Позиции не найдены. Сделайте более чёткое фото (весь чек, ровно, хороший свет) или вставьте текст.';
+
+  @override
+  String get receiptReviewHelp =>
+      'Распознавание может ошибаться. Проверьте продукты, упаковки и цены перед сохранением.';
+
+  @override
+  String get receiptDate => 'Дата покупки';
+
+  @override
+  String receiptTotalOk(String total) {
+    return 'Сумма позиций совпадает с итогом чека ($total)';
+  }
+
+  @override
+  String receiptTotalMismatch(String lines, String total) {
+    return 'Сумма позиций ($lines) не совпадает с итогом чека ($total) — проверьте, не пропущено ли что-то';
+  }
+
+  @override
+  String get receiptChooseProduct => 'Выбрать продукт';
+
+  @override
+  String get receiptNotAProduct => 'Не распознано — пропущено';
+
+  @override
+  String get receiptSuggested => 'предложение — проверьте';
+
+  @override
+  String get receiptSizeGuessed => 'Размер упаковки (или цена за штуку по весу) оценены — проверьте';
+
+  @override
+  String get receiptPackageSize => 'Размер упаковки';
+
+  @override
+  String receiptPerPackage(String count, String size, String price) {
+    return '$count × $size по $price';
+  }
+
+  @override
+  String receiptDiscount(String amount) {
+    return 'скидка $amount';
+  }
+
+  @override
+  String receiptSave(String count) {
+    return 'Сохранить цены ($count)';
+  }
+
+  @override
+  String receiptSaved(String count) {
+    return 'Сохранено цен из чека: $count. Они будут учтены в следующих планах.';
+  }
+
+  @override
+  String get receiptStoreUnknown => 'Выберите магазин';
+
+  @override
   String myPricesTitle(String count) {
     return 'Мои цены ($count)';
   }

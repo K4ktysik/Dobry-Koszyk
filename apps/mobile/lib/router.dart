@@ -11,6 +11,7 @@ import 'features/profile/profile_screen.dart';
 import 'features/promotions/promotions_screen.dart';
 import 'features/recipe/recipe_screen.dart';
 import 'features/shell/home_shell.dart';
+import 'features/shopping/receipt_screen.dart';
 import 'features/shopping/shopping_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -47,6 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           servings: int.tryParse(s.uri.queryParameters['servings'] ?? ''),
         ),
       ),
+      GoRoute(path: '/receipt', builder: (_, _) => const ReceiptScreen()),
       GoRoute(
         path: '/plans/:id',
         builder: (_, s) => PlanByIdScreen(id: int.parse(s.pathParameters['id']!)),

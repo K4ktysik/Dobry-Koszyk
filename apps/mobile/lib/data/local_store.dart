@@ -77,7 +77,17 @@ class LocalStore {
   /// Full local data export (RODO: the data never leaves the device unless the user exports it).
   String exportAll() {
     final out = <String, dynamic>{};
-    for (final k in ['profile', 'plan', 'shopping', 'pantry', 'favorites', 'ratings', 'plan_history']) {
+    for (final k in [
+      'profile',
+      'plan',
+      'shopping',
+      'pantry',
+      'favorites',
+      'ratings',
+      'plan_history',
+      'my_prices',
+      'receipt_names',
+    ]) {
       out[k] = read(k);
     }
     out['exported_at'] = DateTime.now().toIso8601String();

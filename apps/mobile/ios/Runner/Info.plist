@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Zdjęcie paragonu jest rozpoznawane tylko na telefonie, aby zapisać zapłacone ceny.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wybierz zdjęcie paragonu. Jest rozpoznawane tylko na telefonie.</string>
 </dict>
 </plist>

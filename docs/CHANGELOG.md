@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.0] — 2026-11-30 — receipt scanning
+### Added
+- Receipt scanning (shopping list → receipt icon, or Profile → "Scan a receipt"): photo or gallery, recognised on
+  the phone with ML Kit (offline; the photo is never uploaded or stored); paste-text fallback on web.
+- Polish receipt parser: store and date detection, quantities, weighed goods, "Rabat" lines, receipt-total check;
+  abbreviated names matched to ingredients ("POMID.KROJ. 400G" → canned tomatoes); confirmed names are remembered.
+- Review screen: product, package size and price per line are editable; saved lines become "my prices".
+- Data export now includes my prices and remembered receipt names.
+### Fixed
+- Paid-price entry parsed money through a float; now integer grosze (`parsePlnInput`).
+
 ## [0.6.0] — 2026-11-30 — recipe expansion
 ### Added
 

@@ -1,6 +1,12 @@
 # Project status
 
-_Last updated: 2026-11-30 (iteration 6 — recipe expansion)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-11-30 (iteration 7 — receipt scanning)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 7 — receipt scanning
+Receipts → "my prices" in one step (S6-02, D-024): on-device OCR (ML Kit), Polish receipt parser and abbreviation
+matcher in `apps/mobile/lib/engine/receipt.dart`, review screen `features/shopping/receipt_screen.dart`. Not yet
+tested on a phone with real receipts (K-24) — please try it on the APK from CI and send problem receipts (text).
+Next: S11-08 (on-device optimiser).
 
 ## Iteration 6 — 1 000 recipes merged
 The Codex branch `catalog/1000-recipes` is merged (1 103 recipes, 110 ingredients). Added labelled demo prices and
@@ -28,7 +34,7 @@ Stages 0–2 and 4 are largely done; Stage 3 (catalog) has 1,103 localized recip
 the promotion engine and manual import, but **no real store integration** (blocked on licensing, S0-04);
 Stages 6–9 are partially started. The MVP user flow (spec §34, steps 1–12) works end-to-end with demo data.
 
-- **Last completed task:** S3-12 (merged in iteration 6) — added 1,000 recipes (300 breakfasts, 350 lunches and 350 dinners) to the seeds and offline bundle, with recipe pagination.
+- **Last completed task:** S6-02 receipt scanning (iteration 7; device test pending). Before that: S3-12 (merged in iteration 6) — added 1,000 recipes (300 breakfasts, 350 lunches and 350 dinners) to the seeds and offline bundle, with recipe pagination.
 - **Next task:** S11-08 (improve the on-device optimiser — offline plans can be ~20 % pricier than the exact online plan),
   then S6-01 (barcode scanner, online), S9-02 (release signing). Licensed price source (S0-04) remains an owner decision.
 
@@ -60,9 +66,13 @@ cd backend && .venv/bin/alembic upgrade head && .venv/bin/python -m app.seeds.lo
 cd apps/mobile && flutter test && flutter build web --no-web-resources-cdn --dart-define=API_BASE_URL=http://localhost:8000 --dart-define=E2E=true
 ```
 
-## Test results (2026-11-30, iteration 6)
-- Backend: 83 tests passed on PostgreSQL 16. Ruff found no issues.
-- Flutter: 30 tests passed, including offline catalog pagination, the unverified-recipe banner and planning. The analyzer found no issues.
+## Test results (2026-11-30, iteration 7)
+- Backend: 83 tests passed on PostgreSQL 16 (no backend changes in iteration 7). Ruff found no issues.
+- Flutter: 42 tests passed (incl. 10 receipt parser/matcher tests and the receipt → my prices widget flow); analyzer clean;
+  web build + Playwright: paste a receipt → review → 4 prices saved, no console errors.
+
+## Test results (iteration 6)
+- Backend: 83 passed; Flutter: 30 passed. The analyzer found no issues.
 - The regenerated offline bundle preserved all existing recipe, ingredient, store and loyalty program IDs and retained the previous price snapshot.
 
 ## Earlier test results (2026-11-30)

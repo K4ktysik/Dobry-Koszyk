@@ -19,4 +19,14 @@ void main() {
     expect(formatQuantity(2, 'pcs', locale: 'ru'), '2 шт.');
     expect(formatQuantity(null, 'g'), '?');
   });
+
+  test('parses typed amounts into grosze without floating point', () {
+    expect(parsePlnInput('3,49'), 349);
+    expect(parsePlnInput('3.5'), 350);
+    expect(parsePlnInput('12'), 1200);
+    expect(parsePlnInput('1 299,00 zł'), 129900);
+    expect(parsePlnInput('0,1'), 10);
+    expect(parsePlnInput('abc'), isNull);
+    expect(parsePlnInput('3,499'), isNull);
+  });
 }

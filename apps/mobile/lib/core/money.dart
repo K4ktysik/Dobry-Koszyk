@@ -44,3 +44,11 @@ num? parseNum(dynamic v) {
   if (v is num) return v;
   return num.tryParse(v.toString());
 }
+
+/// User-typed amount ("3,49", "3.5", "12", "1 299,00") → grosze, without floating point. Null when invalid.
+int? parsePlnInput(String input) {
+  final s = input.replaceAll(RegExp(r'[\s zł]|zl|PLN', caseSensitive: false), '');
+  final m = RegExp(r'^(\d{1,7})(?:[,.](\d{1,2}))?$').firstMatch(s);
+  if (m == null) return null;
+  return int.parse(m[1]!) * 100 + int.parse((m[2] ?? '').padRight(2, '0'));
+}

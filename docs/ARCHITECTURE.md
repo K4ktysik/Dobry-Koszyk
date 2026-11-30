@@ -41,6 +41,11 @@ flowchart LR
   API --> OFF[Open Food Facts<br/>barcode lookup]
 ```
 
+### Receipt scanning (D-024)
+Photo → ML Kit text recognition on the device (`core/ocr/`, conditional import: no ML Kit on web) → rows rebuilt from
+bounding boxes → `engine/receipt.dart` (parse, match, package price) → review screen → `my_prices` in local storage.
+No server involved; the image is discarded after recognition.
+
 ## Layers
 - **API (`app/api/v1`)** — validation (Pydantic), auth, permission checks, serialisation. No business logic.
 - **Services (`app/services`)** — business logic:

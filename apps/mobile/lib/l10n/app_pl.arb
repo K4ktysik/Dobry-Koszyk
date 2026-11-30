@@ -556,6 +556,81 @@
       }
     }
   },
+  "receiptScan": "Skanuj paragon",
+  "receiptTitle": "Paragon",
+  "receiptHelp": "Ceny z paragonu zapiszemy jako Twoje ceny — najpewniejsze źródło przy planowaniu. Zdjęcie jest rozpoznawane tylko na telefonie i nie jest nigdzie wysyłane ani zapisywane.",
+  "receiptTakePhoto": "Zrób zdjęcie",
+  "receiptFromGallery": "Wybierz z galerii",
+  "receiptPasteText": "Wklej tekst paragonu",
+  "receiptPasteHint": "Np. e-paragon z aplikacji sklepu",
+  "receiptRecognize": "Rozpoznaj",
+  "receiptNoOcr": "Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.",
+  "receiptNothingFound": "Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.",
+  "receiptReviewHelp": "Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.",
+  "receiptDate": "Data zakupu",
+  "receiptTotalOk": "Suma pozycji zgadza się z paragonem ({total})",
+  "@receiptTotalOk": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptTotalMismatch": "Suma pozycji ({lines}) różni się od sumy na paragonie ({total}) — sprawdź, czy czegoś nie brakuje",
+  "@receiptTotalMismatch": {
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptChooseProduct": "Wybierz produkt",
+  "receiptNotAProduct": "Nie rozpoznano — pominięte",
+  "receiptSuggested": "propozycja — sprawdź",
+  "receiptSizeGuessed": "Wielkość opakowania (lub cena za sztukę z wagi) oszacowana — sprawdź",
+  "receiptPackageSize": "Wielkość opakowania",
+  "receiptPerPackage": "{count} × {size} po {price}",
+  "@receiptPerPackage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptDiscount": "rabat {amount}",
+  "@receiptDiscount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptSave": "Zapisz ceny ({count})",
+  "@receiptSave": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptSaved": "Zapisano ceny z paragonu: {count}. Uwzględnimy je w kolejnych planach.",
+  "@receiptSaved": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptStoreUnknown": "Wybierz sklep",
   "myPricesTitle": "Moje ceny ({count})",
   "@myPricesTitle": {
     "placeholders": {

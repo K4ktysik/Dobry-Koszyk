@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 207 tasks** · BLOCKED: 7 · DONE: 139 · IN_PROGRESS: 3 · TODO: 58
+**Total: 207 tasks** · BLOCKED: 7 · DONE: 140 · IN_PROGRESS: 3 · TESTING: 1 · TODO: 56
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -181,9 +181,9 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | ID | Task | Prio | Deps | Status | Components | Done when | Tests |
 |---|---|---|---|---|---|---|---|
 | S6-01 | Barcode scanning in app (mobile_scanner) | P1 | S5-19 | TODO | mobile | EAN-13/8/UPC | device test |
-| S6-02 | Receipt OCR (on-device ML Kit) + confirmation UI | P1 | S6-03 | TODO | mobile+backend | user confirms | - |
-| S6-03 | Receipts & receipt_items tables + API | P1 | S1-03 | TODO | backend | price observations | - |
-| S6-04 | Polish receipt abbreviation normaliser | P1 | S6-03 | TODO | backend | - | unit tests |
+| S6-02 | Receipt OCR (on-device ML Kit) + confirmation UI → my prices | P1 | S11-01 | TESTING | mobile | user confirms every line; photo never leaves the phone | receipt_test, app_test, web E2E (paste); device test pending |
+| S6-03 | Receipts & receipt_items tables + API (optional: only if users opt in to sharing prices) | P2 | S1-03 | TODO | backend | price observations | - |
+| S6-04 | Polish receipt abbreviation matcher (on device; learns confirmed names) | P1 | S6-02 | DONE | mobile/engine/receipt.dart | POMID.KROJ. → canned tomatoes | receipt_test |
 | S6-05 | Purchases history | P1 | S6-03 | TODO | backend | - | - |
 | S6-10 | Family: invite code, join, roles | P0 | S1-06 | DONE | backend/api/households | viewer read-only | test_family_roles |
 | S6-11 | Family: realtime sync (WebSocket/polling) | P2 | S6-10 | TODO | backend+mobile | - | - |

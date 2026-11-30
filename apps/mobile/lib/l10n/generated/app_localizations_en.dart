@@ -1076,6 +1076,92 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get receiptScan => 'Scan a receipt';
+
+  @override
+  String get receiptTitle => 'Receipt';
+
+  @override
+  String get receiptHelp =>
+      'Prices from the receipt are saved as your prices — the most reliable source for planning. The photo is recognised on the phone only; it is never uploaded or stored.';
+
+  @override
+  String get receiptTakePhoto => 'Take a photo';
+
+  @override
+  String get receiptFromGallery => 'Choose from gallery';
+
+  @override
+  String get receiptPasteText => 'Paste receipt text';
+
+  @override
+  String get receiptPasteHint => 'E.g. an e-receipt from the store app';
+
+  @override
+  String get receiptRecognize => 'Recognise';
+
+  @override
+  String get receiptNoOcr => 'Photo recognition works in the Android and iOS app. Here you can paste the receipt text.';
+
+  @override
+  String get receiptNothingFound =>
+      'No items found. Take a clearer photo (whole receipt, straight, good light) or paste the text.';
+
+  @override
+  String get receiptReviewHelp => 'Recognition can make mistakes. Check products, packages and prices before saving.';
+
+  @override
+  String get receiptDate => 'Purchase date';
+
+  @override
+  String receiptTotalOk(String total) {
+    return 'Items add up to the receipt total ($total)';
+  }
+
+  @override
+  String receiptTotalMismatch(String lines, String total) {
+    return 'Items add up to $lines, the receipt says $total — check for missing or misread lines';
+  }
+
+  @override
+  String get receiptChooseProduct => 'Choose product';
+
+  @override
+  String get receiptNotAProduct => 'Not recognised — skipped';
+
+  @override
+  String get receiptSuggested => 'suggestion — please check';
+
+  @override
+  String get receiptSizeGuessed => 'Package size (or per-piece price from weight) estimated — please check';
+
+  @override
+  String get receiptPackageSize => 'Package size';
+
+  @override
+  String receiptPerPackage(String count, String size, String price) {
+    return '$count × $size at $price';
+  }
+
+  @override
+  String receiptDiscount(String amount) {
+    return 'discount $amount';
+  }
+
+  @override
+  String receiptSave(String count) {
+    return 'Save prices ($count)';
+  }
+
+  @override
+  String receiptSaved(String count) {
+    return 'Saved $count prices from the receipt. They will be used in your next plans.';
+  }
+
+  @override
+  String get receiptStoreUnknown => 'Choose the store';
+
+  @override
   String myPricesTitle(String count) {
     return 'My prices ($count)';
   }

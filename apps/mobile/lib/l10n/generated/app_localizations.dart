@@ -2097,6 +2097,150 @@ abstract class AppLocalizations {
   /// **'{pct}% koszyka potwierdzone w ciągu 14 dni'**
   String freshPrices(String pct);
 
+  /// No description provided for @receiptScan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Skanuj paragon'**
+  String get receiptScan;
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Paragon'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ceny z paragonu zapiszemy jako Twoje ceny — najpewniejsze źródło przy planowaniu. Zdjęcie jest rozpoznawane tylko na telefonie i nie jest nigdzie wysyłane ani zapisywane.'**
+  String get receiptHelp;
+
+  /// No description provided for @receiptTakePhoto.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zrób zdjęcie'**
+  String get receiptTakePhoto;
+
+  /// No description provided for @receiptFromGallery.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz z galerii'**
+  String get receiptFromGallery;
+
+  /// No description provided for @receiptPasteText.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wklej tekst paragonu'**
+  String get receiptPasteText;
+
+  /// No description provided for @receiptPasteHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Np. e-paragon z aplikacji sklepu'**
+  String get receiptPasteHint;
+
+  /// No description provided for @receiptRecognize.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoznaj'**
+  String get receiptRecognize;
+
+  /// No description provided for @receiptNoOcr.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.'**
+  String get receiptNoOcr;
+
+  /// No description provided for @receiptNothingFound.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.'**
+  String get receiptNothingFound;
+
+  /// No description provided for @receiptReviewHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.'**
+  String get receiptReviewHelp;
+
+  /// No description provided for @receiptDate.
+  ///
+  /// In pl, this message translates to:
+  /// **'Data zakupu'**
+  String get receiptDate;
+
+  /// No description provided for @receiptTotalOk.
+  ///
+  /// In pl, this message translates to:
+  /// **'Suma pozycji zgadza się z paragonem ({total})'**
+  String receiptTotalOk(String total);
+
+  /// No description provided for @receiptTotalMismatch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Suma pozycji ({lines}) różni się od sumy na paragonie ({total}) — sprawdź, czy czegoś nie brakuje'**
+  String receiptTotalMismatch(String lines, String total);
+
+  /// No description provided for @receiptChooseProduct.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz produkt'**
+  String get receiptChooseProduct;
+
+  /// No description provided for @receiptNotAProduct.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie rozpoznano — pominięte'**
+  String get receiptNotAProduct;
+
+  /// No description provided for @receiptSuggested.
+  ///
+  /// In pl, this message translates to:
+  /// **'propozycja — sprawdź'**
+  String get receiptSuggested;
+
+  /// No description provided for @receiptSizeGuessed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wielkość opakowania (lub cena za sztukę z wagi) oszacowana — sprawdź'**
+  String get receiptSizeGuessed;
+
+  /// No description provided for @receiptPackageSize.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wielkość opakowania'**
+  String get receiptPackageSize;
+
+  /// No description provided for @receiptPerPackage.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count} × {size} po {price}'**
+  String receiptPerPackage(String count, String size, String price);
+
+  /// No description provided for @receiptDiscount.
+  ///
+  /// In pl, this message translates to:
+  /// **'rabat {amount}'**
+  String receiptDiscount(String amount);
+
+  /// No description provided for @receiptSave.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz ceny ({count})'**
+  String receiptSave(String count);
+
+  /// No description provided for @receiptSaved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano ceny z paragonu: {count}. Uwzględnimy je w kolejnych planach.'**
+  String receiptSaved(String count);
+
+  /// No description provided for @receiptStoreUnknown.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz sklep'**
+  String get receiptStoreUnknown;
+
   /// No description provided for @myPricesTitle.
   ///
   /// In pl, this message translates to:

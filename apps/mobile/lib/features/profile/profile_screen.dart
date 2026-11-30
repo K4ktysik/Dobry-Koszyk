@@ -152,6 +152,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         child: Text(t.clearMyPrices),
                       ),
               ),
+              ListTile(
+                leading: const Icon(Icons.document_scanner_outlined),
+                title: Text(t.receiptScan),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/receipt'),
+              ),
               section(t.dataSources),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

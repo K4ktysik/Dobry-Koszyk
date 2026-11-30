@@ -1078,6 +1078,93 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get receiptScan => 'Skanuj paragon';
+
+  @override
+  String get receiptTitle => 'Paragon';
+
+  @override
+  String get receiptHelp =>
+      'Ceny z paragonu zapiszemy jako Twoje ceny — najpewniejsze źródło przy planowaniu. Zdjęcie jest rozpoznawane tylko na telefonie i nie jest nigdzie wysyłane ani zapisywane.';
+
+  @override
+  String get receiptTakePhoto => 'Zrób zdjęcie';
+
+  @override
+  String get receiptFromGallery => 'Wybierz z galerii';
+
+  @override
+  String get receiptPasteText => 'Wklej tekst paragonu';
+
+  @override
+  String get receiptPasteHint => 'Np. e-paragon z aplikacji sklepu';
+
+  @override
+  String get receiptRecognize => 'Rozpoznaj';
+
+  @override
+  String get receiptNoOcr =>
+      'Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.';
+
+  @override
+  String get receiptNothingFound =>
+      'Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.';
+
+  @override
+  String get receiptReviewHelp => 'Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.';
+
+  @override
+  String get receiptDate => 'Data zakupu';
+
+  @override
+  String receiptTotalOk(String total) {
+    return 'Suma pozycji zgadza się z paragonem ($total)';
+  }
+
+  @override
+  String receiptTotalMismatch(String lines, String total) {
+    return 'Suma pozycji ($lines) różni się od sumy na paragonie ($total) — sprawdź, czy czegoś nie brakuje';
+  }
+
+  @override
+  String get receiptChooseProduct => 'Wybierz produkt';
+
+  @override
+  String get receiptNotAProduct => 'Nie rozpoznano — pominięte';
+
+  @override
+  String get receiptSuggested => 'propozycja — sprawdź';
+
+  @override
+  String get receiptSizeGuessed => 'Wielkość opakowania (lub cena za sztukę z wagi) oszacowana — sprawdź';
+
+  @override
+  String get receiptPackageSize => 'Wielkość opakowania';
+
+  @override
+  String receiptPerPackage(String count, String size, String price) {
+    return '$count × $size po $price';
+  }
+
+  @override
+  String receiptDiscount(String amount) {
+    return 'rabat $amount';
+  }
+
+  @override
+  String receiptSave(String count) {
+    return 'Zapisz ceny ($count)';
+  }
+
+  @override
+  String receiptSaved(String count) {
+    return 'Zapisano ceny z paragonu: $count. Uwzględnimy je w kolejnych planach.';
+  }
+
+  @override
+  String get receiptStoreUnknown => 'Wybierz sklep';
+
+  @override
   String myPricesTitle(String count) {
     return 'Moje ceny ($count)';
   }

@@ -32,6 +32,12 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         title: Text(t.shoppingTitle),
         actions: [
           IconButton(
+            key: const Key('scan-receipt'),
+            tooltip: t.receiptScan,
+            icon: const Icon(Icons.receipt_long),
+            onPressed: () => context.push('/receipt'),
+          ),
+          IconButton(
             tooltip: t.compareStores,
             icon: const Icon(Icons.compare_arrows),
             onPressed: () => _compare(context),
@@ -269,11 +275,11 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
       ),
     );
     if (ok != true || store == null) return;
-    final value = double.tryParse(ctrl.text.replaceAll(',', '.').replaceAll(' ', ''));
+    final value = parsePlnInput(ctrl.text);
     if (value == null || value <= 0) return;
     await ref
         .read(myPricesProvider.notifier)
-        .addFromListItem(item, totalGrosze: (value * 100).round(), storeCode: store!, discounted: promo);
+        .addFromListItem(item, totalGrosze: value, storeCode: store!, discounted: promo);
     if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.myPriceSaved)));
   }
 

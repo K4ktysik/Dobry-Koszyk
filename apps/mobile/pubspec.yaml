@@ -21,6 +21,8 @@ dependencies:
   intl: ^0.20.2
   uuid: ^4.6.0
   wakelock_plus: ^1.8.2
+  google_mlkit_text_recognition: ^1.0.3
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:
