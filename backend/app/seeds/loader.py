@@ -167,8 +167,8 @@ def load_recipes(db: Session, seed_dir: Path = SEED_DIR) -> None:
         rec.tags = r.get("tags", [])
         rec.fridge_days = r.get("fridge_days")
         rec.freezable = r.get("freezable", False)
-        rec.source = "own"
-        rec.is_verified = True  # own content reviewed by the team; nutrition is computed (approximate)
+        rec.source = r.get("source", "own")
+        rec.is_verified = rec.source != "ai_draft" and r.get("is_verified", True)
         rec.image_url = f"/static/recipes/{r['code']}.jpg"
         rec.translations.clear()
         rec.ingredients.clear()

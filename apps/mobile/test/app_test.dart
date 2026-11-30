@@ -7,6 +7,7 @@ import 'package:dobry_koszyk/data/providers.dart';
 import 'package:dobry_koszyk/design/badges.dart';
 import 'package:dobry_koszyk/design/cards.dart';
 import 'package:dobry_koszyk/l10n/generated/app_localizations.dart';
+import 'package:dobry_koszyk/router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Size;
@@ -98,6 +99,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(RecipeCard), findsWidgets);
     expect(find.text('Obliczono na telefonie'), findsOneWidget);
+  });
+
+  testWidgets('pages through the bundled recipes without a server', (tester) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    container.read(routerProvider).go('/recipes');
+    await tester.pump();
+    for (var i = 0; i < 20 && find.text('Next').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Next'), findsOneWidget);
+    final before = find.byType(RecipeImage).evaluate().first.widget as RecipeImage;
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    final after = find.byType(RecipeImage).evaluate().first.widget as RecipeImage;
+    expect(after.code, isNot(before.code));
+    await tester.tap(find.text('Previous'));
+    await tester.pumpAndSettle();
+    final restored = find.byType(RecipeImage).evaluate().first.widget as RecipeImage;
+    expect(restored.code, before.code);
   });
 
   test('all three locales load', () async {

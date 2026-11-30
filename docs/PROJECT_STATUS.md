@@ -1,10 +1,10 @@
 # Project status
 
-_Last updated: 2026-11-30 (iteration 4 — open data)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-11-30 (iteration 5 — recipe expansion)._ Read this first; it lets a new agent continue without re-research.
 
 ## Iteration 4 — open data
 Daily sync of **real crowd-observed prices (Open Prices)** and **product data (Open Food Facts)** into dated
-snapshots (`data/snapshots/`); 30 of 94 ingredients now have real, dated prices (rest: labelled demo). GUS average
+snapshots (`data/snapshots/`); 30 of the 94 previously priced ingredients have real, dated prices. The offline bundle retains this snapshot. GUS average
 prices need a free API key (K-23). Details: DATA_SOURCES_RESEARCH.md §Field reconnaissance.
 
 ## Architecture change in iteration 3
@@ -13,12 +13,11 @@ on the device, planner in Dart. Online is optional: "Update prices" and "More pr
 `POST /api/v1/optimize`). See ARCHITECTURE.md §Offline-first.
 
 ## Current stage
-Stages 0–2 and 4 are largely done; Stage 3 (catalog) has an MVP dataset; Stage 5 has the provider architecture,
+Stages 0–2 and 4 are largely done; Stage 3 (catalog) has 1,103 localized recipes; Stage 5 has the provider architecture,
 the promotion engine and manual import, but **no real store integration** (blocked on licensing, S0-04);
 Stages 6–9 are partially started. The MVP user flow (spec §34, steps 1–12) works end-to-end with demo data.
 
-- **Last completed task:** S3-11 — catalog extended to 103 recipes / 94 ingredients; S4-25 greedy heuristic
-  (fixes optimizer timeouts with the larger catalog); S3-19 seed validation tests.
+- **Last completed task:** S3-12 — added 1,000 recipes (300 breakfasts, 350 lunches and 350 dinners) to the seeds and offline bundle, with recipe pagination.
 - **Next task:** S11-08 (improve the on-device optimiser — offline plans can be ~20 % pricier than the exact online plan),
   then S6-01 (barcode scanner, online), S9-02 (release signing). Licensed price source (S0-04) remains an owner decision.
 
@@ -28,7 +27,7 @@ Stages 6–9 are partially started. The MVP user flow (spec §34, steps 1–12) 
 | Data model | 45 tables, Alembic `0001`, `alembic check` clean, up/down tested | CI step, manual |
 | Pricing engine | percent, fixed, 1+1/2+1/3+1, nth item, multi-buy, bundle, max/min qty, loyalty, coupon, day-of-week, region, basket threshold, no stacking | `tests/test_pricing.py` (22) |
 | Optimizer | CP-SAT menu+basket, whole packages, pantry (+ per-item bonus in pantry mode), store limit, budget, modes, variety, two-phase solve warm-started by a greedy heuristic (verified fallback), explanations | `tests/test_optimizer.py` (13), API tests |
-| Catalog | 103 own recipes (PL/EN/RU), 94 ingredients, demo prices for all ingredients | `tests/test_seeds.py` (2) |
+| Catalog | 1,103 recipes (PL/EN/RU), including 1,000 unverified additions and 750 lactose-free additions. 110 ingredients; the 16 newly added ingredients require pantry stock or imported prices for planning | `tests/test_seeds.py` (2) |
 | API | auth (guest/register/login/upgrade), profiles/onboarding, reference, stores, ingredients, recipes, meal plans, shopping lists (+offline sync), pantry (+undo), promotions, prices/compare, barcode, households, admin | `tests/test_api_scenarios.py` (29), `tests/test_imports.py` (5) |
 | Mobile | 15-step onboarding, menu, recipe + cooking mode, shopping list (offline outbox), pantry, promotions, profile, PL/EN/RU, light/dark, tablet rail | `flutter analyze` clean, `flutter test` (13), Playwright E2E on web build |
 | Admin panel | login, providers status/refresh, CSV/JSON import, moderation, audit log, stats | Playwright E2E |

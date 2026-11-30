@@ -23,3 +23,4 @@
 | D-019 | 2026-11-30 | Integer milli-units for quantities and grosze for money in Dart; Python generates golden pricing fixtures | Bit-exact parity between the two engines without a Decimal dependency. |
 | D-020 | 2026-11-30 | Device ↔ server exchange uses stable codes (recipe/ingredient/store codes), never DB ids | Bundles may come from a different server database. |
 | D-021 | 2026-11-30 | `/optimize` applies the request to a transient user in a transaction that is always rolled back | Exact solver reuse without storing any personal/health data. |
+| D-022 | 2026-11-30 | Append unverified recipe drafts after existing recipes in the offline bundle | Preserves the recipe and ingredient IDs referenced by installed apps. Existing ingredient and price sources are reused where available. |

@@ -573,10 +573,10 @@ def two_phase_solve(inp: OptimizerInput):
             "time_limit_s": max(1.0, inp.time_limit_s * 0.35),
         }
     )
-    greedy = greedy_solution(inp)
+    greedy = greedy_solution(p1_input)
     p1 = solve(p1_input, hint=greedy)
     if p1.status not in ("optimal", "feasible") and greedy is not None and greedy.status == "heuristic":
-        # The solver found nothing in time, but the heuristic plan satisfies every hard constraint.
+        # The heuristic satisfies the phase-one constraints, which exclude the budget.
         p1 = greedy
     if p1.status not in ("optimal", "feasible", "heuristic"):
         p1.phase1 = p1
@@ -599,7 +599,7 @@ def two_phase_solve(inp: OptimizerInput):
 def _explain_infeasible(inp: OptimizerInput, ctx: PlanningContext, status: str, phase1=None) -> None:
     if (
         phase1 is not None
-        and phase1.status in ("optimal", "feasible")
+        and phase1.status in ("optimal", "feasible", "heuristic")
         and inp.enforce_budget
         and inp.budget_grosze is not None
         and (phase1.model_cost or 0) > inp.budget_grosze

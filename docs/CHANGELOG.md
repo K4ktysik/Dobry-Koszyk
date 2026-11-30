@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Added 1,000 localized recipes to the seed data and offline bundle, including 750 lactose-free dishes.
+- Added mobile catalog pagination with the existing search, eligibility and favorites filters.
+
 ## [0.4.0] — 2026-11-30 — open data
 ### Added
 - Open Prices importer (real crowd-observed prices in Poland, dated, ODbL) with curated category/store map,
