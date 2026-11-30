@@ -154,3 +154,22 @@ def test_processed_variants_and_implausible_prices_are_rejected():
     assert p.to_offer(absurd_oil) is None and p.stats["implausible_price"] == 1
     o = p.to_offer(good_oil)
     assert o is not None and o.ingredient_code == "oil" and o.regular_price_grosze == 749 and o.package_quantity == 1000
+
+
+def test_source_ranking_per_store():
+    def o(i, store, conf):
+        return OfferSpec(i, store, i, 1, f"p{i}", Decimal(1000), 500, conf)
+
+    out = prefer_real_prices(
+        {
+            1: [
+                o(1, 1, "demo"),
+                o(2, 1, "user_observed"),
+                o(3, 1, "manual"),
+                o(4, 2, "demo"),
+                o(5, 2, "user_observed"),
+                o(6, 3, "demo"),
+            ]
+        }
+    )
+    assert [x.id for x in out[1]] == [3, 5, 6]  # store1: manual beats crowd+demo; store2: crowd beats demo

@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 202 tasks** · BLOCKED: 7 · DONE: 135 · IN_PROGRESS: 3 · TODO: 57
+**Total: 206 tasks** · BLOCKED: 7 · DONE: 138 · IN_PROGRESS: 3 · TODO: 58
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -249,6 +249,10 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S12-04 | Daily sync + dated snapshot files + worker job | P0 | S12-01 | DONE | backend/services/snapshot.py, workers | data/snapshots/DATE | test_snapshot_files |
 | S12-05 | GUS average retail prices as labelled fallback | P2 | S12-04 | BLOCKED | backend/providers | needs free BDL API key | - |
 | S12-06 | Moderation UI for observed products / mappings | P2 | S12-02 | TODO | apps/admin | - | - |
+| S12-08 | Record actually paid price on the shopping list (my_price source) | P0 | S12-07 | DONE | mobile shopping, providers | used in next plan | engine_planner_test my paid prices |
+| S12-09 | Source ranking my_price > official > crowd > demo (app + backend) | P0 | S12-07 | DONE | pricing.dart, planner.py | - | test_source_ranking_per_store |
+| S12-10 | Basket freshness indicator (confirmed ≤14 days) | P1 | S12-08 | DONE | mobile plan | - | - |
+| S12-11 | Share own prices to Open Prices (opt-in) | P2 | S12-08 | TODO | mobile+backend | needs OFF account/token | - |
 | S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation

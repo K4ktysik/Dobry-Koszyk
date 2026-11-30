@@ -391,7 +391,11 @@ class ShoppingListItemTile extends StatelessWidget {
     this.demo = false,
     this.note,
     this.onDelete,
+    this.onPriceTap,
+    this.priceHint,
   });
+  final VoidCallback? onPriceTap;
+  final String? priceHint;
   final String title;
   final String? subtitle;
   final bool checked;
@@ -440,20 +444,29 @@ class ShoppingListItemTile extends StatelessWidget {
                 ],
               ),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                if (price != null) Text(price!, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                if (regularPrice != null)
-                  Text(
-                    regularPrice!,
-                    style: tt.bodySmall?.copyWith(
-                      decoration: TextDecoration.lineThrough,
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                if (demo) ...[const SizedBox(height: 4), const DemoBadge()],
-              ],
+            InkWell(
+              onTap: onPriceTap,
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if (price != null) Text(price!, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                    if (regularPrice != null)
+                      Text(
+                        regularPrice!,
+                        style: tt.bodySmall?.copyWith(
+                          decoration: TextDecoration.lineThrough,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    if (demo) ...[const SizedBox(height: 4), const DemoBadge()],
+                    if (onPriceTap != null) Icon(Icons.edit_outlined, size: 16, color: scheme.onSurfaceVariant),
+                    if (priceHint != null) Text(priceHint!, style: tt.labelSmall?.copyWith(color: scheme.primary)),
+                  ],
+                ),
+              ),
             ),
           ],
         ),

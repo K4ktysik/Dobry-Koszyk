@@ -203,12 +203,18 @@ def _offers_for(
     return prefer_real_prices(out)
 
 
+SOURCE_RANK = {"demo": 0, "estimated": 0, "user_observed": 1, "manual": 2, "live": 2, "my_price": 3}
+
+
 def prefer_real_prices(offers: dict[int, list[OfferSpec]]) -> dict[int, list[OfferSpec]]:
-    """If an ingredient has a real (non-demo) price in a store, demo prices for that store+ingredient are ignored."""
+    """Per store+ingredient keep only offers from the best available source:
+    user's own paid price > official/licensed (live, manual) > crowd observations > demo."""
     out: dict[int, list[OfferSpec]] = {}
     for iid, lst in offers.items():
-        real_stores = {o.store_id for o in lst if o.confidence != "demo"}
-        kept = [o for o in lst if o.confidence != "demo" or o.store_id not in real_stores]
+        best: dict[int, int] = {}
+        for o in lst:
+            best[o.store_id] = max(best.get(o.store_id, -1), SOURCE_RANK.get(o.confidence, 0))
+        kept = [o for o in lst if SOURCE_RANK.get(o.confidence, 0) == best[o.store_id]]
         out[iid] = sorted(kept, key=lambda s: s.id)  # deterministic order
     return out
 

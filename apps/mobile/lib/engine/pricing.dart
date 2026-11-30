@@ -4,7 +4,7 @@
 library;
 
 const promoKinds = {'percent', 'fixed_price', 'buy_x_get_y', 'nth_item_discount', 'multi_buy', 'bundle_price'};
-const confirmedConfidence = {'live', 'manual', 'user_observed'};
+const confirmedConfidence = {'live', 'manual', 'user_observed', 'my_price'};
 
 /// grosze * num / den, rounded half-up (non-negative inputs).
 int mulRatio(int grosze, int num, int den) {
@@ -234,18 +234,22 @@ List<Quote> applyBasketThresholds(List<(Offer, Quote)> lines, Shopper s) {
   ];
 }
 
-/// If an ingredient has a real (non-demo) price in a store, demo prices for that store+ingredient are ignored
-/// (same rule as backend planner.prefer_real_prices).
+/// Source quality per confidence level. For each store+ingredient only offers of the best available source
+/// are used: the user's own paid price > official/licensed data > crowd observations > demo.
+/// (Same rule as backend planner.prefer_real_prices.)
+const sourceRank = {'demo': 0, 'estimated': 0, 'user_observed': 1, 'manual': 2, 'live': 2, 'my_price': 3};
+
 Map<int, List<Offer>> preferRealPrices(Map<int, List<Offer>> offers) => {
   for (final e in offers.entries)
     e.key: () {
-      final real = {
-        for (final o in e.value)
-          if (o.confidence != 'demo') o.storeId,
-      };
+      final best = <int, int>{};
+      for (final o in e.value) {
+        final r = sourceRank[o.confidence] ?? 0;
+        if (r > (best[o.storeId] ?? -1)) best[o.storeId] = r;
+      }
       return [
         for (final o in e.value)
-          if (o.confidence != 'demo' || !real.contains(o.storeId)) o,
+          if ((sourceRank[o.confidence] ?? 0) == best[o.storeId]) o,
       ]..sort((a, b) => a.id.compareTo(b.id));
     }(),
 };

@@ -426,7 +426,10 @@ class _SummaryCard extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (demo) const DemoBadge(),
-                Text(t.priceCoverage('${s['price_coverage_pct']}'), style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  '${t.priceCoverage('${s['price_coverage_pct']}')} · ${t.freshPrices('${s['fresh_price_pct'] ?? 0}')}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 if (asOf != null)
                   Text(
                     '· ${t.pricesAsOf(DateFormat.yMd(lang).add_Hm().format(asOf))}',

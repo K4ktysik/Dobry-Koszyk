@@ -211,6 +211,10 @@ TASKS = [
 ("S12-04", "Daily sync + dated snapshot files + worker job", "P0", "S12-01", D, "backend/services/snapshot.py, workers", "data/snapshots/DATE", "test_snapshot_files"),
 ("S12-05", "GUS average retail prices as labelled fallback", "P2", "S12-04", B, "backend/providers", "needs free BDL API key", "-"),
 ("S12-06", "Moderation UI for observed products / mappings", "P2", "S12-02", T, "apps/admin", "-", "-"),
+("S12-08", "Record actually paid price on the shopping list (my_price source)", "P0", "S12-07", D, "mobile shopping, providers", "used in next plan", "engine_planner_test my paid prices"),
+("S12-09", "Source ranking my_price > official > crowd > demo (app + backend)", "P0", "S12-07", D, "pricing.dart, planner.py", "-", "test_source_ranking_per_store"),
+("S12-10", "Basket freshness indicator (confirmed ≤14 days)", "P1", "S12-08", D, "mobile plan", "-", "-"),
+("S12-11", "Share own prices to Open Prices (opt-in)", "P2", "S12-08", T, "mobile+backend", "needs OFF account/token", "-"),
 ("S12-07", "Real prices preferred over demo (backend + app)", "P0", "S12-01", D, "planner.py, pricing.dart", "-", "test_real_price_beats_demo_for_same_store"),
 # ---------------- Stage 9 — release
 ("S9-01", "App icon & splash", "P1", "S1-12", T, "mobile", "-", "-"),

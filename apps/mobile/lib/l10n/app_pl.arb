@@ -518,6 +518,53 @@
     }
   },
   "openDataAttribution": "Ceny obserwowane i dane o produktach: © współtwórcy Open Food Facts (Open Prices), licencja ODbL. Ceny orientacyjne — mogą być nieaktualne.",
+  "enterPaidPrice": "Ile zapłaciłeś?",
+  "paidForPackages": "Razem za {count} opak. (zł)",
+  "@paidForPackages": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "paidOnPromo": "To była cena promocyjna",
+  "paidPromoHelp": "Cenę promocyjną uwzględnimy tylko przez 7 dni.",
+  "storeLabel": "Sklep",
+  "myPriceSaved": "Zapisano Twoją cenę — uwzględnimy ją w kolejnych planach.",
+  "paidLabel": "zapłacono {price}",
+  "@paidLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "myPriceTag": "Twoja cena z {date}",
+  "@myPriceTag": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "freshPrices": "{pct}% koszyka potwierdzone w ciągu 14 dni",
+  "@freshPrices": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "myPricesTitle": "Moje ceny ({count})",
+  "@myPricesTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "myPricesHelp": "Ceny, które wpisałeś przy zakupach. Mają pierwszeństwo przed innymi źródłami: zwykłe przez 120 dni, promocyjne przez 7 dni.",
+  "clearMyPrices": "Usuń moje ceny",
   "onlineSection": "Online (opcjonalnie)",
   "updatePrices": "Aktualizuj ceny",
   "updatePricesHelp": "Pobiera aktualne ceny orientacyjne z serwera. Bez internetu aplikacja używa ostatnio zapisanych cen.",

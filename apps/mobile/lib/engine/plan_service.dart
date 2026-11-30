@@ -173,6 +173,16 @@ PlanOutput generateLocalPlan(
       .where((l) => l.$2.promotion != null && confirmedConfidence.contains(l.$2.promotion!.confidence))
       .fold<int>(0, (s, l) => s + l.$2.savings);
   final usedTotal = usedCost.values.fold<int>(0, (s, v) => s + v);
+  // Share of the basket value whose price was confirmed (own price, licensed/manual or observed) in the last 14 days.
+  final freshValue = finalLines
+      .where(
+        (l) =>
+            confirmedConfidence.contains(l.$1.confidence) &&
+            l.$1.fetchedAt != null &&
+            ctx.today.difference(l.$1.fetchedAt!).inDays <= 14,
+      )
+      .fold<int>(0, (s, l) => s + l.$2.finalTotal);
+  final myValue = finalLines.where((l) => l.$1.confidence == 'my_price').fold<int>(0, (s, l) => s + l.$2.finalTotal);
   final portionsSum = p.slots.fold<int>(0, (s, x) => s + x.portionsPct);
   final stores = <int, Map<String, dynamic>>{};
   DateTime? oldest;
@@ -228,6 +238,8 @@ PlanOutput generateLocalPlan(
     'items_count': finalLines.length,
     'stores': stores.values.toList(),
     'price_coverage_pct': total == 0 ? 0 : (100 * confirmedValue / total).round(),
+    'fresh_price_pct': total == 0 ? 0 : (100 * freshValue / total).round(),
+    'my_price_pct': total == 0 ? 0 : (100 * myValue / total).round(),
     'demo_prices': finalLines.any((l) => l.$1.confidence == 'demo'),
     'stale_prices_count': stale,
     'prices_as_of': oldest?.toIso8601String(),
@@ -323,7 +335,9 @@ PlanOutput generateLocalPlan(
       'promo_note': q.promotion?.description,
       'promo_valid_to': q.promotion == null ? null : _iso(q.promotion!.validTo),
       'price_confidence': o.confidence,
-      'price_observed_at': o.confidence == 'user_observed' ? o.fetchedAt?.toIso8601String().substring(0, 10) : null,
+      'price_observed_at': o.confidence == 'user_observed' || o.confidence == 'my_price'
+          ? o.fetchedAt?.toIso8601String().substring(0, 10)
+          : null,
       'note': ctx.unknownQty.contains(iid) ? 'pantry_unknown_quantity' : null,
       'is_manual': false,
       'is_checked': prev?['is_checked'] == true,

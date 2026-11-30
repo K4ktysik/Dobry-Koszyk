@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] — 2026-11-30 — my prices
+### Added
+- "How much did you paid?": tap a price on the shopping list to record the price actually paid (store, promo flag).
+  Own prices are the most trusted source (regular: 120 days, promotional: 7 days) and are used in the next plans.
+- Source ranking per store+ingredient (app and backend): own price > official/licensed > crowd observations > demo.
+- Menu shows the share of the basket confirmed in the last 14 days; profile lists "My prices" with a delete option.
+
 ## [0.4.0] — 2026-11-30 — open data
 ### Added
 - Open Prices importer (real crowd-observed prices in Poland, dated, ODbL) with curated category/store map,

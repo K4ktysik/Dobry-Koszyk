@@ -1037,6 +1037,53 @@ class AppLocalizationsEn extends AppLocalizations {
       'Observed prices and product data: © Open Food Facts contributors (Open Prices), ODbL licence. Approximate prices — may be out of date.';
 
   @override
+  String get enterPaidPrice => 'How much did you pay?';
+
+  @override
+  String paidForPackages(String count) {
+    return 'Total for $count pack(s) (PLN)';
+  }
+
+  @override
+  String get paidOnPromo => 'It was a promotional price';
+
+  @override
+  String get paidPromoHelp => 'A promotional price is used for 7 days only.';
+
+  @override
+  String get storeLabel => 'Store';
+
+  @override
+  String get myPriceSaved => 'Your price was saved — it will be used in your next plans.';
+
+  @override
+  String paidLabel(String price) {
+    return 'paid $price';
+  }
+
+  @override
+  String myPriceTag(String date) {
+    return 'Your price from $date';
+  }
+
+  @override
+  String freshPrices(String pct) {
+    return '$pct% of the basket confirmed in the last 14 days';
+  }
+
+  @override
+  String myPricesTitle(String count) {
+    return 'My prices ($count)';
+  }
+
+  @override
+  String get myPricesHelp =>
+      'Prices you entered while shopping. They take priority over other sources: regular for 120 days, promotional for 7 days.';
+
+  @override
+  String get clearMyPrices => 'Delete my prices';
+
+  @override
   String get onlineSection => 'Online (optional)';
 
   @override

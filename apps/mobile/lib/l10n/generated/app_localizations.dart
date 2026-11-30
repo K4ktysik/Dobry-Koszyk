@@ -2037,6 +2037,78 @@ abstract class AppLocalizations {
   /// **'Ceny obserwowane i dane o produktach: © współtwórcy Open Food Facts (Open Prices), licencja ODbL. Ceny orientacyjne — mogą być nieaktualne.'**
   String get openDataAttribution;
 
+  /// No description provided for @enterPaidPrice.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ile zapłaciłeś?'**
+  String get enterPaidPrice;
+
+  /// No description provided for @paidForPackages.
+  ///
+  /// In pl, this message translates to:
+  /// **'Razem za {count} opak. (zł)'**
+  String paidForPackages(String count);
+
+  /// No description provided for @paidOnPromo.
+  ///
+  /// In pl, this message translates to:
+  /// **'To była cena promocyjna'**
+  String get paidOnPromo;
+
+  /// No description provided for @paidPromoHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cenę promocyjną uwzględnimy tylko przez 7 dni.'**
+  String get paidPromoHelp;
+
+  /// No description provided for @storeLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sklep'**
+  String get storeLabel;
+
+  /// No description provided for @myPriceSaved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano Twoją cenę — uwzględnimy ją w kolejnych planach.'**
+  String get myPriceSaved;
+
+  /// No description provided for @paidLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'zapłacono {price}'**
+  String paidLabel(String price);
+
+  /// No description provided for @myPriceTag.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoja cena z {date}'**
+  String myPriceTag(String date);
+
+  /// No description provided for @freshPrices.
+  ///
+  /// In pl, this message translates to:
+  /// **'{pct}% koszyka potwierdzone w ciągu 14 dni'**
+  String freshPrices(String pct);
+
+  /// No description provided for @myPricesTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Moje ceny ({count})'**
+  String myPricesTitle(String count);
+
+  /// No description provided for @myPricesHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ceny, które wpisałeś przy zakupach. Mają pierwszeństwo przed innymi źródłami: zwykłe przez 120 dni, promocyjne przez 7 dni.'**
+  String get myPricesHelp;
+
+  /// No description provided for @clearMyPrices.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń moje ceny'**
+  String get clearMyPrices;
+
   /// No description provided for @onlineSection.
   ///
   /// In pl, this message translates to:

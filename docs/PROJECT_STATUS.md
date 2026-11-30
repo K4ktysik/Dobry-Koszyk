@@ -1,6 +1,11 @@
 # Project status
 
-_Last updated: 2026-11-30 (iteration 4 — open data)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-11-30 (iteration 5 — my prices)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 5 — my prices
+Users can record the price they actually paid (shopping list → tap the price). These prices rank above all other
+sources (D-022) and make the next plans precise for their stores. Next: receipt OCR (S6-02) to capture a whole receipt at
+once; merge of the 1 000 Codex recipes (branch `work`, not yet pushed to GitHub — S3-12).
 
 ## Iteration 4 — open data
 Daily sync of **real crowd-observed prices (Open Prices)** and **product data (Open Food Facts)** into dated

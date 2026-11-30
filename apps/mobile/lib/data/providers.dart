@@ -271,7 +271,7 @@ class PlanNotifier extends AsyncNotifier<Json?> {
     Map<String, int> portions = const {},
     bool newPlan = true,
   }) async {
-    final cat = await ref.read(catalogProvider.future);
+    final cat = await effectiveCatalog(ref);
     final profile = await ref.read(sessionProvider.future);
     final now = ref.read(clockProvider)();
     final old = state.value;
@@ -417,7 +417,7 @@ class PlanNotifier extends AsyncNotifier<Json?> {
   }
 
   Future<List<dynamic>> alternatives(int itemId) async {
-    final cat = await ref.read(catalogProvider.future);
+    final cat = await effectiveCatalog(ref);
     final profile = await ref.read(sessionProvider.future);
     final item = (state.value!['items'] as List).cast<Json>().firstWhere((i) => i['id'] == itemId);
     return alternativesFor(cat, profile, item, _lang(ref), ref.read(clockProvider)());
@@ -429,7 +429,7 @@ class PlanNotifier extends AsyncNotifier<Json?> {
   ];
 
   Future<Json> compare() async {
-    final cat = await ref.read(catalogProvider.future);
+    final cat = await effectiveCatalog(ref);
     final profile = await ref.read(sessionProvider.future);
     final pantry = ((_store.read('pantry') ?? PantryOps.empty())['items'] as List).cast<Map>();
     return compareStores(cat, profile, state.value!, pantry, ref.read(clockProvider)());
@@ -614,7 +614,7 @@ final ratingsProvider = NotifierProvider<RatingsNotifier, Map<String, dynamic>>(
 
 final recipeProvider = FutureProvider.family<Json, (int, int?)>((ref, args) async {
   ref.watch(settingsProvider);
-  final cat = await ref.watch(catalogProvider.future);
+  final cat = withMyPrices(await ref.watch(catalogProvider.future), ref.watch(myPricesProvider));
   final profile = await ref.watch(sessionProvider.future);
   return recipeDetail(
     cat,
@@ -657,3 +657,66 @@ Map<String, dynamic> estimateEnergy(Json body) => estimateAdultEnergy(
   body['activity'] as String,
   body['goal'] as String,
 );
+
+// ------------------------------------------------------------------ my paid prices (most reliable source)
+
+class MyPricesNotifier extends Notifier<List<Json>> {
+  @override
+  List<Json> build() => ((ref.read(storeProvider).read('my_prices')?['items'] as List?) ?? []).cast<Json>();
+
+  Future<void> _save(List<Json> items) async {
+    await ref.read(storeProvider).write('my_prices', {'items': items});
+    state = items;
+  }
+
+  /// Record what the user actually paid for `packageCount` packages of a shopping-list item.
+  Future<void> addFromListItem(
+    Json item, {
+    required int totalGrosze,
+    required String storeCode,
+    required bool discounted,
+  }) async {
+    final cat = await ref.read(catalogProvider.future);
+    final store = cat.storesByCode[storeCode];
+    final count = (item['package_count'] as int?) ?? 1;
+    if (store == null || item['ingredient_id'] == null || item['package_quantity'] == null || totalGrosze <= 0) {
+      throw ApiException('invalid_price', 'Missing product data for this item');
+    }
+    final id = ref.read(storeProvider).nextId('my_price');
+    final obs = <String, dynamic>{
+      'id': id,
+      'ingredient_id': item['ingredient_id'],
+      'store_id': store.id,
+      'store_code': storeCode,
+      'product_name': item['name'],
+      'unit': item['unit'],
+      'package_milli': ((item['package_quantity'] as num) * 1000).round(),
+      'price': (totalGrosze / count).round(),
+      'package_count': count,
+      'total_grosze': totalGrosze,
+      'discounted': discounted,
+      'observed_at': ref.read(clockProvider)().toIso8601String(),
+    };
+    await _save([...state, obs]);
+    // Mark the list item with what was paid (the plan itself is re-optimised on the next generation/replace).
+    final list = ref.read(shoppingProvider).value;
+    if (list != null) {
+      final l = Map<String, dynamic>.from(list);
+      l['items'] = [
+        for (final i in (l['items'] as List).cast<Json>())
+          i['id'] == item['id'] ? {...i, 'paid_grosze': totalGrosze, 'paid_store': storeCode} : i,
+      ];
+      await ref.read(storeProvider).write('shopping', l);
+      ref.invalidate(shoppingProvider);
+    }
+    ref.invalidate(recipeProvider);
+  }
+
+  Future<void> clear() => _save([]);
+}
+
+final myPricesProvider = NotifierProvider<MyPricesNotifier, List<Json>>(MyPricesNotifier.new);
+
+/// Catalog used for any calculation: bundled/downloaded snapshot + the user's own paid prices.
+Future<Catalog> effectiveCatalog(Ref ref) async =>
+    withMyPrices(await ref.read(catalogProvider.future), ref.read(myPricesProvider));

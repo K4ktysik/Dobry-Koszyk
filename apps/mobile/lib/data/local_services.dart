@@ -750,3 +750,40 @@ String shoppingExportText(Json list, String locale) {
   }
   return b.toString();
 }
+
+// ------------------------------------------------------------------------------------------ my prices
+
+/// Validity of the user's own paid prices: regular prices for 120 days, promotional prices for 7 days
+/// (after that, shared data is used again).
+const myPriceValidDays = 120;
+const myPromoPriceValidDays = 7;
+
+/// A paid price entered by the user becomes an offer with the highest source rank ('my_price').
+Json myPriceOffer(Json obs) {
+  final seen = DateTime.parse(obs['observed_at'] as String);
+  final days = obs['discounted'] == true ? myPromoPriceValidDays : myPriceValidDays;
+  return {
+    'id': -(obs['id'] as int),
+    'store_id': obs['store_id'],
+    'ingredient_id': obs['ingredient_id'],
+    'product_name': obs['product_name'],
+    'brand': null,
+    'unit': obs['unit'],
+    'package_milli': obs['package_milli'],
+    'price': obs['price'],
+    'confidence': 'my_price',
+    'fetched_at': seen.toIso8601String(),
+    'valid_from': null,
+    'valid_to': isoDate(seen.add(Duration(days: days))),
+    'region': null,
+    'promotions': <Json>[],
+  };
+}
+
+/// Catalog with the user's paid prices merged into the price snapshot.
+Catalog withMyPrices(Catalog cat, List<Json> myPrices) => myPrices.isEmpty
+    ? cat
+    : Catalog(cat.catalogJson, {
+        ...cat.pricesJson,
+        'offers': [...cat.pricesJson['offers'] as List, ...myPrices.map(myPriceOffer)],
+      });

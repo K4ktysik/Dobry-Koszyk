@@ -23,7 +23,7 @@ from app.core.money import mul_ratio, percent_off
 PROMO_KINDS = {"percent", "fixed_price", "buy_x_get_y", "nth_item_discount", "multi_buy", "bundle_price"}
 
 # Confidence levels that count as "confirmed by a current source" for the price-coverage indicator.
-CONFIRMED_CONFIDENCE = {"live", "manual", "user_observed"}
+CONFIRMED_CONFIDENCE = {"live", "manual", "user_observed", "my_price"}
 
 
 @dataclass(frozen=True)

@@ -1036,6 +1036,53 @@ class AppLocalizationsRu extends AppLocalizations {
       'Наблюдаемые цены и данные о продуктах: © участники Open Food Facts (Open Prices), лицензия ODbL. Цены примерные — могут быть неактуальны.';
 
   @override
+  String get enterPaidPrice => 'Сколько вы заплатили?';
+
+  @override
+  String paidForPackages(String count) {
+    return 'Итого за $count уп. (зл)';
+  }
+
+  @override
+  String get paidOnPromo => 'Это была акционная цена';
+
+  @override
+  String get paidPromoHelp => 'Акционная цена учитывается только 7 дней.';
+
+  @override
+  String get storeLabel => 'Магазин';
+
+  @override
+  String get myPriceSaved => 'Ваша цена сохранена — она будет учтена в следующих планах.';
+
+  @override
+  String paidLabel(String price) {
+    return 'оплачено $price';
+  }
+
+  @override
+  String myPriceTag(String date) {
+    return 'Ваша цена от $date';
+  }
+
+  @override
+  String freshPrices(String pct) {
+    return '$pct% корзины подтверждено за 14 дней';
+  }
+
+  @override
+  String myPricesTitle(String count) {
+    return 'Мои цены ($count)';
+  }
+
+  @override
+  String get myPricesHelp =>
+      'Цены, которые вы ввели при покупках. Имеют приоритет над другими источниками: обычные 120 дней, акционные 7 дней.';
+
+  @override
+  String get clearMyPrices => 'Удалить мои цены';
+
+  @override
   String get onlineSection => 'Онлайн (по желанию)';
 
   @override

@@ -140,6 +140,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 subtitle: Text(ref.read(apiProvider).baseUrl),
                 onTap: () => showServerUrlDialog(context, ref),
               ),
+              ListTile(
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: Text(t.myPricesTitle('${ref.watch(myPricesProvider).length}')),
+                subtitle: Text(t.myPricesHelp),
+                isThreeLine: true,
+                trailing: ref.watch(myPricesProvider).isEmpty
+                    ? null
+                    : TextButton(
+                        onPressed: () => ref.read(myPricesProvider.notifier).clear(),
+                        child: Text(t.clearMyPrices),
+                      ),
+              ),
               section(t.dataSources),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

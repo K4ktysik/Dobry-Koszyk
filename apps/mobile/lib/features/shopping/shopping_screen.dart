@@ -185,12 +185,18 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                             demo: i['price_confidence'] == 'demo',
                             note: i['note'] == 'pantry_unknown_quantity'
                                 ? t.pantryUnknownNote
-                                : (i['price_observed_at'] != null
-                                      ? t.observedOn(
+                                : (i['price_observed_at'] == null
+                                      ? null
+                                      : (i['price_confidence'] == 'my_price' ? t.myPriceTag : t.observedOn)(
                                           DateFormat.yMd(lang).format(DateTime.parse(i['price_observed_at'] as String)),
-                                        )
-                                      : null),
+                                        )),
                             onDelete: () => notifier.remove(i['id'] as int),
+                            priceHint: i['paid_grosze'] == null
+                                ? null
+                                : t.paidLabel(formatPln(i['paid_grosze'] as int, locale: lang)),
+                            onPriceTap: i['is_manual'] == true || i['ingredient_id'] == null
+                                ? null
+                                : () => _enterPrice(context, i),
                           ),
                           if (i != g.value.last) const Divider(indent: 16, endIndent: 16),
                         ],
@@ -204,6 +210,71 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         },
       ),
     );
+  }
+
+  Future<void> _enterPrice(BuildContext context, Json item) async {
+    final t = AppLocalizations.of(context);
+    final count = (item['package_count'] as int?) ?? 1;
+    final expected = (item['final_total_grosze'] as int?) ?? 0;
+    final ctrl = TextEditingController(text: (expected / 100).toStringAsFixed(2).replaceAll('.', ','));
+    final profile = ref.read(sessionProvider).value;
+    final stores = ((profile?['stores'] as List?) ?? []).cast<String>();
+    var store = (item['store'] as Map?)?['code'] as String? ?? (stores.isEmpty ? null : stores.first);
+    var promo = false;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => StatefulBuilder(
+        builder: (c, set) => AlertDialog(
+          title: Text(t.enterPaidPrice),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(item['name'] as String, style: Theme.of(c).textTheme.titleSmall),
+              const SizedBox(height: 12),
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(labelText: t.paidForPackages('$count'), suffixText: 'zł'),
+              ),
+              const SizedBox(height: 8),
+              if (stores.isNotEmpty)
+                DropdownButtonFormField<String>(
+                  initialValue: stores.contains(store) ? store : stores.first,
+                  decoration: InputDecoration(labelText: t.storeLabel),
+                  items: [
+                    for (final s in stores)
+                      DropdownMenuItem(
+                        value: s,
+                        child: Text(ref.read(catalogProvider).value?.storesByCode[s]?.name ?? s),
+                      ),
+                  ],
+                  onChanged: (v) => set(() => store = v),
+                ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: promo,
+                title: Text(t.paidOnPromo),
+                subtitle: Text(t.paidPromoHelp),
+                onChanged: (v) => set(() => promo = v ?? false),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t.save)),
+          ],
+        ),
+      ),
+    );
+    if (ok != true || store == null) return;
+    final value = double.tryParse(ctrl.text.replaceAll(',', '.').replaceAll(' ', ''));
+    if (value == null || value <= 0) return;
+    await ref
+        .read(myPricesProvider.notifier)
+        .addFromListItem(item, totalGrosze: (value * 100).round(), storeCode: store!, discounted: promo);
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.myPriceSaved)));
   }
 
   Future<void> _addManual(BuildContext context) async {

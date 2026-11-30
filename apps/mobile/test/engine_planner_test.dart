@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dobry_koszyk/data/local_services.dart';
 import 'package:dobry_koszyk/engine/catalog.dart';
 import 'package:dobry_koszyk/engine/plan_service.dart';
 import 'package:dobry_koszyk/engine/planner.dart';
@@ -233,5 +234,51 @@ void main() {
     final out = run(profile(members: [m('A', 100), m('B', 100), m('Kid', 60)]));
     expect((out.plan['items'] as List).first['portions_pct'], 260);
     checkMath(out);
+  });
+
+  group('my paid prices', () {
+    Map<String, dynamic> obsFor(Map item, {required DateTime seen, bool promo = false, int price = 1}) => {
+      'id': 1,
+      'ingredient_id': item['ingredient_id'],
+      'store_id': cat.storesByCode[(item['store'] as Map)['code']]!.id,
+      'product_name': 'MOJA CENA',
+      'unit': item['unit'],
+      'package_milli': ((item['package_quantity'] as num) * 1000).round(),
+      'price': price,
+      'discounted': promo,
+      'observed_at': seen.toIso8601String(),
+    };
+
+    PlanOutput runWith(Catalog c) =>
+        generateLocalPlan(PlanContext(c, profile(), const [], today, 'pl'), weekStart: defaultWeekStart(today));
+
+    test('own price beats every other source in that store and is used in the basket', () {
+      final first = (run(profile()).shoppingList['items'] as List).cast<Map>().first;
+      final out = runWith(withMyPrices(cat, [obsFor(first, seen: today)]));
+      final items = (out.shoppingList['items'] as List).cast<Map>().where(
+        (i) => i['ingredient_id'] == first['ingredient_id'],
+      );
+      expect(items, isNotEmpty);
+      expect(items.every((i) => i['price_confidence'] == 'my_price'), isTrue);
+      expect(items.first['final_total_grosze'], items.first['package_count']);
+      expect(out.plan['summary']['my_price_pct'], greaterThanOrEqualTo(0));
+      checkMath(out);
+    });
+
+    test('promotional own price expires after 7 days, regular after 120 days', () {
+      final first = (run(profile()).shoppingList['items'] as List).cast<Map>().first;
+      Iterable<Map> mine(Catalog c) =>
+          (runWith(c).shoppingList['items'] as List).cast<Map>().where((i) => i['price_confidence'] == 'my_price');
+      expect(
+        mine(withMyPrices(cat, [obsFor(first, seen: today.subtract(const Duration(days: 3)), promo: true)])),
+        isNotEmpty,
+      );
+      expect(
+        mine(withMyPrices(cat, [obsFor(first, seen: today.subtract(const Duration(days: 10)), promo: true)])),
+        isEmpty,
+      );
+      expect(mine(withMyPrices(cat, [obsFor(first, seen: today.subtract(const Duration(days: 100)))])), isNotEmpty);
+      expect(mine(withMyPrices(cat, [obsFor(first, seen: today.subtract(const Duration(days: 130)))])), isEmpty);
+    });
   });
 }
