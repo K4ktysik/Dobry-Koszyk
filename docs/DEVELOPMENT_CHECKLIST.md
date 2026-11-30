@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 184 tasks** · BLOCKED: 6 · DONE: 122 · IN_PROGRESS: 3 · TESTING: 1 · TODO: 52
+**Total: 184 tasks** · BLOCKED: 6 · DONE: 123 · IN_PROGRESS: 3 · TODO: 52
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -35,7 +35,7 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S1-08 | Rate limiting (memory/Redis) | P1 | S1-02 | DONE | backend/core | 429 over limit | manual |
 | S1-09 | Idempotency-Key support | P1 | S1-02 | DONE | backend/api | replay same response | test_idempotent_generate |
 | S1-10 | Docker image + compose (db, redis, api, worker, backup) | P0 | S1-04 | DONE | infrastructure | image builds & boots | manual docker run |
-| S1-11 | GitHub Actions CI (backend + mobile + APK) | P0 | S1-10 | TESTING | ci | green pipeline on GitHub | CI |
+| S1-11 | GitHub Actions CI (backend + mobile + APK) | P0 | S1-10 | DONE | ci | green pipeline on GitHub | CI |
 | S1-12 | Flutter project (android/ios/web) | P0 | S1-01 | DONE | mobile | flutter analyze clean | flutter test |
 | S1-13 | Riverpod + GoRouter + Dio wiring | P0 | S1-12 | DONE | mobile | providers & routes | widget tests |
 | S1-14 | ARB localisation PL/RU/EN (320 keys) | P0 | S1-12 | DONE | mobile/l10n | no hard-coded UI strings | locale test |

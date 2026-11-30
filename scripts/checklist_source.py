@@ -28,7 +28,7 @@ TASKS = [
 ("S1-08", "Rate limiting (memory/Redis)", "P1", "S1-02", D, "backend/core", "429 over limit", "manual"),
 ("S1-09", "Idempotency-Key support", "P1", "S1-02", D, "backend/api", "replay same response", "test_idempotent_generate"),
 ("S1-10", "Docker image + compose (db, redis, api, worker, backup)", "P0", "S1-04", D, "infrastructure", "image builds & boots", "manual docker run"),
-("S1-11", "GitHub Actions CI (backend + mobile + APK)", "P0", "S1-10", TS, "ci", "green pipeline on GitHub", "CI"),
+("S1-11", "GitHub Actions CI (backend + mobile + APK)", "P0", "S1-10", D, "ci", "green pipeline on GitHub", "CI"),
 ("S1-12", "Flutter project (android/ios/web)", "P0", "S1-01", D, "mobile", "flutter analyze clean", "flutter test"),
 ("S1-13", "Riverpod + GoRouter + Dio wiring", "P0", "S1-12", D, "mobile", "providers & routes", "widget tests"),
 ("S1-14", "ARB localisation PL/RU/EN (320 keys)", "P0", "S1-12", D, "mobile/l10n", "no hard-coded UI strings", "locale test"),

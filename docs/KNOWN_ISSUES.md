@@ -5,7 +5,7 @@
 | K-01 | No licensed real-time price source for any chain | Plans use DEMO or manually imported prices | S0-04, S5-09..11 |
 | K-02 | Optimality not proven on full-week plans: with 103 recipes the reported bound gap is 50–75 % after 10 s (`summary.solver.gap_pct`). The bound is weak (LP relaxation of the meal assignment); actual plans are valid and varied (≈16 distinct dishes / 21 meals). If the solver finds nothing in time, a verified greedy plan is used (`solver.status = heuristic`). | Plans may not be the cheapest possible | S4-19 (LNS/decomposition, tighter bounds) |
 | K-03 | Generation takes up to `DK_OPTIMIZER_TIME_LIMIT_SECONDS` (default 10 s), synchronous | Waiting screen | S4-23 async jobs |
-| K-04 | Android APK / iOS not built or device-tested in the dev container (Android SDK host blocked) | Unverified on devices | CI job builds APK (not yet run), S8-07/08 |
+| K-04 | Release APK builds in GitHub Actions (artifact `android-apk`, unsigned debug-key release build, API URL defaults to the emulator host `10.0.2.2`), but it has not been tested on a device; iOS not built | Unverified on devices; a phone needs `API_BASE_URL` pointing at a reachable server | S8-07/08, S9-02 |
 | K-05 | Nutrition values are approximate generic reference values (`nutrition_verified=false`) | Shown with "~" and "approximate" | S3-07 |
 | K-06 | 103 recipes; few are keto/low-carb | Strict keto plans may be infeasible | S3-12 |
 | K-07 | Regional promotions are never applied (no verified postal-code → region mapping) | Conservative: possible missed savings | S5-16 |
