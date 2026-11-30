@@ -168,27 +168,6 @@
   "allergens_reliable": false
  },
  {
-  "name": "Mleko UHT 0.5%",
-  "brand": "Carrefour, Simply",
-  "barcodes": [
-   "5905784329192"
-  ],
-  "package_quantity": "1000.000",
-  "unit": "ml",
-  "allergens": null,
-  "nutrition_100g": {
-   "kcal": 35,
-   "protein_g": 3,
-   "fat_g": 0.5,
-   "carbs_g": 4.7,
-   "fiber_g": 0,
-   "salt_g": 0.0975
-  },
-  "ingredients_text": null,
-  "source": "open_food_facts",
-  "allergens_reliable": false
- },
- {
   "name": "Tofu naturalne",
   "brand": "Solida Food",
   "barcodes": [
@@ -207,6 +186,27 @@
    "salt_g": 0
   },
   "ingredients_text": "Woda, soja, substancje wiążące chlorek wapnia, chlorek magnezu.",
+  "source": "open_food_facts",
+  "allergens_reliable": false
+ },
+ {
+  "name": "Mleko UHT 0.5%",
+  "brand": "Carrefour, Simply",
+  "barcodes": [
+   "5905784329192"
+  ],
+  "package_quantity": "1000.000",
+  "unit": "ml",
+  "allergens": null,
+  "nutrition_100g": {
+   "kcal": 35,
+   "protein_g": 3,
+   "fat_g": 0.5,
+   "carbs_g": 4.7,
+   "fiber_g": 0,
+   "salt_g": 0.0975
+  },
+  "ingredients_text": null,
   "source": "open_food_facts",
   "allergens_reliable": false
  },
@@ -320,27 +320,6 @@
   "allergens_reliable": false
  },
  {
-  "name": "Olej rzepakowy z pierwszego tłoczenia, filtrowany",
-  "brand": "Kujawski",
-  "barcodes": [
-   "5900012000232"
-  ],
-  "package_quantity": "1000.000",
-  "unit": "ml",
-  "allergens": null,
-  "nutrition_100g": {
-   "kcal": 900,
-   "protein_g": 0,
-   "fat_g": 100,
-   "carbs_g": 0,
-   "fiber_g": 0,
-   "salt_g": 0
-  },
-  "ingredients_text": "100% rafinowany olej rzepakowy z pierwszego tłoczenia, filtrowany na zimno.",
-  "source": "open_food_facts",
-  "allergens_reliable": false
- },
- {
   "name": "Śląska kiełbasa",
   "brand": "Dolina Dobra",
   "barcodes": [
@@ -381,22 +360,23 @@
   "allergens_reliable": false
  },
  {
-  "name": "Polski olej rzepakowy",
-  "brand": "Komagra",
+  "name": "Quinoa",
+  "brand": "Carrefour",
   "barcodes": [
-   "5902768584295"
+   "3560070826391"
   ],
-  "package_quantity": "1000.000",
-  "unit": "ml",
+  "package_quantity": "400.000",
+  "unit": "g",
   "allergens": null,
   "nutrition_100g": {
-   "kcal": 818,
-   "protein_g": 0,
-   "fat_g": 91,
-   "carbs_g": 0,
-   "salt_g": 0
+   "kcal": 365,
+   "protein_g": 15,
+   "fat_g": 6.8,
+   "carbs_g": 58,
+   "fiber_g": 7.6,
+   "salt_g": 0.01
   },
-  "ingredients_text": "Rafinowany olej rzepakowy 100%.",
+  "ingredients_text": "quinoa",
   "source": "open_food_facts",
   "allergens_reliable": false
  },
@@ -417,42 +397,6 @@
    "salt_g": 2.1
   },
   "ingredients_text": null,
-  "source": "open_food_facts",
-  "allergens_reliable": false
- },
- {
-  "name": "Mąka Pszenna Luksusowa - Typ 550",
-  "brand": "Carrefour",
-  "barcodes": [
-   "5905784340807"
-  ],
-  "package_quantity": "1000.000",
-  "unit": "g",
-  "allergens": null,
-  "nutrition_100g": null,
-  "ingredients_text": "Opis produktu Mąka pszenna luksusowa typ 550.",
-  "source": "open_food_facts",
-  "allergens_reliable": false
- },
- {
-  "name": "Mleko Koneckie 2%",
-  "brand": null,
-  "barcodes": [
-   "5900628004235"
-  ],
-  "package_quantity": "1000.000",
-  "unit": "ml",
-  "allergens": {
-   "milk": "contains"
-  },
-  "nutrition_100g": {
-   "kcal": 50,
-   "protein_g": 3,
-   "fat_g": 2,
-   "carbs_g": 4.9,
-   "salt_g": 0.11
-  },
-  "ingredients_text": "MLEKO",
   "source": "open_food_facts",
   "allergens_reliable": false
  },
@@ -480,24 +424,61 @@
   "allergens_reliable": false
  },
  {
-  "name": "Śmietana Luksusowa",
-  "brand": "Jogo",
+  "name": "Mleko Koneckie 2%",
+  "brand": null,
   "barcodes": [
-   "5900771004366"
+   "5900628004235"
   ],
-  "package_quantity": "180.000",
-  "unit": "g",
+  "package_quantity": "1000.000",
+  "unit": "ml",
   "allergens": {
    "milk": "contains"
   },
   "nutrition_100g": {
-   "kcal": 189,
-   "protein_g": 2.7,
-   "fat_g": 18,
-   "carbs_g": 4,
-   "salt_g": 0.1
+   "kcal": 50,
+   "protein_g": 3,
+   "fat_g": 2,
+   "carbs_g": 4.9,
+   "salt_g": 0.11
   },
-  "ingredients_text": "_śmietanka_, żywe kultury bakterii mlekowej",
+  "ingredients_text": "MLEKO",
+  "source": "open_food_facts",
+  "allergens_reliable": false
+ },
+ {
+  "name": "Mąka Pszenna Luksusowa - Typ 550",
+  "brand": "Carrefour",
+  "barcodes": [
+   "5905784340807"
+  ],
+  "package_quantity": "1000.000",
+  "unit": "g",
+  "allergens": null,
+  "nutrition_100g": null,
+  "ingredients_text": "Opis produktu Mąka pszenna luksusowa typ 550.",
+  "source": "open_food_facts",
+  "allergens_reliable": false
+ },
+ {
+  "name": "Płatki owsiane Górskie",
+  "brand": "Melvit",
+  "barcodes": [
+   "5906827003802"
+  ],
+  "package_quantity": "500.000",
+  "unit": "g",
+  "allergens": {
+   "gluten": "contains",
+   "sesame": "may_contain"
+  },
+  "nutrition_100g": {
+   "kcal": 374,
+   "protein_g": 13,
+   "fat_g": 6.7,
+   "carbs_g": 61,
+   "fiber_g": 9
+  },
+  "ingredients_text": "płatki _owsiane_ górskie.",
   "source": "open_food_facts",
   "allergens_reliable": false
  },
@@ -523,6 +504,28 @@
    "salt_g": 0.1
   },
   "ingredients_text": "Water, kokosmelk (5,7%) (water, kokosroom (2,6%)), gepelde SOJABONEN (2,9%), suiker, fructose, zuurteregelaar (kaliumfosfaten), calcium (calciumcarbonaat), zeezout, aroma, stabilisator (gellangom) Kan sporen van noten (geen pindanoten) bevatten. Vrij van zuivel en gluten. Van nature lactosevrij. Allergie-informatie Bevat: Soja Kan bevatten: Noten",
+  "source": "open_food_facts",
+  "allergens_reliable": false
+ },
+ {
+  "name": "Śmietana Luksusowa",
+  "brand": "Jogo",
+  "barcodes": [
+   "5900771004366"
+  ],
+  "package_quantity": "180.000",
+  "unit": "g",
+  "allergens": {
+   "milk": "contains"
+  },
+  "nutrition_100g": {
+   "kcal": 189,
+   "protein_g": 2.7,
+   "fat_g": 18,
+   "carbs_g": 4,
+   "salt_g": 0.1
+  },
+  "ingredients_text": "_śmietanka_, żywe kultury bakterii mlekowej",
   "source": "open_food_facts",
   "allergens_reliable": false
  },
@@ -581,6 +584,27 @@
    "salt_g": 0
   },
   "ingredients_text": "Mąka makaronowa pełnoziarnista: pszenna, pszenna orkiszowa (12%). Produkt może zawierać soję.",
+  "source": "open_food_facts",
+  "allergens_reliable": false
+ },
+ {
+  "name": "Olej rzepakowy z pierwszego tłoczenia, filtrowany",
+  "brand": "Kujawski",
+  "barcodes": [
+   "5900012000232"
+  ],
+  "package_quantity": "1000.000",
+  "unit": "ml",
+  "allergens": null,
+  "nutrition_100g": {
+   "kcal": 900,
+   "protein_g": 0,
+   "fat_g": 100,
+   "carbs_g": 0,
+   "fiber_g": 0,
+   "salt_g": 0
+  },
+  "ingredients_text": "100% rafinowany olej rzepakowy z pierwszego tłoczenia, filtrowany na zimno.",
   "source": "open_food_facts",
   "allergens_reliable": false
  },

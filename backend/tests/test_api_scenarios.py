@@ -176,10 +176,32 @@ def test_no_oven(make_user):
 
 def test_oven_alternative_air_fryer_used(make_user):
     api = make_user(equipment=("air_fryer", "fridge"), meals=("lunch",), days=(0,))
-    recipes = api.get("/recipes?eligible_only=true").json()["items"]
-    codes = {r["code"] for r in recipes}
-    assert "mintaj_pieczony_warzywa" in codes  # oven → verified air-fryer method
-    assert "rosol_z_makaronem" not in codes  # needs a hob
+    eligible = {"eligible_only": True}
+    pollock = api.get("/recipes", params={**eligible, "q": "baked pollock"}).json()["items"]
+    assert any(recipe["code"] == "mintaj_pieczony_warzywa" for recipe in pollock)
+    broth = api.get("/recipes", params={**eligible, "q": "chicken broth with noodles"}).json()["items"]
+    assert not broth  # needs a hob
+
+
+def test_seeded_recipe_catalog_pagination_and_lactose(make_user):
+    api = make_user(diet_type="lactose_free")
+    first = api.get("/recipes", params={"limit": 200}).json()
+    last = api.get("/recipes", params={"limit": 200, "offset": 1000}).json()
+    assert first["total"] == last["total"] == 1103
+    assert len(first["items"]) == 200 and len(last["items"]) == 103
+    assert not ({r["code"] for r in first["items"]} & {r["code"] for r in last["items"]})
+
+    params = {"q": "millet porridge", "eligible_only": True}
+    matches = api.get("/recipes", params=params).json()["items"]
+    recipe = next(r for r in matches if r["code"] == "millet_breakfast_apple_orange")
+    detail = api.get(f"/recipes/{recipe['id']}").json()
+    assert detail["is_verified"] is False and "milk" in detail["allergens"]
+    assert not api.get("/recipes", params={**params, "q": "baked oats"}).json()["items"]
+
+    api.post("/profiles/me/consents", {"health_data": True})
+    members = {"members": [{"name": "Ja", "allergens": ["milk"], "avoid_traces": True}]}
+    assert api.put("/profiles/me/members", members).status_code == 200
+    assert not api.get("/recipes", params=params).json()["items"]
 
 
 def test_excluded_ingredient(make_user):
@@ -391,7 +413,8 @@ def test_pantry_transactions_and_undo(make_user):
 
 def test_recipe_detail_scaling(make_user):
     api = make_user()
-    rid = next(r["id"] for r in api.get("/recipes?limit=200").json()["items"] if r["code"] == "spaghetti_bolognese")
+    recipes = api.get("/recipes", params={"q": "spaghetti bolognese"}).json()["items"]
+    rid = next(r["id"] for r in recipes if r["code"] == "spaghetti_bolognese")
     base = api.get(f"/recipes/{rid}").json()
     double = api.get(f"/recipes/{rid}?servings=8").json()
     q = {i["code"]: Decimal(str(i["quantity"])) for i in base["ingredients"]}

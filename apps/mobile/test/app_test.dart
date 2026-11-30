@@ -6,10 +6,13 @@ import 'package:dobry_koszyk/data/local_store.dart';
 import 'package:dobry_koszyk/data/providers.dart';
 import 'package:dobry_koszyk/design/badges.dart';
 import 'package:dobry_koszyk/design/cards.dart';
+import 'package:dobry_koszyk/features/recipe/recipe_screen.dart';
 import 'package:dobry_koszyk/l10n/generated/app_localizations.dart';
+import 'package:dobry_koszyk/router.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show Size;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Scrollable, Size;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -98,6 +101,70 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(RecipeCard), findsWidgets);
     expect(find.text('Obliczono na telefonie'), findsOneWidget);
+  });
+
+  testWidgets('pages through the bundled recipes without a server', (tester) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    final catalog = await tester.runAsync(() {
+      rootBundle.evict('assets/catalog/catalog.json');
+      rootBundle.evict('assets/catalog/prices.json');
+      return container.read(catalogProvider.future);
+    });
+    expect(catalog?.recipes.length, 1103);
+    container.read(routerProvider).go('/recipes');
+    await tester.pump();
+    for (var i = 0; i < 20 && find.text('Next').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Next'), findsOneWidget);
+    final before = find.byType(RecipeImage).evaluate().first.widget as RecipeImage;
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    final after = find.byType(RecipeImage).evaluate().first.widget as RecipeImage;
+    expect(after.code, isNot(before.code));
+    await tester.tap(find.text('Previous'));
+    await tester.pumpAndSettle();
+    final restored = find.byType(RecipeImage).evaluate().first.widget as RecipeImage;
+    expect(restored.code, before.code);
+  });
+
+  testWidgets('recipes not yet reviewed by the editors are labelled as such', (tester) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    final catalog = await tester.runAsync(() => container.read(catalogProvider.future));
+    final recipes = (catalog!.catalogJson['recipes'] as List).cast<Map>();
+    final draft = recipes.firstWhere((r) => r['verified'] == false)['id'];
+    final own = recipes.firstWhere((r) => r['verified'] == true)['id'];
+    Finder screen(Object id) => find.byWidgetPredicate((w) => w is RecipeScreen && w.id == id);
+    Future<void> open(Object id) async {
+      container.read(routerProvider).go('/recipes/$id');
+      final loaded = find.descendant(of: screen(id), matching: find.byType(CustomScrollView));
+      for (var i = 0; i < 60 && loaded.evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(loaded, findsOneWidget);
+    }
+
+    await open(draft);
+    await tester.scrollUntilVisible(
+      find.textContaining('not yet reviewed'),
+      200,
+      scrollable: find.descendant(of: find.byType(RecipeScreen), matching: find.byType(Scrollable)).first,
+    );
+    expect(find.textContaining('not yet reviewed'), findsOneWidget);
+    await open(own);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.descendant(of: screen(own), matching: find.text('Equipment')),
+      200,
+      scrollable: find.descendant(of: screen(own), matching: find.byType(Scrollable)).first,
+    );
+    expect(find.descendant(of: screen(own), matching: find.textContaining('not yet reviewed')), findsNothing);
   });
 
   test('all three locales load', () async {

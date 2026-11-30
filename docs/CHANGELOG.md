@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0] — 2026-11-30 — recipe expansion
+### Added
+
+- Added 1,000 localized recipes to the seed data and offline bundle, including 750 lactose-free dishes.
+- Added mobile catalog pagination with the existing search, eligibility and favorites filters.
+- Recipe screen shows a banner on recipes not yet reviewed by a culinary editor.
+- Labelled demo prices and Open Prices category mappings for the 16 new ingredients; offline bundle rebuilt
+  (recipe/ingredient/store IDs unchanged).
+
 ## [0.5.0] — 2026-11-30 — my prices
 ### Added
 - "How much did you paid?": tap a price on the shopping list to record the price actually paid (store, promo flag).

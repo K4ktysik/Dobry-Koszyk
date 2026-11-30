@@ -138,12 +138,8 @@ void main() {
         'preferences': <String>[],
       },
     ];
-    // No breakfast in the catalog is free of milk, gluten and eggs incl. traces: explained, never relaxed.
-    expect(
-      () => run(profile(meals: ['breakfast'], members: allergic)),
-      throwsA(isA<PlanningException>().having((e) => e.code, 'code', 'no_recipes_for_slot')),
-    );
-    final out = run(profile(meals: ['lunch', 'dinner'], members: allergic));
+    final out = run(profile(meals: ['breakfast', 'lunch', 'dinner'], members: allergic));
+    expect(out.plan['items'], hasLength(9));
     for (var i = 0; i < (out.plan['items'] as List).length; i++) {
       for (final code in codesOf(out, i)) {
         expect(

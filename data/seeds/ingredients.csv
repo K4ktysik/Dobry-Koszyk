@@ -93,3 +93,19 @@ ginger,spices,g,,80,1.8,0.8,17.8,2,,,fridge,21,Imbir świeży,Fresh ginger,Св�
 chili_pepper,vegetables,g,,40,1.9,0.4,8.8,1.5,x,,fridge,14,Papryczka chili,Chili pepper,Перец чили,pl:chili;ru:чили
 pumpkin,vegetables,g,,26,1,0.1,6.5,0.5,,,cupboard,30,Dynia,Pumpkin,Тыква,pl:dynia hokkaido;ru:тыква
 semolina,grains,g,,360,12.7,1.1,72.8,3.9,,gluten,cupboard,365,Kasza manna,Semolina,Манная крупа,pl:manna;ru:манка
+pear,fruit,pcs,175,57,0.4,0.1,15.2,3.1,,,fridge,7,Gruszka,Pear,Груша,pl:gruszki;en:pears;ru:груши
+plum,fruit,g,,46,0.7,0.3,11.4,1.4,,,fridge,5,Śliwki,Plums,Сливы,pl:śliwka;en:plum;ru:слива
+peach,fruit,pcs,150,39,0.9,0.3,9.5,1.5,,,fridge,5,Brzoskwinia,Peach,Персик,pl:brzoskwinie;en:peaches;ru:персики
+orange,fruit,pcs,130,47,0.9,0.1,11.8,2.4,,,fridge,14,Pomarańcza,Orange,Апельсин,pl:pomarańcze;en:oranges;ru:апельсины
+frozen_blueberries,frozen,g,,57,0.7,0.3,14.5,2.4,,,freezer,365,Borówki mrożone,Frozen blueberries,Замороженная голубика,pl:borówki;en:blueberry;ru:голубика
+frozen_raspberries,frozen,g,,52,1.2,0.7,11.9,6.5,,,freezer,365,Maliny mrożone,Frozen raspberries,Замороженная малина,pl:maliny;en:raspberry;ru:малина
+frozen_strawberries,frozen,g,,32,0.7,0.3,7.7,2,,,freezer,365,Truskawki mrożone,Frozen strawberries,Замороженная клубника,pl:truskawki;en:strawberry;ru:клубника
+sweet_potato,vegetables,g,,86,1.6,0.1,20.1,3,,,cupboard,10,Batat,Sweet potato,Батат,pl:bataty;en:sweet potatoes;ru:сладкий картофель
+polenta,grains,g,,362,8,3.6,77,7.3,,~gluten,cupboard,365,Kasza kukurydziana,Polenta,Кукурузная крупа,pl:polenta;en:cornmeal;ru:полента
+quinoa,grains,g,,368,14.1,6.1,64.2,7,,~gluten,cupboard,365,Komosa ryżowa,Quinoa,Киноа,pl:quinoa;ru:кинва
+turkey_mince,meat,g,,150,19,8,0,0,m,,fridge,1,Mielone mięso z indyka,Ground turkey,Фарш из индейки,pl:indyk;en:turkey;ru:индейка
+cod,fish,g,,82,17.8,0.7,0,0,f,fish,fridge,1,Dorsz,Cod,Треска,pl:filet z dorsza;en:cod fillet;ru:филе трески
+oregano,spices,g,,265,9,4.3,69,42,,,cupboard,730,Oregano,Oregano,Орегано,pl:lebiodka;ru:душица
+thyme,spices,g,,276,9.1,7.4,64,37,,,cupboard,730,Tymianek,Thyme,Тимьян,ru:чабрец
+cumin,spices,g,,375,17.8,22.3,44.2,10.5,,,cupboard,730,Kmin rzymski,Ground cumin,Зира молотая,pl:kumin;en:cumin;ru:кумин
+milk_lactose_free,dairy,ml,1.03,50,3.3,2,4.8,0,d,milk,fridge,5,Mleko bez laktozy,Lactose-free milk,Безлактозное молоко,pl:mleko bezlaktozowe;en:lactose free milk;ru:молоко без лактозы

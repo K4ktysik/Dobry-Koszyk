@@ -63,6 +63,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get priceUnknown => 'cena nieznana';
 
   @override
+  String get recipeUnverified =>
+      'Nowy przepis — jeszcze nie sprawdzony przez redakcję kulinarną. Proporcje i czasy mogą wymagać korekty.';
+
+  @override
   String get checkPackaging => 'Zawsze sprawdzaj skład na opakowaniu produktu.';
 
   @override

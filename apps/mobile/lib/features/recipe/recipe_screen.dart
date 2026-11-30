@@ -215,6 +215,10 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
                       const SizedBox(height: 8),
                       InfoBanner(text: t.checkPackaging, warning: true, icon: Icons.warning_amber_rounded),
                     ],
+                    if (rec['is_verified'] == false) ...[
+                      const SizedBox(height: 8),
+                      InfoBanner(text: t.recipeUnverified, icon: Icons.info_outline),
+                    ],
                     const SizedBox(height: 16),
                     Text(t.equipment, style: tt.titleLarge),
                     for (final e in (rec['equipment'] as List).cast<Json>())
@@ -291,21 +295,31 @@ class RecipesScreen extends ConsumerStatefulWidget {
   ConsumerState<RecipesScreen> createState() => _RecipesScreenState();
 }
 
+const _recipePageSize = 200;
+
 class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   String q = '';
   bool eligibleOnly = true;
+  int offset = 0;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final list = ref.watch(recipeListProvider((q, eligibleOnly, widget.favoritesOnly)));
+    final total = list.asData?.value.length ?? 0;
     return Scaffold(
       appBar: AppBar(title: Text(widget.favoritesOnly ? t.favorites : t.recipesTitle)),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: DkSearchBar(hint: t.search, onChanged: (v) => setState(() => q = v.trim())),
+            child: DkSearchBar(
+              hint: t.search,
+              onChanged: (v) => setState(() {
+                q = v.trim();
+                offset = 0;
+              }),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -314,7 +328,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               child: DkFilterChip(
                 label: '${t.obAllergyTitle} / ${t.obDietTitle}',
                 selected: eligibleOnly,
-                onSelected: (v) => setState(() => eligibleOnly = v),
+                onSelected: (v) => setState(() {
+                  eligibleOnly = v;
+                  offset = 0;
+                }),
               ),
             ),
           ),
@@ -322,12 +339,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             child: list.when(
               loading: () => const LoadingState(),
               error: (e, _) => ErrorState(error: e),
-              data: (items) {
+              data: (matches) {
+                final items = matches.skip(offset).take(_recipePageSize).toList();
                 if (items.isEmpty) return EmptyState(title: t.search, icon: Icons.search_off);
                 return LayoutBuilder(
                   builder: (context, c) {
                     final cols = (c.maxWidth / 280).floor().clamp(1, 4);
                     return GridView.builder(
+                      key: ValueKey((q, eligibleOnly, offset)),
                       padding: const EdgeInsets.all(16),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: cols,
@@ -378,6 +397,25 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               },
             ),
           ),
+          if (offset > 0 || total > _recipePageSize)
+            SafeArea(
+              top: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  TextButton(
+                    onPressed: offset > 0 ? () => setState(() => offset -= _recipePageSize) : null,
+                    child: Text(t.previous),
+                  ),
+                  TextButton(
+                    onPressed: offset + _recipePageSize < total
+                        ? () => setState(() => offset += _recipePageSize)
+                        : null,
+                    child: Text(t.next),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

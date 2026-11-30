@@ -24,3 +24,4 @@
 | D-020 | 2026-11-30 | Device ↔ server exchange uses stable codes (recipe/ingredient/store codes), never DB ids | Bundles may come from a different server database. |
 | D-021 | 2026-11-30 | `/optimize` applies the request to a transient user in a transaction that is always rolled back | Exact solver reuse without storing any personal/health data. |
 | D-022 | 2026-11-30 | Source ranking per store+ingredient: my_price (3) > live/manual (2) > user_observed (1) > demo (0); own promo prices valid 7 days, regular 120 days | Make prices precise for the user's own stores without licences; never let stale promos look current. |
+| D-023 | 2026-11-30 | Append unverified recipe drafts after existing recipes in the offline bundle | Preserves the recipe and ingredient IDs referenced by installed apps. Existing ingredient and price sources are reused where available. |

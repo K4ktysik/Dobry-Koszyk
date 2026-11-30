@@ -1,13 +1,13 @@
 {
  "date": "2026-11-30",
- "generated_at": "2026-11-30T02:35:10.083448+01:00",
+ "generated_at": "2026-11-30T15:46:40.955599+01:00",
  "offers_by_confidence": {
-  "demo": 280,
+  "demo": 328,
   "user_observed": 52
  },
- "ingredients_with_real_prices": 29,
- "ingredients_total": 94,
- "products_enriched": 40,
+ "ingredients_with_real_prices": 31,
+ "ingredients_total": 110,
+ "products_enriched": 41,
  "sources": [
   {
    "code": "open_prices",
@@ -36,11 +36,11 @@
   },
   "skipped": {
    "observations": 1184,
-   "unknown_store": 375,
-   "unmapped_category": 657,
-   "unknown_package_size": 45,
-   "excluded_variant": 28,
-   "implausible_price": 4,
+   "unknown_store": 376,
+   "unmapped_category": 653,
+   "unknown_package_size": 48,
+   "excluded_variant": 27,
+   "implausible_price": 5,
    "offers": 53
   }
  },
@@ -49,6 +49,6 @@
   "found": 49,
   "not_found": 0,
   "errors": 0,
-  "with_data": 40
+  "with_data": 41
  }
 }

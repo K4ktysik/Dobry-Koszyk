@@ -63,6 +63,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get priceUnknown => 'цена неизвестна';
 
   @override
+  String get recipeUnverified =>
+      'Новый рецепт — ещё не проверен кулинарной редакцией. Пропорции и время могут потребовать корректировки.';
+
+  @override
   String get checkPackaging => 'Всегда проверяйте состав на упаковке.';
 
   @override

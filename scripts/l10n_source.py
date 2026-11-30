@@ -23,6 +23,7 @@ S = {
  "demoBadge": ("DEMO", "DEMO", "ДЕМО"),
  "demoPricesBanner": ("Ceny demonstracyjne — to nie są aktualne ceny sklepów.", "Demo prices — these are not current store prices.", "Демонстрационные цены — это не актуальные цены магазинов."),
  "priceUnknown": ("cena nieznana", "price unknown", "цена неизвестна"),
+ "recipeUnverified": ("Nowy przepis — jeszcze nie sprawdzony przez redakcję kulinarną. Proporcje i czasy mogą wymagać korekty.", "New recipe — not yet reviewed by our culinary editors. Amounts and times may need adjusting.", "Новый рецепт — ещё не проверен кулинарной редакцией. Пропорции и время могут потребовать корректировки."),
  "checkPackaging": ("Zawsze sprawdzaj skład na opakowaniu produktu.", "Always check the product packaging.", "Всегда проверяйте состав на упаковке."),
  "approxNote": ("Wartości przybliżone", "Approximate values", "Приблизительные значения"),
  # nav

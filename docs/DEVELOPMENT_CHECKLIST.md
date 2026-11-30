@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 206 tasks** · BLOCKED: 7 · DONE: 138 · IN_PROGRESS: 3 · TODO: 58
+**Total: 207 tasks** · BLOCKED: 7 · DONE: 139 · IN_PROGRESS: 3 · TODO: 58
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -99,14 +99,15 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S3-02 | Loyalty programmes | P0 | S3-01 | DONE | data/seeds | 6 programmes | - |
 | S3-03 | EU-14 allergens | P0 | S1-03 | DONE | data/seeds | 14 allergens PL/EN/RU | - |
 | S3-04 | Kitchen equipment + capabilities (hob) | P0 | S1-03 | DONE | data/seeds | provides mapping | test_no_oven |
-| S3-05 | 94 base ingredients with synonyms PL/EN/RU | P0 | S1-03 | DONE | data/seeds | aliases searchable | API test |
+| S3-05 | 110 base ingredients with synonyms PL/EN/RU | P0 | S1-03 | DONE | data/seeds | aliases searchable | API test |
 | S3-06 | Ingredient nutrition (approx. reference values) | P0 | S3-05 | DONE | data/seeds | flagged unverified | - |
 | S3-07 | Verify nutrition against official tables (IŻŻ/USDA) | P1 | S3-06 | TODO | data | nutrition_verified=true with source | - |
 | S3-08 | Ingredient substitutions dataset | P2 | S3-05 | TODO | data | ≥50 substitutions | - |
 | S3-09 | Polish name normalisation (diacritics) | P0 | S3-05 | DONE | backend/core/text | ą→a, ł→l | matcher tests |
 | S3-10 | Own recipes (PL/EN/RU, steps, timers) | P0 | S3-05 | DONE | data/seeds | validated refs | seed loads |
 | S3-11 | Extend to 100 recipes (first full version) | P0 | S3-10 | DONE | data/seeds | 100 reviewed recipes | seed validation |
-| S3-12 | Extend to 300–500 recipes | P2 | S3-11 | TODO | content | - | - |
+| S3-12 | Add 1,000 localized recipes and paginate the offline catalog | P2 | S3-11 | DONE | data/seeds, mobile | 1,103 recipes available offline | seed and mobile tests |
+| S3-20 | Culinary review of the expanded recipe catalog | P1 | S3-12 | TODO | content | reviewed recipes marked verified | - |
 | S3-13 | Recipe categories | P0 | S3-10 | DONE | data/seeds | 16 categories | - |
 | S3-14 | Verified alternative methods (oven→air fryer…) | P1 | S3-10 | DONE | data/seeds | used in planning | test_oven_alternative_air_fryer_used |
 | S3-15 | Demo product catalog (labelled DEMO) | P0 | S3-05 | DONE | data/seeds | confidence=demo | tests |

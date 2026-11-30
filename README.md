@@ -29,7 +29,7 @@ backend/          FastAPI + SQLAlchemy + Alembic + OR-Tools; tests in backend/te
   app/optimizer   CP-SAT model
   app/providers   data-source adapters (demo, manual import, store stubs, Open Food Facts)
   app/workers     scheduler for provider refresh
-data/seeds        reference data, 94 ingredients, 103 own recipes, demo products
+data/seeds        reference data, 110 ingredients, 1,103 recipes, demo products
 infrastructure/   Dockerfile(s)
 scripts/          dev setup, backups, l10n & checklist generators, browser E2E
 docs/             all project documentation

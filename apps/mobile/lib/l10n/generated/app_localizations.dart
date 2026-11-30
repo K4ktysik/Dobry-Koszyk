@@ -201,6 +201,12 @@ abstract class AppLocalizations {
   /// **'cena nieznana'**
   String get priceUnknown;
 
+  /// No description provided for @recipeUnverified.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowy przepis — jeszcze nie sprawdzony przez redakcję kulinarną. Proporcje i czasy mogą wymagać korekty.'**
+  String get recipeUnverified;
+
   /// No description provided for @checkPackaging.
   ///
   /// In pl, this message translates to:

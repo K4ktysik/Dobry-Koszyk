@@ -7,7 +7,7 @@
 | K-03 | Generation takes up to `DK_OPTIMIZER_TIME_LIMIT_SECONDS` (default 10 s), synchronous | Waiting screen | S4-23 async jobs |
 | K-04 | Release APK builds in GitHub Actions (artifact `android-apk`, unsigned debug-key release build, API URL defaults to `http://192.168.1.10:8000` and can be changed in the app), but it has not been tested on a device; iOS not built | Unverified on devices; a phone needs `API_BASE_URL` pointing at a reachable server | S8-07/08, S9-02 |
 | K-05 | Nutrition values are approximate generic reference values (`nutrition_verified=false`) | Shown with "~" and "approximate" | S3-07 |
-| K-06 | 103 recipes; few are keto/low-carb | Strict keto plans may be infeasible | S3-12 |
+| K-06 | The 1,000 new recipes (`source=ai_draft`) are not yet reviewed by a culinary editor; the 16 ingredients they introduced have demo prices only (no Open Prices observations yet) | The app shows an "unverified recipe" banner on these recipes; amounts/times may need adjusting | S3-20 |
 | K-07 | Regional promotions are never applied (no verified postal-code → region mapping) | Conservative: possible missed savings | S5-16 |
 | K-08 | Every household member is assumed to eat every planned meal | Portions may be over-estimated | S4-20 |
 | K-09 | Basket-threshold promotions are evaluated after optimisation (not optimised for) | Possible missed savings | documented |

@@ -44,10 +44,12 @@ def test_every_ingredient_has_demo_price_and_translations():
     ingredients = list(csv.DictReader((SEED_DIR / "ingredients.csv").open(encoding="utf-8")))
     with (SEED_DIR / "demo_products.csv").open(encoding="utf-8") as f:
         demo = {r["ingredient"]: r for r in csv.DictReader(line for line in f if not line.startswith("#"))}
+    # Every ingredient (incl. those introduced by unverified drafts) has a labelled demo price, so every recipe can be
+    # planned offline; real observed prices override demo ones where available.
+    assert demo.keys() == {i["code"] for i in ingredients}
     for i in ingredients:
         assert all(i[lang] for lang in LANGS), i["code"]
-        assert i["code"] in demo, f"no demo product for {i['code']}"
-        row = demo[i["code"]]
+    for row in demo.values():
         assert float(row["package_qty"]) > 0
         assert any(row[s].strip() for s in ("biedronka", "lidl", "kaufland")), i["code"]
 

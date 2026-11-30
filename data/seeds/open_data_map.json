@@ -418,6 +418,56 @@
   "semolina": [
    "en:semolina",
    "en:wheat-semolinas"
+  ],
+  "pear": [
+   "en:pears"
+  ],
+  "plum": [
+   "en:plums"
+  ],
+  "peach": [
+   "en:peaches"
+  ],
+  "orange": [
+   "en:oranges"
+  ],
+  "frozen_blueberries": [
+   "en:frozen-blueberries"
+  ],
+  "frozen_raspberries": [
+   "en:frozen-raspberries"
+  ],
+  "frozen_strawberries": [
+   "en:frozen-strawberries"
+  ],
+  "sweet_potato": [
+   "en:sweet-potatoes"
+  ],
+  "polenta": [
+   "en:polenta",
+   "en:corn-semolina"
+  ],
+  "quinoa": [
+   "en:quinoa"
+  ],
+  "turkey_mince": [
+   "en:minced-turkey-meat"
+  ],
+  "cod": [
+   "en:cod-fillets"
+  ],
+  "oregano": [
+   "en:oregano"
+  ],
+  "thyme": [
+   "en:thyme"
+  ],
+  "cumin": [
+   "en:cumin",
+   "en:ground-cumin"
+  ],
+  "milk_lactose_free": [
+   "en:lactose-free-milks"
   ]
  },
  "exclude": {
