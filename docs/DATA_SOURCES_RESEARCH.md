@@ -1,0 +1,30 @@
+# Price & product data sources — research
+
+Status: desk research on 2026-11-29 (web search + official docs). **Not legal advice**; legal review is task S0-09.
+Rule: no scraping, no bypassing logins/CAPTCHA/technical protection; only permitted sources.
+
+| Source | Public API | Auth / cost | Commercial use | Regular prices | Promotions | Notes / status |
+|---|---|---|---|---|---|---|
+| <a id="biedronka"></a>Biedronka (biedronka.pl, Moja Biedronka app) | None found | — | Not granted | No | Leaflets on website/app only | Needs partnership. `BiedronkaProvider` reports unavailable. |
+| <a id="lidl"></a>Lidl (lidl.pl, Lidl Plus) | None found | — | Not granted | No | Leaflets/app | Needs partnership. |
+| <a id="kaufland"></a>Kaufland (kaufland.pl) | None found | — | Not granted | Partially on site | Leaflets | Needs partnership. |
+| Aldi, Auchan, Carrefour, Netto, Dino, Stokrotka, Żabka, Intermarché, E.Leclerc | None found | — | Not granted | Varies (some e-shops) | Leaflets | Same approach; e-shop terms typically forbid automated extraction. |
+| Blix (blix.pl, Grupa Blix / Qpony.pl Sp. z o.o.) | No public API documentation found | Contact kontakt@grupablix.pl | Only by agreement | No | Leaflet aggregator | Best candidate for a licensed promotions feed — **contact required** (S0-04). |
+| Moja Gazetka (mojagazetka.com) | No public API / partner terms found | Unknown | Only by agreement | No | Leaflet aggregator | Contact required. |
+| DataMiners (dataminers.pl) | No public product page/API found in search; a similarly named firm offers managed data-extraction services | Paid (bespoke) | Depends on their data rights — must be verified | Possibly | Possibly | Verify legality of their collection before buying (S0-09). |
+| Open Food Facts | **Yes** — REST v2, documented | No key; descriptive `User-Agent: AppName/Version (contact)` required; rate limit 100 req/min for product reads (503 when exceeded) | Open data (ODbL; images CC BY-SA); attribution + share-alike for derived databases | No prices | No | Integrated for barcode lookup (`app/providers/open_food_facts.py`). Crowd-sourced allergen tags are treated as unreliable. |
+| Receipts scanned by users | n/a | — | Own users' data with consent | Observations per store/date | No (never treated as current promo) | Planned (S6-02..05). |
+| Manual import (admin CSV/JSON) | n/a | — | Uploader must hold rights | Yes | Yes | **Implemented**; confidence `manual`. |
+
+## Recommendation
+1. Short term: demo dataset (labelled) + manual import of prices the team is allowed to use.
+2. Contact Blix and Moja Gazetka for a licensed promotions feed; ask the three priority chains (Biedronka,
+   Lidl, Kaufland) about partner programmes.
+3. Build crowdsourced price observations from receipts (with consent) as an independent, legal source.
+4. Keep Open Food Facts for product metadata only.
+
+Sources: [OFF API docs](https://openfoodfacts.github.io/openfoodfacts-server/api),
+[OFF API conditions](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api),
+[OFF ODbL](https://wiki.openfoodfacts.org/ODBL_License),
+[Blix App Store listing](https://apps.apple.com/pl/app/blix-gazetki-promocyjne/id1012288672?l=pl),
+[DataMiners (Clutch)](https://clutch.co/profile/dataminers).

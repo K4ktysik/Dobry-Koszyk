@@ -1,0 +1,19 @@
+# Known issues and limitations
+
+| # | Issue | Impact | Plan |
+|---|---|---|---|
+| K-01 | No licensed real-time price source for any chain | Plans use DEMO or manually imported prices | S0-04, S5-09..11 |
+| K-02 | Optimality not proven on full-week plans (bound gap ~20 % reported in `summary.solver.gap_pct`) | Plans are good but maybe not cheapest possible | S4-19 (LNS/decomposition, better bounds) |
+| K-03 | Generation takes up to `DK_OPTIMIZER_TIME_LIMIT_SECONDS` (default 10 s), synchronous | Waiting screen | S4-23 async jobs |
+| K-04 | Android APK / iOS not built or device-tested in the dev container (Android SDK host blocked) | Unverified on devices | CI job builds APK (not yet run), S8-07/08 |
+| K-05 | Nutrition values are approximate generic reference values (`nutrition_verified=false`) | Shown with "~" and "approximate" | S3-07 |
+| K-06 | Only 44 recipes | Less variety, strict diets (keto) may be infeasible | S3-11 |
+| K-07 | Regional promotions are never applied (no verified postal-code → region mapping) | Conservative: possible missed savings | S5-16 |
+| K-08 | Every household member is assumed to eat every planned meal | Portions may be over-estimated | S4-20 |
+| K-09 | Basket-threshold promotions are evaluated after optimisation (not optimised for) | Possible missed savings | documented |
+| K-10 | Shopping list sync is last-write-wins per item; no realtime push for family members | Pull-to-refresh needed | S6-11 |
+| K-11 | Recipe images are generated placeholders (no photo assets yet) | Visual only | S2-34 |
+| K-12 | Notification toggles are stored but no notifications are sent yet | — | S6-25 |
+| K-13 | Rate limiter is per-process unless `DK_REDIS_URL` is set | Multi-worker deployments | set Redis |
+| K-14 | Mobile uses untyped JSON maps for API data | Refactoring risk | S2-35 |
+| K-15 | Barcode endpoint exists; camera scanner UI not yet | — | S6-01 |

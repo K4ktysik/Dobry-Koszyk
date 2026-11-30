@@ -1,0 +1,18 @@
+# Architecture decision log
+
+| ID | Date | Decision | Why / alternatives |
+|---|---|---|---|
+| D-001 | 2026-11-29 | Monorepo: `backend/`, `apps/mobile`, `apps/admin`, `data/`, `docs/` | One place for agents; shared seeds. |
+| D-002 | 2026-11-29 | Money as integer grosze; quantities `Numeric`/`Decimal` | Exact, verifiable math. Floats only for display. |
+| D-003 | 2026-11-29 | OR-Tools **CP-SAT** solves menu and basket **jointly** | Package sharing between recipes and promo thresholds make separate steps sub-optimal. Alternative: MILP (CBC/HiGHS) — CP-SAT handles `AddElement` cost tables natively. |
+| D-004 | 2026-11-29 | Promotion cost via precomputed **cost table per offer** (`cost_table[n]`) + `AddElement`; linear cost when no promo | Exact for every promo type (1+1, nth item, bundles, limits) with one pricing implementation. |
+| D-005 | 2026-11-29 | Two-phase solve: cost-only phase, then full objective warm-started | Single-phase search timed out on tight budgets; phase 1 also gives evidence for "budget too low". |
+| D-006 | 2026-11-29 | Demo prices attached to real store entries, every price flagged `confidence=demo`, DEMO badge everywhere, store `integration_status=demo` | Product owner needs a realistic demo; honesty kept via labelling. Alternative (fictional stores) rejected for usability. |
+| D-007 | 2026-11-29 | Mobile offline cache: SharedPreferences JSON + operation outbox instead of Drift | Small data volume (one plan, one list, pantry); works on web without WASM setup; no codegen. Revisit (S2-36) if offline editing grows. |
+| D-008 | 2026-11-29 | Use `material_ui` / `cupertino_ui` packages | `package:flutter/material.dart` is deprecated since Flutter 3.47. |
+| D-009 | 2026-11-29 | Guest accounts are real server accounts (no e-mail) | Planning runs server-side; upgrade keeps data. |
+| D-010 | 2026-11-29 | Allergen info unknown ⇒ ingredient unsafe for allergic users; "may contain" excluded by default (`avoid_traces`) | Spec: never claim safety without data. |
+| D-011 | 2026-11-29 | Generation is synchronous; UI shows "in progress" then the server-measured stage list | Spec forbids simulating progress; async job with streamed events is S4-23. |
+| D-012 | 2026-11-29 | No store scraping; store providers fail honestly until a licensed source exists | Legal risk; spec §12. |
+| D-013 | 2026-11-29 | Weekly budget conversion: day×days, week, two_weeks/2, month×7/30 (floor) | Transparent; documented in MEAL_OPTIMIZER. |
+| D-014 | 2026-11-29 | Repeat cap 2 servings/recipe/week (3 with batch cooking), auto-raised if too few candidates | Without it the cost objective repeated cheap dishes 6×. |
