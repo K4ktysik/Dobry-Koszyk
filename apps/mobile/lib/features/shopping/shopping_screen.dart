@@ -183,7 +183,13 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
                                 ? null
                                 : '${i['promo_note']}${i['promo_valid_to'] != null ? ' · ${t.promoUntil(DateFormat.Md(lang).format(DateTime.parse(i['promo_valid_to'] as String)))}' : ''}',
                             demo: i['price_confidence'] == 'demo',
-                            note: i['note'] == 'pantry_unknown_quantity' ? t.pantryUnknownNote : null,
+                            note: i['note'] == 'pantry_unknown_quantity'
+                                ? t.pantryUnknownNote
+                                : (i['price_observed_at'] != null
+                                      ? t.observedOn(
+                                          DateFormat.yMd(lang).format(DateTime.parse(i['price_observed_at'] as String)),
+                                        )
+                                      : null),
                             onDelete: () => notifier.remove(i['id'] as int),
                           ),
                           if (i != g.value.last) const Divider(indent: 16, endIndent: 16),

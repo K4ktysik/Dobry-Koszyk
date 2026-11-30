@@ -14,6 +14,14 @@
 Planner uses only active offers from selected stores whose product is `confirmed` or `auto` with confidence ≥ 80
 and whose package unit equals the ingredient base unit.
 
+## Open data (Open Prices / Open Food Facts)
+`app/providers/open_prices.py` (kind `open_data`, confidence `user_observed`, store status `observed`) maps
+observations via `data/seeds/open_data_map.json`: `categories` (ingredient → OFF category tags, most specific wins),
+`stores` (chain → name fragments), `exclude` (ingredient → category tags / name fragments of processed variants).
+Add a mapping there when a new ingredient is introduced; `backend/tests/test_open_data.py` uses a real-data fixture.
+Run `python -m app.cli daily-sync` to import, enrich and write a snapshot; `scripts/build_bundle.sh` includes open data
+by default (`WITH_OPEN_DATA=0` for demo-only).
+
 ## Manual import format
 CSV (`;` or `,`, UTF-8) columns: `store, product_name, brand, ean, ingredient, package_quantity, package_unit
 (g|kg|ml|l|pcs|szt), price_pln (comma or dot), region, valid_from, valid_to, source_url, promo_kind, promo_params

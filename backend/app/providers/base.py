@@ -50,6 +50,7 @@ class NormalizedOffer:
     valid_from: date | None = None
     valid_to: date | None = None
     source_url: str | None = None
+    observed_at: datetime | None = None  # when the price was actually seen (crowd/receipt data); default: now
     promotions: list[NormalizedPromotion] = field(default_factory=list)
 
 

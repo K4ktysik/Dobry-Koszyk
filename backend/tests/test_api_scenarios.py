@@ -302,10 +302,10 @@ def test_single_store_mode(make_user):
 
 
 def test_store_without_data_reported(make_user):
-    api = make_user(stores=("dino",))
+    api = make_user(stores=("netto",))
     r = api.post("/meal-plans/generate", {})
     assert r.status_code == 422 and r.json()["error"]["code"] == "no_price_data"
-    assert r.json()["error"]["details"]["stores_without_data"] == ["Dino"]
+    assert r.json()["error"]["details"]["stores_without_data"] == ["Netto"]
 
 
 def test_store_comparison_never_ranks_incomplete(make_user):

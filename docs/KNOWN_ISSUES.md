@@ -22,3 +22,6 @@
 | K-18 | All user data is stored in SharedPreferences JSON (no encryption at rest beyond the OS sandbox, no backup/sync) | Data lost if the app is uninstalled; no multi-device | S11-10 optional encrypted backup / sync |
 | K-19 | Family sharing is not available in offline mode (server-side households remain but the app no longer uses accounts) | — | S11-11 |
 | K-20 | Price snapshot bundled in the app ages; demo promotions in the bundle expire and are then (correctly) not applied | Cheaper plans need "Update prices" | ship bundle updates with app releases |
+| K-21 | Observed (Open Prices) coverage is partial: 30 of 94 ingredients, 52 prices, up to 180 days old; the rest uses DEMO prices | Mixed real/demo baskets; demo labelled | grow via receipts (S6-02), GUS fallback (S12-05) |
+| K-22 | Category-based matching of crowd data can still mis-assign products despite exclusions and plausibility checks | Occasional wrong price for an ingredient | moderation UI for observed products (S12-06) |
+| K-23 | GUS average prices not integrated (needs a free BDL API key) | — | S12-05 |

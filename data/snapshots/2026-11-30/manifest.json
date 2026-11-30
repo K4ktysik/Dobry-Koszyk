@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-30",
+ "generated_at": "2026-11-30T02:35:10.083448+01:00",
+ "offers_by_confidence": {
+  "demo": 280,
+  "user_observed": 52
+ },
+ "ingredients_with_real_prices": 29,
+ "ingredients_total": 94,
+ "products_enriched": 40,
+ "sources": [
+  {
+   "code": "open_prices",
+   "license": "ODbL 1.0",
+   "attribution": "© Open Food Facts contributors — Open Prices (prices.openfoodfacts.org), ODbL 1.0"
+  },
+  {
+   "code": "open_food_facts",
+   "license": "ODbL 1.0 (database), CC BY-SA (images, not used)",
+   "attribution": "© Open Food Facts contributors (openfoodfacts.org)"
+  },
+  {
+   "code": "demo",
+   "license": "own illustrative data — NOT real prices"
+  }
+ ],
+ "open_prices_job": {
+  "status": "ok",
+  "stats": {
+   "received": 53,
+   "imported": 53,
+   "unmatched": 0,
+   "price_changes": 52,
+   "promotions": 0,
+   "errors": 0
+  },
+  "skipped": {
+   "observations": 1184,
+   "unknown_store": 375,
+   "unmapped_category": 657,
+   "unknown_package_size": 45,
+   "excluded_variant": 28,
+   "implausible_price": 4,
+   "offers": 53
+  }
+ },
+ "off_enrichment": {
+  "checked": 49,
+  "found": 49,
+  "not_found": 0,
+  "errors": 0,
+  "with_data": 40
+ }
+}

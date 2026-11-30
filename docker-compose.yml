@@ -40,6 +40,7 @@ services:
     environment:
       DK_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-dk}:${POSTGRES_PASSWORD:-dk}@db:5432/${POSTGRES_DB:-dobry_koszyk}
     command: ["python", "-m", "app.workers.scheduler"]
+    volumes: [./data/snapshots:/srv/data/snapshots]  # daily open-data snapshots (prices.json, products.json, manifest.json)
     depends_on:
       api: {condition: service_healthy}
 

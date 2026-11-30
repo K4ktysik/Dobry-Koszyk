@@ -46,6 +46,7 @@
   "storeStatusDemo": "ceny demo",
   "storeStatusNone": "brak danych o cenach",
   "storeStatusManual": "ceny importowane",
+  "storeStatusObserved": "ceny z obserwacji (Open Prices)",
   "storeStatusLive": "aktualne ceny",
   "obWhoTitle": "Kto będzie jeść?",
   "obWhoDesc": "Porcje możesz dopasować dla każdej osoby.",
@@ -508,6 +509,15 @@
   "notifPlan": "Przypomnienie o menu na nowy tydzień",
   "notifShopping": "Przypomnienie o zakupach",
   "dataSources": "Źródła danych o cenach",
+  "observedOn": "cena zaobserwowana {date}",
+  "@observedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "openDataAttribution": "Ceny obserwowane i dane o produktach: © współtwórcy Open Food Facts (Open Prices), licencja ODbL. Ceny orientacyjne — mogą być nieaktualne.",
   "onlineSection": "Online (opcjonalnie)",
   "updatePrices": "Aktualizuj ceny",
   "updatePricesHelp": "Pobiera aktualne ceny orientacyjne z serwera. Bez internetu aplikacja używa ostatnio zapisanych cen.",

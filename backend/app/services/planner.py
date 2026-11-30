@@ -200,8 +200,16 @@ def _offers_for(
         )
         if offer_is_valid(spec, shopper):
             out.setdefault(ing.id, []).append(spec)
-    for lst in out.values():
-        lst.sort(key=lambda s: s.id)  # deterministic order
+    return prefer_real_prices(out)
+
+
+def prefer_real_prices(offers: dict[int, list[OfferSpec]]) -> dict[int, list[OfferSpec]]:
+    """If an ingredient has a real (non-demo) price in a store, demo prices for that store+ingredient are ignored."""
+    out: dict[int, list[OfferSpec]] = {}
+    for iid, lst in offers.items():
+        real_stores = {o.store_id for o in lst if o.confidence != "demo"}
+        kept = [o for o in lst if o.confidence != "demo" or o.store_id not in real_stores]
+        out[iid] = sorted(kept, key=lambda s: s.id)  # deterministic order
     return out
 
 

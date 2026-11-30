@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 195 tasks** · BLOCKED: 6 · DONE: 130 · IN_PROGRESS: 3 · TODO: 56
+**Total: 202 tasks** · BLOCKED: 7 · DONE: 135 · IN_PROGRESS: 3 · TODO: 57
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -243,6 +243,13 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S11-09 | Bundle size/versioning + incremental price updates | P2 | S11-06 | TODO | mobile+backend | ETag/version | - |
 | S11-10 | Optional encrypted backup / export-import of local data | P2 | S11-05 | TODO | mobile | - | - |
 | S11-11 | Optional family sync on top of local data | P3 | S11-05 | TODO | mobile+backend | - | - |
+| S12-01 | Open Prices importer (PL, dated, ODbL attribution) | P0 | S5-01 | DONE | backend/providers/open_prices.py | real prices imported | test_open_data |
+| S12-02 | Curated category/store map + exclusions + plausibility checks | P0 | S12-01 | DONE | data/seeds/open_data_map.json | no processed variants | test_processed_variants_... |
+| S12-03 | Open Food Facts enrichment with 429 back-off | P1 | S12-01 | DONE | backend/services/off_enrichment.py | allergens/nutrition stored | test_off_parse_and_enrichment |
+| S12-04 | Daily sync + dated snapshot files + worker job | P0 | S12-01 | DONE | backend/services/snapshot.py, workers | data/snapshots/DATE | test_snapshot_files |
+| S12-05 | GUS average retail prices as labelled fallback | P2 | S12-04 | BLOCKED | backend/providers | needs free BDL API key | - |
+| S12-06 | Moderation UI for observed products / mappings | P2 | S12-02 | TODO | apps/admin | - | - |
+| S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation
 

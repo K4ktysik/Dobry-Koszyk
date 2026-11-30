@@ -11,4 +11,8 @@ cd "$ROOT/backend"
 export DK_DATABASE_URL="$PGURL/$DB"
 .venv/bin/alembic upgrade head >/dev/null
 .venv/bin/python -m app.seeds.loader
+if [ "${WITH_OPEN_DATA:-1}" = "1" ]; then
+  # Real observed prices (Open Prices) + product data (Open Food Facts), ODbL — attribution shown in the app.
+  .venv/bin/python -m app.cli daily-sync "$ROOT/data/snapshots" >/dev/null || echo "WARN: open-data sync failed; bundle has demo prices only"
+fi
 .venv/bin/python -m app.services.bundle "$ROOT/apps/mobile/assets/catalog"

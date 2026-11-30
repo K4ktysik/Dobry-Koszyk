@@ -1,0 +1,630 @@
+{
+ "_comment": "Curated mapping used by the Open Prices / Open Food Facts importers. Categories are Open Food Facts category tags; the most specific listed tag wins. Store patterns are matched against the normalised OSM brand/name of the shop.",
+ "stores": {
+  "biedronka": [
+   "biedronka"
+  ],
+  "lidl": [
+   "lidl"
+  ],
+  "kaufland": [
+   "kaufland"
+  ],
+  "aldi": [
+   "aldi"
+  ],
+  "auchan": [
+   "auchan"
+  ],
+  "carrefour": [
+   "carrefour"
+  ],
+  "netto": [
+   "netto"
+  ],
+  "dino": [
+   "dino"
+  ],
+  "stokrotka": [
+   "stokrotka"
+  ],
+  "zabka": [
+   "zabka"
+  ],
+  "intermarche": [
+   "intermarche"
+  ],
+  "leclerc": [
+   "leclerc"
+  ]
+ },
+ "categories": {
+  "oats": [
+   "en:rolled-oats",
+   "en:oat-flakes",
+   "en:porridge-oats"
+  ],
+  "milk": [
+   "en:semi-skimmed-milks",
+   "en:uht-milks",
+   "en:pasteurised-milks",
+   "en:cow-milks"
+  ],
+  "soy_drink": [
+   "en:soy-beverages",
+   "en:soy-milks"
+  ],
+  "apple": [
+   "en:apples"
+  ],
+  "banana": [
+   "en:bananas"
+  ],
+  "cinnamon": [
+   "en:cinnamon",
+   "en:ground-cinnamon"
+  ],
+  "honey": [
+   "en:honeys",
+   "en:multifloral-honeys"
+  ],
+  "eggs": [
+   "en:chicken-eggs",
+   "en:free-range-chicken-eggs",
+   "en:barn-chicken-eggs",
+   "en:caged-chicken-eggs"
+  ],
+  "butter": [
+   "en:butters",
+   "en:salted-butters",
+   "en:unsalted-butters"
+  ],
+  "chives": [
+   "en:chives",
+   "en:fresh-chives"
+  ],
+  "bread": [
+   "en:mixed-breads",
+   "en:wheat-breads",
+   "en:rye-breads",
+   "pl:chleby"
+  ],
+  "twarog": [
+   "en:quarks",
+   "pl:twarogi",
+   "pl:twarog"
+  ],
+  "radish": [
+   "en:radishes"
+  ],
+  "sour_cream": [
+   "en:sour-creams"
+  ],
+  "bell_pepper": [
+   "en:bell-peppers",
+   "en:red-bell-peppers",
+   "en:red-peppers"
+  ],
+  "tomato": [
+   "en:fresh-tomatoes",
+   "en:tomatoes"
+  ],
+  "onion": [
+   "en:yellow-onions",
+   "en:onions"
+  ],
+  "oil": [
+   "en:rapeseed-oils",
+   "en:canola-oils"
+  ],
+  "olive_oil": [
+   "en:extra-virgin-olive-oils",
+   "en:olive-oils"
+  ],
+  "yogurt": [
+   "en:plain-yogurts",
+   "en:natural-yogurts",
+   "en:greek-style-yogurts"
+  ],
+  "peanut_butter": [
+   "en:peanut-butters"
+  ],
+  "avocado": [
+   "en:avocados"
+  ],
+  "lemon": [
+   "en:lemons"
+  ],
+  "flour": [
+   "en:wheat-flours",
+   "en:all-purpose-flours"
+  ],
+  "sugar": [
+   "en:granulated-sugars",
+   "en:white-sugars"
+  ],
+  "millet": [
+   "en:millet",
+   "en:millet-groats"
+  ],
+  "tofu": [
+   "en:plain-tofu",
+   "en:tofu"
+  ],
+  "turmeric": [
+   "en:turmeric"
+  ],
+  "chicken_legs": [
+   "en:chicken-legs",
+   "en:chicken-thighs",
+   "en:chicken-drumsticks"
+  ],
+  "chicken_breast": [
+   "en:chicken-breasts",
+   "en:chicken-breast-fillets"
+  ],
+  "carrot": [
+   "en:fresh-carrots",
+   "en:carrots"
+  ],
+  "parsley_root": [
+   "en:parsley-roots"
+  ],
+  "celeriac": [
+   "en:celeriacs",
+   "en:celery-roots"
+  ],
+  "leek": [
+   "en:leeks"
+  ],
+  "egg_noodles": [
+   "en:egg-noodles",
+   "en:egg-pastas"
+  ],
+  "pasta": [
+   "en:spaghetti",
+   "en:penne",
+   "en:durum-wheat-pastas",
+   "en:dry-pastas",
+   "en:pastas"
+  ],
+  "rice": [
+   "en:long-grain-rices",
+   "en:white-rices",
+   "en:basmati-rices",
+   "en:rices"
+  ],
+  "canned_tomatoes": [
+   "en:chopped-tomatoes",
+   "en:canned-tomatoes",
+   "en:peeled-tomatoes"
+  ],
+  "tomato_paste": [
+   "en:tomato-pastes",
+   "en:tomato-concentrates",
+   "en:double-concentrated-tomato-pastes"
+  ],
+  "curry_powder": [
+   "en:curry-powders",
+   "en:curries"
+  ],
+  "coconut_milk": [
+   "en:coconut-milks"
+  ],
+  "mince_pork_beef": [
+   "en:minced-meats",
+   "en:minced-pork-and-beef"
+  ],
+  "garlic": [
+   "en:garlic"
+  ],
+  "pork_shoulder": [
+   "en:pork-shoulders"
+  ],
+  "paprika_powder": [
+   "en:paprika",
+   "en:sweet-paprika-powders"
+  ],
+  "buckwheat": [
+   "en:buckwheat-groats",
+   "en:buckwheats"
+  ],
+  "potatoes": [
+   "en:potatoes"
+  ],
+  "cucumber": [
+   "en:cucumbers"
+  ],
+  "dill": [
+   "en:dill",
+   "en:fresh-dill"
+  ],
+  "salmon": [
+   "en:salmon-fillets",
+   "en:salmons",
+   "en:atlantic-salmons"
+  ],
+  "broccoli": [
+   "en:broccoli"
+  ],
+  "pollock": [
+   "en:alaska-pollock",
+   "en:pollock-fillets",
+   "en:pollocks"
+  ],
+  "sausage": [
+   "en:pork-sausages",
+   "en:sausages"
+  ],
+  "zucchini": [
+   "en:courgettes",
+   "en:zucchini"
+  ],
+  "pickled_cucumbers": [
+   "en:pickled-cucumbers",
+   "en:gherkins",
+   "en:fermented-cucumbers"
+  ],
+  "pearl_barley": [
+   "en:pearl-barley",
+   "en:barley-groats"
+  ],
+  "spinach_frozen": [
+   "en:frozen-spinach",
+   "en:frozen-chopped-spinach"
+  ],
+  "hard_cheese": [
+   "en:goudas",
+   "en:edams",
+   "en:semi-hard-cheeses"
+  ],
+  "red_beans_canned": [
+   "en:canned-red-kidney-beans",
+   "en:red-kidney-beans"
+  ],
+  "corn_canned": [
+   "en:canned-sweet-corn",
+   "en:sweet-corns",
+   "en:canned-corn"
+  ],
+  "chickpeas_canned": [
+   "en:canned-chickpeas",
+   "en:chickpeas"
+  ],
+  "red_lentils": [
+   "en:red-lentils",
+   "en:coral-lentils"
+  ],
+  "mushrooms": [
+   "en:champignon-mushrooms",
+   "en:button-mushrooms",
+   "en:white-mushrooms"
+  ],
+  "breadcrumbs": [
+   "en:breadcrumbs"
+  ],
+  "stirfry_veg_frozen": [
+   "en:frozen-chinese-vegetables",
+   "en:frozen-stir-fry-vegetables"
+  ],
+  "soy_sauce": [
+   "en:soy-sauces"
+  ],
+  "tortilla": [
+   "en:wheat-tortillas",
+   "en:tortillas"
+  ],
+  "lettuce": [
+   "en:iceberg-lettuces",
+   "en:butterhead-lettuces",
+   "en:lettuces"
+  ],
+  "feta": [
+   "en:fetas",
+   "en:feta",
+   "en:greek-style-white-cheeses"
+  ],
+  "olives": [
+   "en:black-olives",
+   "en:olives"
+  ],
+  "tuna_canned": [
+   "en:tunas-in-brine",
+   "en:canned-tunas",
+   "en:tunas-in-water"
+  ],
+  "white_beans_canned": [
+   "en:canned-white-beans",
+   "en:white-beans"
+  ],
+  "salt": [
+   "en:iodised-salts",
+   "en:salts",
+   "en:table-salts"
+  ],
+  "black_pepper": [
+   "en:ground-black-pepper",
+   "en:black-peppers"
+  ],
+  "parsley_leaves": [
+   "en:fresh-parsley",
+   "en:parsley"
+  ],
+  "frozen_berries": [
+   "en:frozen-berries",
+   "en:frozen-mixed-berries",
+   "en:frozen-forest-fruits"
+  ],
+  "cottage_cheese": [
+   "en:cottage-cheeses"
+  ],
+  "walnuts": [
+   "en:walnuts",
+   "en:shelled-walnuts"
+  ],
+  "marjoram": [
+   "en:marjoram"
+  ],
+  "cabbage": [
+   "en:white-cabbages",
+   "en:cabbages"
+  ],
+  "sauerkraut": [
+   "en:sauerkrauts"
+  ],
+  "beetroot": [
+   "en:beetroot",
+   "en:beetroots"
+  ],
+  "cauliflower": [
+   "en:cauliflowers"
+  ],
+  "frozen_peas": [
+   "en:frozen-green-peas",
+   "en:frozen-peas"
+  ],
+  "green_beans_frozen": [
+   "en:frozen-green-beans"
+  ],
+  "kefir": [
+   "en:kefirs",
+   "en:kefir"
+  ],
+  "ham": [
+   "en:cooked-hams",
+   "en:hams"
+  ],
+  "couscous": [
+   "en:couscous"
+  ],
+  "bulgur": [
+   "en:bulgur"
+  ],
+  "cocoa": [
+   "en:cocoa-powders",
+   "en:unsweetened-cocoa-powders"
+  ],
+  "ginger": [
+   "en:ginger",
+   "en:fresh-ginger"
+  ],
+  "chili_pepper": [
+   "en:chili-peppers"
+  ],
+  "pumpkin": [
+   "en:pumpkins",
+   "en:hokkaido-squashes"
+  ],
+  "semolina": [
+   "en:semolina",
+   "en:wheat-semolinas"
+  ]
+ },
+ "exclude": {
+  "_comment": "Per-ingredient exclusions: OFF category tags and lowercase name fragments (diacritics removed). Processed/prepared variants are not the base ingredient.",
+  "chicken_breast": {
+   "names": [
+    "panier",
+    "panierce",
+    "nugget",
+    "strips",
+    "kebab",
+    "gotow",
+    "wedzon",
+    "pieczon",
+    "burger",
+    "polędwic",
+    "poledwic"
+   ],
+   "categories": [
+    "en:breaded-products",
+    "en:prepared-meats",
+    "en:meals"
+   ]
+  },
+  "chicken_legs": {
+   "names": [
+    "panier",
+    "pieczon",
+    "wedzon",
+    "gotow"
+   ],
+   "categories": [
+    "en:breaded-products",
+    "en:prepared-meats",
+    "en:meals"
+   ]
+  },
+  "chili_pepper": {
+   "names": [
+    "sos",
+    "sauce",
+    "pasta",
+    "puree",
+    "paste"
+   ],
+   "categories": [
+    "en:sauces",
+    "en:condiments",
+    "en:hot-sauces"
+   ]
+  },
+  "sausage": {
+   "names": [
+    "parowk",
+    "winerk",
+    "frankfurt",
+    "hot dog",
+    "kabanos",
+    "wege",
+    "vegan",
+    "roslinn"
+   ],
+   "categories": [
+    "en:frankfurters",
+    "en:meat-analogues"
+   ]
+  },
+  "bread": {
+   "names": [
+    "protein",
+    "keto",
+    "bezglut",
+    "gluten free",
+    "tortill"
+   ],
+   "categories": [
+    "en:gluten-free-breads"
+   ]
+  },
+  "ham": {
+   "names": [
+    "wege",
+    "vegan",
+    "roslinn"
+   ],
+   "categories": [
+    "en:meat-analogues"
+   ]
+  },
+  "milk": {
+   "names": [
+    "bez laktozy",
+    "lactose",
+    "owsian",
+    "sojow",
+    "kokos",
+    "migdal"
+   ],
+   "categories": [
+    "en:plant-based-milk-alternatives",
+    "en:lactose-free-milks",
+    "en:flavoured-milks"
+   ]
+  },
+  "yogurt": {
+   "names": [
+    "owoc",
+    "truskaw",
+    "waniliow",
+    "protein",
+    "pitny"
+   ],
+   "categories": [
+    "en:fruit-yogurts",
+    "en:yogurt-drinks",
+    "en:sweetened-yogurts"
+   ]
+  },
+  "butter": {
+   "names": [
+    "roslinn",
+    "margaryn",
+    "miks",
+    "mix"
+   ],
+   "categories": [
+    "en:margarines",
+    "en:spreadable-fats"
+   ]
+  },
+  "salmon": {
+   "names": [
+    "wedzon",
+    "smoked",
+    "pasta"
+   ],
+   "categories": [
+    "en:smoked-salmons",
+    "en:smoked-fishes"
+   ]
+  },
+  "potatoes": {
+   "names": [
+    "frytk",
+    "chips",
+    "puree",
+    "placki"
+   ],
+   "categories": [
+    "en:chips-and-fries",
+    "en:frozen-fries",
+    "en:crisps"
+   ]
+  },
+  "pasta": {
+   "names": [
+    "gotow",
+    "sos",
+    "instant"
+   ],
+   "categories": [
+    "en:instant-noodles",
+    "en:meals",
+    "en:filled-pastas"
+   ]
+  },
+  "rice": {
+   "names": [
+    "wafl",
+    "waffle",
+    "chips",
+    "gotow",
+    "instant"
+   ],
+   "categories": [
+    "en:puffed-rice-cakes",
+    "en:rice-cakes",
+    "en:meals"
+   ]
+  },
+  "oats": {
+   "names": [
+    "baton",
+    "bar",
+    "ciastk",
+    "granola",
+    "musli"
+   ],
+   "categories": [
+    "en:bars",
+    "en:mueslis",
+    "en:biscuits"
+   ]
+  },
+  "honey": {
+   "names": [
+    "sztuczn"
+   ],
+   "categories": []
+  },
+  "tofu": {
+   "names": [
+    "marynow",
+    "wedzon",
+    "smoked"
+   ],
+   "categories": []
+  }
+ }
+}

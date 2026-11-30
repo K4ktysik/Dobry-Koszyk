@@ -214,7 +214,7 @@ void main() {
     final out = run(profile(meals: ['lunch', 'dinner']), mode: 'single_store');
     expect((out.plan['summary']['stores'] as List), hasLength(1));
     expect(
-      () => run(profile(stores: ['dino'])),
+      () => run(profile(stores: ['netto'])),
       throwsA(isA<PlanningException>().having((e) => e.code, 'code', 'no_price_data')),
     );
   });

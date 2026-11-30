@@ -332,7 +332,7 @@ class Planner {
       if (ing == null || !ctx.storeIds.contains(o.storeId) || o.unit != ing.unit || !offerIsValid(o, shopper)) continue;
       byIng.putIfAbsent(o.ingredientId, () => []).add(o);
     }
-    offers = byIng;
+    offers = preferRealPrices(byIng);
     _mark('load_offers', {'offers': byIng.values.fold<int>(0, (s, l) => s + l.length)});
     _mark('check_pantry', {'items': ctx.pantry.length + ctx.unknownQty.length});
     for (final r in ctx.cat.recipes.values) {

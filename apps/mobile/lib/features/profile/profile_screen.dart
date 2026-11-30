@@ -141,6 +141,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 onTap: () => showServerUrlDialog(context, ref),
               ),
               section(t.dataSources),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(t.openDataAttribution, style: Theme.of(context).textTheme.bodySmall),
+              ),
               Consumer(
                 builder: (context, ref, _) {
                   final stores = ref.watch(storesProvider).value ?? [];

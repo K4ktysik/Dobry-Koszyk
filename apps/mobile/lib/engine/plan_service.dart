@@ -323,6 +323,7 @@ PlanOutput generateLocalPlan(
       'promo_note': q.promotion?.description,
       'promo_valid_to': q.promotion == null ? null : _iso(q.promotion!.validTo),
       'price_confidence': o.confidence,
+      'price_observed_at': o.confidence == 'user_observed' ? o.fetchedAt?.toIso8601String().substring(0, 10) : null,
       'note': ctx.unknownQty.contains(iid) ? 'pantry_unknown_quantity' : null,
       'is_manual': false,
       'is_checked': prev?['is_checked'] == true,

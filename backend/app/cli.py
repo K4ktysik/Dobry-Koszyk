@@ -31,6 +31,14 @@ def create_admin(email: str, password: str) -> None:
 def main(argv: list[str]) -> None:
     if len(argv) >= 3 and argv[0] == "create-admin":
         create_admin(argv[1], argv[2])
+    elif argv[:1] == ["daily-sync"]:
+        import json
+        from pathlib import Path
+
+        from app.services.snapshot import DEFAULT_OUT, daily_sync
+
+        with SessionLocal() as db:
+            print(json.dumps(daily_sync(db, Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT), indent=1, default=str))
     elif argv[:1] == ["refresh-providers"]:
         from app.workers.scheduler import refresh_all
 

@@ -5,7 +5,7 @@ RUN useradd --create-home --uid 10001 app
 COPY backend backend
 COPY data data
 COPY apps/admin apps/admin
-RUN pip install --upgrade pip && pip install ./backend
+RUN pip install --upgrade pip && pip install ./backend && mkdir -p /srv/data/snapshots && chown app /srv/data/snapshots
 WORKDIR /srv/backend
 USER app
 EXPOSE 8000

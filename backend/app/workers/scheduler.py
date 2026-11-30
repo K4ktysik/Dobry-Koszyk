@@ -39,6 +39,17 @@ def refresh_all(max_attempts: int = 3) -> list[dict]:
     return results
 
 
+def _daily_open_data() -> None:
+    """Once a day: Open Prices + Open Food Facts + dated snapshot (data/snapshots/YYYY-MM-DD)."""
+    from app.services.snapshot import daily_sync
+
+    with SessionLocal() as db:
+        try:
+            log.info("daily open-data sync: %s", daily_sync(db))
+        except Exception:  # noqa: BLE001 - keep the scheduler alive, record the failure
+            log.exception("daily open-data sync failed")
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO)
     s = get_settings()

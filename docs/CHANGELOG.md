@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0] — 2026-11-30 — open data
+### Added
+- Open Prices importer (real crowd-observed prices in Poland, dated, ODbL) with curated category/store map,
+  processed-variant exclusions and price plausibility checks; past discounts never shown as current promotions.
+- Open Food Facts enrichment of products with a barcode (allergens, traces, nutrition, ingredients) with polite
+  rate limiting / 429 back-off.
+- Daily sync (`python -m app.cli daily-sync`, worker 05:37) writing dated snapshots to `data/snapshots/YYYY-MM-DD/`.
+- Real prices win over demo prices for the same store+ingredient (backend and app). The app bundle now ships
+  52 observed prices; store status "observed prices"; observation date shown on shopping-list items; ODbL attribution.
+- Migration 0002 (product enrichment columns).
+
 ## [0.3.0] — 2026-11-30 — offline-first
 ### Changed
 - The app works fully offline without an account: bundled catalog + price snapshot, all user data on the device,

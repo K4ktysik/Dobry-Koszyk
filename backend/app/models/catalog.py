@@ -179,6 +179,10 @@ class Product(TimestampMixin, Base):
     # Allergen info from the product label where known. Keys: allergen codes; values: contains|may_contain
     allergens: Mapped[dict | None] = mapped_column(JSON)
     image_url: Mapped[str | None] = mapped_column(String(512))
+    # Open Food Facts enrichment (crowd-sourced, ODbL): per-100 g nutrition, ingredient list, last sync.
+    nutrition: Mapped[dict | None] = mapped_column(JSON)
+    ingredients_text: Mapped[str | None] = mapped_column(Text)
+    off_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     barcodes: Mapped[list["ProductBarcode"]] = relationship(cascade="all, delete-orphan")
 

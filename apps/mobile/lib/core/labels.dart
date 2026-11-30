@@ -82,6 +82,7 @@ class Labels {
   String storeStatus(String code) => switch (code) {
     'demo' => t.storeStatusDemo,
     'manual' => t.storeStatusManual,
+    'observed' => t.storeStatusObserved,
     'live' => t.storeStatusLive,
     _ => t.storeStatusNone,
   };

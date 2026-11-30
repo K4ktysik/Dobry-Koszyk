@@ -134,7 +134,7 @@ Map<int, List<Offer>> offersForProfile(Catalog cat, Json profile, Shopper s) {
     if (ing == null || !ids.contains(o.storeId) || o.unit != ing.unit || !offerIsValid(o, s)) continue;
     out.putIfAbsent(o.ingredientId, () => []).add(o);
   }
-  return out;
+  return preferRealPrices(out);
 }
 
 /// Cheapest single-offer purchase for `needMilli` (packages, package cost, cost of the used share).

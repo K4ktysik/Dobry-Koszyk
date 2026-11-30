@@ -1,0 +1,1187 @@
+{
+ "_license": "Open Prices data © Open Food Facts contributors, ODbL 1.0 — excerpt used as a test fixture",
+ "items": [
+  {
+   "id": 369897,
+   "date": "2026-11-28",
+   "currency": "PLN",
+   "price": 11.98,
+   "price_per": null,
+   "price_is_discounted": true,
+   "price_without_discount": 12.99,
+   "category_tag": null,
+   "product_code": "5900012003608",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Biedronka",
+    "osm_name": "Biedronka",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5900012003608",
+    "product_name": "Olej rzepakowy z pierwszego tłoczenia",
+    "brands": "Kujawski",
+    "product_quantity": null,
+    "product_quantity_unit": null,
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fats",
+     "en:vegetable-fats",
+     "en:vegetable-oils",
+     "en:rapeseed-oils"
+    ]
+   }
+  },
+  {
+   "id": 369583,
+   "date": "2026-11-27",
+   "currency": "PLN",
+   "price": 5.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5905784357652",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5905784357652",
+    "product_name": "Ziemniaki czerwone",
+    "brands": "Carrefour",
+    "product_quantity": 1500,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:cereals-and-potatoes",
+     "en:potatoes-and-their-products",
+     "en:potatoes"
+    ]
+   }
+  },
+  {
+   "id": 369584,
+   "date": "2026-11-27",
+   "currency": "PLN",
+   "price": 8.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "8430631226241",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "8430631226241",
+    "product_name": null,
+    "brands": "SanLucar",
+    "product_quantity": 500,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruit-based-foods-and-beverages",
+     "en:fruits-and-vegetables-based-foods",
+     "en:fruit-based-foods",
+     "en:fruits",
+     "en:citrus",
+     "en:lemons",
+     "en:Owoce",
+     "en:Owoce jagodowe"
+    ]
+   }
+  },
+  {
+   "id": 369581,
+   "date": "2026-11-27",
+   "currency": "PLN",
+   "price": 9.85,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5908226817110",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5908226817110",
+    "product_name": "Winerki",
+    "brands": "Dolina Dobra",
+    "product_quantity": 160,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:meats-and-their-products",
+     "en:prepared-meats",
+     "en:sausages"
+    ]
+   }
+  },
+  {
+   "id": 369565,
+   "date": "2026-11-27",
+   "currency": "PLN",
+   "price": 6.98,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5905784332192",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5905784332192",
+    "product_name": "Oliwki zielone",
+    "brands": "Carrefour",
+    "product_quantity": 340,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:pickles",
+     "en:olive-tree-products",
+     "en:plant-based-pickles",
+     "en:olives",
+     "en:green-olives"
+    ]
+   }
+  },
+  {
+   "id": 368590,
+   "date": "2026-11-25",
+   "currency": "PLN",
+   "price": 7.35,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5900585001285",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5900585001285",
+    "product_name": "Chleb proteinowy",
+    "brands": "Mestemacher",
+    "product_quantity": 250,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:cereals-and-potatoes",
+     "en:cereals-and-their-products",
+     "en:breads",
+     "pl:chleby"
+    ]
+   }
+  },
+  {
+   "id": 368605,
+   "date": "2026-11-25",
+   "currency": "PLN",
+   "price": 7.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5907441288415",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5907441288415",
+    "product_name": "Bio jabłka szampion",
+    "brands": "Carrefour",
+    "product_quantity": 600,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruit-based-foods-and-beverages",
+     "en:fruits-and-vegetables-based-foods",
+     "en:fruit-based-foods",
+     "en:fruits",
+     "en:apples"
+    ]
+   }
+  },
+  {
+   "id": 368171,
+   "date": "2026-11-24",
+   "currency": "PLN",
+   "price": 7.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "20240066",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "20240066",
+    "product_name": "Courgettes bio",
+    "brands": "Bio Organic, Cote Marche",
+    "product_quantity": 500,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruits-and-vegetables-based-foods",
+     "en:vegetable-based-foods-and-beverages",
+     "en:vegetables-based-foods",
+     "en:fresh-foods",
+     "en:vegetables",
+     "en:fresh-plant-based-foods",
+     "en:fresh-vegetables",
+     "en:zucchini",
+     "en:fresh-zucchini"
+    ]
+   }
+  },
+  {
+   "id": 368176,
+   "date": "2026-11-24",
+   "currency": "PLN",
+   "price": 13.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "4335619033399",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "4335619033399",
+    "product_name": "Od kury zielononóżki polskie świeże jaja z wolnego wybiegu",
+    "brands": "Lidl, Złota Nioska",
+    "product_quantity": null,
+    "product_quantity_unit": null,
+    "categories_tags": [
+     "en:eggs-and-their-products",
+     "en:farming-products",
+     "en:eggs",
+     "en:chicken-eggs",
+     "en:free-range-chicken-eggs"
+    ]
+   }
+  },
+  {
+   "id": 368174,
+   "date": "2026-11-24",
+   "currency": "PLN",
+   "price": 17.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5907555240088",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5907555240088",
+    "product_name": "Złocisty kurczak w chrupiącej panierce",
+    "brands": "Abraline, Abramczyk",
+    "product_quantity": 450,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:meats-and-their-products",
+     "en:meats",
+     "en:chicken-and-its-products",
+     "en:poultries",
+     "en:chickens",
+     "en:chicken-breasts"
+    ]
+   }
+  },
+  {
+   "id": 368180,
+   "date": "2026-11-24",
+   "currency": "PLN",
+   "price": 16.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "20316488",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "20316488",
+    "product_name": "Dattelcherrytomaten",
+    "brands": "Lidl",
+    "product_quantity": 500,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruits-and-vegetables-based-foods",
+     "en:vegetable-based-foods-and-beverages",
+     "en:vegetables-based-foods",
+     "en:fresh-foods",
+     "en:tomatoes-and-their-products",
+     "en:vegetables",
+     "en:fresh-plant-based-foods",
+     "en:tomatoes",
+     "en:fresh-vegetables",
+     "en:cherry-tomatoes",
+     "en:fresh-tomatoes"
+    ]
+   }
+  },
+  {
+   "id": 368177,
+   "date": "2026-11-24",
+   "currency": "PLN",
+   "price": 2.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "20476670",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "20476670",
+    "product_name": "Cebula dymka",
+    "brands": "Lidl",
+    "product_quantity": null,
+    "product_quantity_unit": null,
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruits-and-vegetables-based-foods",
+     "en:vegetable-based-foods-and-beverages",
+     "en:condiments",
+     "en:vegetables-based-foods",
+     "en:culinary-plants",
+     "en:fresh-foods",
+     "en:fresh-plant-based-foods",
+     "en:onions-and-their-products",
+     "en:fresh-vegetables",
+     "en:onions",
+     "en:Groceries"
+    ]
+   }
+  },
+  {
+   "id": 365397,
+   "date": "2026-11-20",
+   "currency": "PLN",
+   "price": 4.59,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5905784321158",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5905784321158",
+    "product_name": "Olej rzepakowy",
+    "brands": "Carrefour",
+    "product_quantity": 1000,
+    "product_quantity_unit": "ml",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fats",
+     "en:vegetable-fats",
+     "en:vegetable-oils",
+     "en:rapeseed-oils"
+    ]
+   }
+  },
+  {
+   "id": 365398,
+   "date": "2026-11-20",
+   "currency": "PLN",
+   "price": 4.25,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "3560071357566",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "3560071357566",
+    "product_name": "Purée de piment",
+    "brands": "Carrefour",
+    "product_quantity": 100,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:condiments",
+     "en:herbs-and-spices",
+     "en:sauces",
+     "en:spices",
+     "en:chili-peppers",
+     "en:hot-sauces"
+    ]
+   }
+  },
+  {
+   "id": 365402,
+   "date": "2026-11-20",
+   "currency": "PLN",
+   "price": 7.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5905133730464",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5905133730464",
+    "product_name": "Papryka słodka czerwona ramiro",
+    "brands": null,
+    "product_quantity": 200,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruits-and-vegetables-based-foods",
+     "en:vegetable-based-foods-and-beverages",
+     "en:condiments",
+     "en:vegetables-based-foods",
+     "en:herbs-and-spices",
+     "en:vegetables",
+     "en:spices",
+     "en:peppers",
+     "en:sweet-peppers",
+     "en:red-peppers"
+    ]
+   }
+  },
+  {
+   "id": 364472,
+   "date": "2026-11-18",
+   "currency": "PLN",
+   "price": 5.79,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5900531004049",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Stokrotka",
+    "osm_name": "Stokrotka",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5900531004049",
+    "product_name": "Twaróg wiejski chudy",
+    "brands": "Piątnica",
+    "product_quantity": 250,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:dairies",
+     "en:fermented-foods",
+     "en:fermented-milk-products",
+     "en:cheeses",
+     "en:cream-cheeses",
+     "en:quarks"
+    ]
+   }
+  },
+  {
+   "id": 362366,
+   "date": "2026-11-12",
+   "currency": "PLN",
+   "price": 4.49,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5903721021802",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5903721021802",
+    "product_name": null,
+    "brands": "Carrefour",
+    "product_quantity": 1000,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruits-and-vegetables-based-foods",
+     "en:vegetable-based-foods-and-beverages",
+     "en:vegetables-based-foods",
+     "en:vegetables",
+     "en:carrots"
+    ]
+   }
+  },
+  {
+   "id": 362353,
+   "date": "2026-11-12",
+   "currency": "PLN",
+   "price": 2.49,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5905784359809",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5905784359809",
+    "product_name": "Natka pietruszki pęczek",
+    "brands": "",
+    "product_quantity": 35,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:condiments",
+     "en:culinary-plants",
+     "en:fresh-foods",
+     "en:herbs-and-spices",
+     "en:aromatic-plants",
+     "en:fresh-plant-based-foods",
+     "en:herbs",
+     "en:fresh-aromatic-plants",
+     "en:parsley",
+     "en:fresh-parsley"
+    ]
+   }
+  },
+  {
+   "id": 362339,
+   "date": "2026-11-12",
+   "currency": "PLN",
+   "price": 4.19,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5900820000219",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5900820000219",
+    "product_name": "Łaciate 0%",
+    "brands": "Łaciate",
+    "product_quantity": 1000,
+    "product_quantity_unit": "ml",
+    "categories_tags": [
+     "en:dairies",
+     "en:milks-liquid-and-powder",
+     "en:milks",
+     "en:homogenized-milks",
+     "en:pasteurised-products",
+     "en:uht-milks",
+     "en:skimmed-milks",
+     "en:uht-skimmed-milks",
+     "pl:Mleka"
+    ]
+   }
+  },
+  {
+   "id": 360779,
+   "date": "2026-11-07",
+   "currency": "PLN",
+   "price": 14.38,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5908235060705",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Auchan",
+    "osm_name": "Auchan",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5908235060705",
+    "product_name": "Ryż do sushi",
+    "brands": "Sakura",
+    "product_quantity": 1000,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:cereals-and-potatoes",
+     "en:seeds",
+     "en:cereals-and-their-products",
+     "en:cereal-grains",
+     "en:rices",
+     "en:sushi-rice"
+    ]
+   }
+  },
+  {
+   "id": 359615,
+   "date": "2026-11-05",
+   "currency": "PLN",
+   "price": 2.39,
+   "price_per": null,
+   "price_is_discounted": true,
+   "price_without_discount": 3.39,
+   "category_tag": null,
+   "product_code": "5903045004154",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Biedronka",
+    "osm_name": "Biedronka",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5903045004154",
+    "product_name": "Makaron penne",
+    "brands": "Pastani",
+    "product_quantity": null,
+    "product_quantity_unit": null,
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:pastas",
+     "en:dry-pastas"
+    ]
+   }
+  },
+  {
+   "id": 359589,
+   "date": "2026-11-03",
+   "currency": "PLN",
+   "price": 11.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "8719200254244",
+   "product_name": "PRO ACTIV ORIGINAL 225G UPFIELD",
+   "location": {
+    "osm_brand": null,
+    "osm_name": "Hetman",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "8719200254244",
+    "product_name": "Original",
+    "brands": "Pro Activ",
+    "product_quantity": 225,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:dairies",
+     "en:spreads",
+     "en:fats",
+     "en:spreadable-fats",
+     "en:animal-fats",
+     "en:dairy-spreads",
+     "en:milkfat",
+     "en:butters"
+    ]
+   }
+  },
+  {
+   "id": 355930,
+   "date": "2026-10-27",
+   "currency": "PLN",
+   "price": 4.09,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5901032034382",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5901032034382",
+    "product_name": null,
+    "brands": "",
+    "product_quantity": 17,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:condiments",
+     "en:herbs-and-spices",
+     "en:spices",
+     "en:cinnamon",
+     "en:cinnamon-sticks"
+    ]
+   }
+  },
+  {
+   "id": 359543,
+   "date": "2026-10-21",
+   "currency": "PLN",
+   "price": 5.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5900617000415",
+   "product_name": "PŁATKI OWSIANE 500G SANTE",
+   "location": {
+    "osm_brand": null,
+    "osm_name": "Hetman",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5900617000415",
+    "product_name": "Płatki owsiane",
+    "brands": "Sante",
+    "product_quantity": 500,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:breakfasts",
+     "en:cereals-and-potatoes",
+     "en:cereals-and-their-products",
+     "en:breakfast-cereals",
+     "en:flakes",
+     "en:cereal-flakes",
+     "en:rolled-flakes",
+     "en:rolled-oats"
+    ]
+   }
+  },
+  {
+   "id": 359544,
+   "date": "2026-10-21",
+   "currency": "PLN",
+   "price": 2.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5906340630011",
+   "product_name": "CUKIER BIAŁY POLSKI 1KG",
+   "location": {
+    "osm_brand": null,
+    "osm_name": "Hetman",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5906340630011",
+    "product_name": "Cukier biały",
+    "brands": "Polski Cukier",
+    "product_quantity": 1000,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:sweeteners",
+     "en:sugars",
+     "en:granulated-sugars"
+    ]
+   }
+  },
+  {
+   "id": 351044,
+   "date": "2026-10-20",
+   "currency": "PLN",
+   "price": 6.99,
+   "price_per": null,
+   "price_is_discounted": true,
+   "price_without_discount": 9.99,
+   "category_tag": null,
+   "product_code": "5907573201344",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5907573201344",
+    "product_name": "Pomidor cherry kids",
+    "brands": "Mularski",
+    "product_quantity": 300,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:fruits-and-vegetables-based-foods",
+     "en:vegetable-based-foods-and-beverages",
+     "en:vegetables-based-foods",
+     "en:tomatoes-and-their-products",
+     "en:vegetables",
+     "en:tomatoes",
+     "en:cherry-tomatoes"
+    ]
+   }
+  },
+  {
+   "id": 347769,
+   "date": "2026-10-15",
+   "currency": "PLN",
+   "price": 7.95,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5907778314115",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5907778314115",
+    "product_name": "Tofu naturalne",
+    "brands": "Solida Food",
+    "product_quantity": 300,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:legumes-and-their-products",
+     "en:meat-alternatives",
+     "en:meat-analogues",
+     "xx:tofu",
+     "en:plain-tofu"
+    ]
+   }
+  },
+  {
+   "id": 347096,
+   "date": "2026-10-14",
+   "currency": "PLN",
+   "price": 5.49,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "4056489376194",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "4056489376194",
+    "product_name": "Konjac Noodles",
+    "brands": "Vitasia",
+    "product_quantity": 270,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:pastas-and-dumplings",
+     "en:specific-products",
+     "en:pastas",
+     "en:products-for-specific-diets",
+     "en:products-without-gluten",
+     "en:noodles",
+     "en:gluten-free-pasta",
+     "en:konjac-noodles",
+     "it:Noodles di konjac"
+    ]
+   }
+  },
+  {
+   "id": 344673,
+   "date": "2026-10-10",
+   "currency": "PLN",
+   "price": 3.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "4068134013620",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Westfield",
+    "osm_name": "Złote Tarasy",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "4068134013620",
+    "product_name": "Sauerkraut Saft",
+    "brands": "enerBIO, Rossmann",
+    "product_quantity": 500,
+    "product_quantity_unit": "ml",
+    "categories_tags": [
+     "en:beverages-and-beverages-preparations",
+     "en:plant-based-foods-and-beverages",
+     "en:beverages",
+     "en:plant-based-beverages",
+     "en:sauerkrauts",
+     "en:Sauerkrautsaft"
+    ]
+   }
+  },
+  {
+   "id": 342732,
+   "date": "2026-10-08",
+   "currency": "PLN",
+   "price": 4.45,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5900531007019",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5900531007019",
+    "product_name": "Serek Wiejski wysokobiałkowy",
+    "brands": "Piątnica",
+    "product_quantity": 200,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:dairies",
+     "en:fermented-foods",
+     "en:fermented-milk-products",
+     "en:spreads",
+     "en:cheeses",
+     "en:salted-spreads",
+     "en:fresh-cheeses",
+     "en:cheese-spreads",
+     "en:cottage-cheeses"
+    ]
+   }
+  },
+  {
+   "id": 342611,
+   "date": "2026-10-08",
+   "currency": "PLN",
+   "price": 12.99,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "2098765853199",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Stokrotka",
+    "osm_name": "Stokrotka",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "2098765853199",
+    "product_name": "Łosoś atlantycki",
+    "brands": "Well done",
+    "product_quantity": 100,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:seafood",
+     "en:fishes-and-their-products",
+     "en:frozen-foods",
+     "en:fishes",
+     "en:fatty-fishes",
+     "en:frozen-seafood",
+     "en:salmons",
+     "en:smoked-fishes",
+     "en:smoked-salmons",
+     "en:Norwegian salmon"
+    ]
+   }
+  },
+  {
+   "id": 336980,
+   "date": "2026-09-29",
+   "currency": "PLN",
+   "price": 1.99,
+   "price_per": "KILOGRAM",
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": "en:apples",
+   "product_code": null,
+   "product_name": "JABLKO KG C",
+   "location": {
+    "osm_brand": "Dino",
+    "osm_name": "Dino",
+    "osm_address_country_code": "PL"
+   },
+   "product": null
+  },
+  {
+   "id": 336923,
+   "date": "2026-09-28",
+   "currency": "PLN",
+   "price": 8.99,
+   "price_per": "KILOGRAM",
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": "en:bananas",
+   "product_code": null,
+   "product_name": "Banan kiść bio",
+   "location": {
+    "osm_brand": null,
+    "osm_name": "Biedronka",
+    "osm_address_country_code": "PL"
+   },
+   "product": null
+  },
+  {
+   "id": 335819,
+   "date": "2026-09-25",
+   "currency": "PLN",
+   "price": 24.19,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5907675800445",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Carrefour Market",
+    "osm_name": "Carrefour Market",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5907675800445",
+    "product_name": "Miód gryczany",
+    "brands": "Carrefour",
+    "product_quantity": null,
+    "product_quantity_unit": null,
+    "categories_tags": [
+     "en:breakfasts",
+     "en:spreads",
+     "en:sweet-spreads",
+     "en:bee-products",
+     "en:farming-products",
+     "en:sweeteners",
+     "en:honeys",
+     "en:buckwheat-honeys"
+    ]
+   }
+  },
+  {
+   "id": 335484,
+   "date": "2026-09-25",
+   "currency": "PLN",
+   "price": 2.05,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "5905784340807",
+   "product_name": "MC MAKA PSZENNA 1kg LUKSU TYP 550 Carrefour Classic",
+   "location": {
+    "osm_brand": "Carrefour",
+    "osm_name": "Carrefour",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "5905784340807",
+    "product_name": "Mąka Pszenna Luksusowa - Typ 550",
+    "brands": "Carrefour",
+    "product_quantity": 1000,
+    "product_quantity_unit": "g",
+    "categories_tags": [
+     "en:plant-based-foods-and-beverages",
+     "en:plant-based-foods",
+     "en:cereals-and-potatoes",
+     "en:cereals-and-their-products",
+     "en:flours",
+     "en:cereal-flours",
+     "en:wheat-flours",
+     "en:common-wheat-flours",
+     "en:white-wheat-flours",
+     "en:wheat-flour-type-55-for-bread"
+    ]
+   }
+  },
+  {
+   "id": 174615,
+   "date": "2025-12-21",
+   "currency": "EUR",
+   "price": 2.69,
+   "price_per": null,
+   "price_is_discounted": false,
+   "price_without_discount": null,
+   "category_tag": null,
+   "product_code": "50985098",
+   "product_name": null,
+   "location": {
+    "osm_brand": "Lidl",
+    "osm_name": "Lidl",
+    "osm_address_country_code": "PL"
+   },
+   "product": {
+    "code": "50985098",
+    "product_name": "HALLS",
+    "brands": "Halls, halls.",
+    "product_quantity": null,
+    "product_quantity_unit": null,
+    "categories_tags": []
+   }
+  }
+ ],
+ "pages": 1
+}

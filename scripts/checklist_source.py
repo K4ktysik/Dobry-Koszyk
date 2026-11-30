@@ -204,6 +204,14 @@ TASKS = [
 ("S11-09", "Bundle size/versioning + incremental price updates", "P2", "S11-06", T, "mobile+backend", "ETag/version", "-"),
 ("S11-10", "Optional encrypted backup / export-import of local data", "P2", "S11-05", T, "mobile", "-", "-"),
 ("S11-11", "Optional family sync on top of local data", "P3", "S11-05", T, "mobile+backend", "-", "-"),
+# ---------------- Stage 12 — open data (iteration 4)
+("S12-01", "Open Prices importer (PL, dated, ODbL attribution)", "P0", "S5-01", D, "backend/providers/open_prices.py", "real prices imported", "test_open_data"),
+("S12-02", "Curated category/store map + exclusions + plausibility checks", "P0", "S12-01", D, "data/seeds/open_data_map.json", "no processed variants", "test_processed_variants_..."),
+("S12-03", "Open Food Facts enrichment with 429 back-off", "P1", "S12-01", D, "backend/services/off_enrichment.py", "allergens/nutrition stored", "test_off_parse_and_enrichment"),
+("S12-04", "Daily sync + dated snapshot files + worker job", "P0", "S12-01", D, "backend/services/snapshot.py, workers", "data/snapshots/DATE", "test_snapshot_files"),
+("S12-05", "GUS average retail prices as labelled fallback", "P2", "S12-04", B, "backend/providers", "needs free BDL API key", "-"),
+("S12-06", "Moderation UI for observed products / mappings", "P2", "S12-02", T, "apps/admin", "-", "-"),
+("S12-07", "Real prices preferred over demo (backend + app)", "P0", "S12-01", D, "planner.py, pricing.dart", "-", "test_real_price_beats_demo_for_same_store"),
 # ---------------- Stage 9 — release
 ("S9-01", "App icon & splash", "P1", "S1-12", T, "mobile", "-", "-"),
 ("S9-02", "Android release signing config", "P0", "S8-07", T, "mobile/android", "key outside git", "-"),
@@ -225,7 +233,7 @@ def render() -> str:
            f"**Total: {len(TASKS)} tasks** · " + " · ".join(f"{k}: {v}" for k, v in sorted(by.items())), "",
            "Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.", ""]
     stage = None
-    names = {"S11": "Stage 11 — Offline-first", "S0": "Stage 0 — Research & design", "S1": "Stage 1 — Foundation", "S2": "Stage 2 — Mobile UI",
+    names = {"S12": "Stage 12 — Open data", "S11": "Stage 11 — Offline-first", "S0": "Stage 0 — Research & design", "S1": "Stage 1 — Foundation", "S2": "Stage 2 — Mobile UI",
              "S3": "Stage 3 — Data catalog", "S4": "Stage 4 — Menu planning", "S5": "Stage 5 — Stores & promotions",
              "S6": "Stage 6 — Extended features", "S7": "Stage 7 — Admin panel", "S8": "Stage 8 — Testing",
              "S9": "Stage 9 — Release preparation"}

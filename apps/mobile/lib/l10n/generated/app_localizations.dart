@@ -309,6 +309,12 @@ abstract class AppLocalizations {
   /// **'ceny importowane'**
   String get storeStatusManual;
 
+  /// No description provided for @storeStatusObserved.
+  ///
+  /// In pl, this message translates to:
+  /// **'ceny z obserwacji (Open Prices)'**
+  String get storeStatusObserved;
+
   /// No description provided for @storeStatusLive.
   ///
   /// In pl, this message translates to:
@@ -2018,6 +2024,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Źródła danych o cenach'**
   String get dataSources;
+
+  /// No description provided for @observedOn.
+  ///
+  /// In pl, this message translates to:
+  /// **'cena zaobserwowana {date}'**
+  String observedOn(String date);
+
+  /// No description provided for @openDataAttribution.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ceny obserwowane i dane o produktach: © współtwórcy Open Food Facts (Open Prices), licencja ODbL. Ceny orientacyjne — mogą być nieaktualne.'**
+  String get openDataAttribution;
 
   /// No description provided for @onlineSection.
   ///

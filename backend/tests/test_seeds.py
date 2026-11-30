@@ -60,6 +60,5 @@ def test_mobile_bundle_matches_seeds():
     assert {r["code"] for r in catalog["recipes"]} == {r["code"] for r in _recipes()}
     seed_ings = {r["code"] for r in csv.DictReader((SEED_DIR / "ingredients.csv").open(encoding="utf-8"))}
     assert {i["code"] for i in catalog["ingredients"]} == seed_ings
-    assert prices["offers"] and all(o["confidence"] == "demo" for o in prices["offers"]), (
-        "bundle must be built from a clean DB"
-    )
+    # built from a clean DB: only demo prices and real crowd observations (never manual/test imports)
+    assert prices["offers"] and {o["confidence"] for o in prices["offers"]} <= {"demo", "user_observed"}

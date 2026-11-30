@@ -28,3 +28,31 @@ Sources: [OFF API docs](https://openfoodfacts.github.io/openfoodfacts-server/api
 [OFF ODbL](https://wiki.openfoodfacts.org/ODBL_License),
 [Blix App Store listing](https://apps.apple.com/pl/app/blix-gazetki-promocyjne/id1012288672?l=pl),
 [DataMiners (Clutch)](https://clutch.co/profile/dataminers).
+
+## Field reconnaissance — 2026-11-30 (live API checks)
+
+**Open Prices (prices.openfoodfacts.org)** — integrated (`app/providers/open_prices.py`).
+- Filter that works: `location__osm_address_country_code=PL` → **2 407 observations in Poland** (of ~352 k worldwide);
+  925 in the last 90 days, 1 184 in 180 days, 1 803 in 365 days (as of 2026-11-30). 98 % in PLN, 283 marked discounted.
+- Chains present: Carrefour (Market), Lidl, Żabka, Biedronka, Kaufland, Dino, Lewiatan, Stokrotka, Rossmann…
+- Coverage of our 94 base ingredients (curated category map `data/seeds/open_data_map.json`): 33 (90 d), 40 (180 d),
+  47 (365 d) before quality filters; after exclusions (processed variants) and plausibility checks: **30 ingredients,
+  52 store×product prices** in a 180-day window.
+- Quality issues found and handled: processed variants tagged with the base category (breaded chicken as
+  `en:chicken-breasts`, chili paste as `en:chili-peppers`, frankfurters as sausages, protein bread) → per-ingredient
+  exclusions + price plausibility (0.33×–3× of a reference unit price). Past discounts are never treated as current.
+- Licence ODbL 1.0 → attribution in the app and in every snapshot manifest; share-alike for derived databases
+  (legal review S0-09).
+
+**Open Food Facts product API** — integrated (`app/services/off_enrichment.py`).
+- Rate limiting is real: ~85 req/min triggered HTTP 429; the importer now waits ~2 s per request, honours
+  Retry-After and leaves failed products for the next run. Fresh produce often has no nutrition (expected).
+- Allergen tags are crowd-sourced → stored for information, never used to declare a product safe.
+
+**GUS — Bank Danych Lokalnych API** (bdl.stat.gov.pl) — **not integrated yet (blocked on an API key)**.
+- Subject `P2917` "Ceny detaliczne wybranych towarów i usług konsumpcyjnych (dane miesięczne)" exists.
+- The anonymous limit (1 000 requests / 12 h) is shared per IP and was already exhausted from the cloud
+  environment; a free registered key (X-ClientId) is needed before variables can be mapped. Use: national/regional
+  monthly average prices as an "estimated" fallback, clearly labelled.
+
+**Not used:** store websites/apps and leaflet aggregators (no licence; ToS and database rights).

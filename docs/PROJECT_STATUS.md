@@ -1,6 +1,11 @@
 # Project status
 
-_Last updated: 2026-11-30 (iteration 3 — offline-first)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-11-30 (iteration 4 — open data)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 4 — open data
+Daily sync of **real crowd-observed prices (Open Prices)** and **product data (Open Food Facts)** into dated
+snapshots (`data/snapshots/`); 30 of 94 ingredients now have real, dated prices (rest: labelled demo). GUS average
+prices need a free API key (K-23). Details: DATA_SOURCES_RESEARCH.md §Field reconnaissance.
 
 ## Architecture change in iteration 3
 The app is now **offline-first without an account** (D-017/D-018): bundled catalog + price snapshot, all user data
@@ -46,7 +51,8 @@ cd apps/mobile && flutter test && flutter build web --no-web-resources-cdn --dar
 ```
 
 ## Test results (2026-11-30, iteration 3)
-- Backend: `75 passed` (pytest, Postgres 16), ruff clean.
+- Backend (iteration 4): `81 passed`; Flutter: 26 passed.
+- Backend (iteration 3): `75 passed` (pytest, Postgres 16), ruff clean.
 - Mobile: `flutter analyze` clean; `flutter test` 26 passed incl. pricing parity (400 golden cases), on-device planner scenarios, offline plan generation in the widget tree.
 - Browser E2E with the backend **stopped**: full offline flow passed. With the backend running: price update + exact online plan passed.
 - Mobile: `flutter analyze` — no issues; `flutter test` — 13 passed.

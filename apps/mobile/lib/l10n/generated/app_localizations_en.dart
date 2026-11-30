@@ -119,6 +119,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storeStatusManual => 'imported prices';
 
   @override
+  String get storeStatusObserved => 'observed prices (Open Prices)';
+
+  @override
   String get storeStatusLive => 'live prices';
 
   @override
@@ -1023,6 +1026,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataSources => 'Price data sources';
+
+  @override
+  String observedOn(String date) {
+    return 'price seen on $date';
+  }
+
+  @override
+  String get openDataAttribution =>
+      'Observed prices and product data: © Open Food Facts contributors (Open Prices), ODbL licence. Approximate prices — may be out of date.';
 
   @override
   String get onlineSection => 'Online (optional)';

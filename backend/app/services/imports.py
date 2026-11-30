@@ -25,8 +25,8 @@ from app.models import (
 from app.providers.base import NormalizedOffer, ProviderUnavailable, StoreDataProvider
 
 AUTO_MATCH_MIN_CONFIDENCE = 80  # products below this need manual moderation before the planner uses them
-STATUS_RANK = {"none": 0, "demo": 1, "manual": 2, "live": 3}
-KIND_TO_STORE_STATUS = {"demo": "demo", "manual": "manual", "provider": "live"}
+STATUS_RANK = {"none": 0, "demo": 1, "observed": 2, "manual": 3, "live": 4}
+KIND_TO_STORE_STATUS = {"demo": "demo", "open_data": "observed", "manual": "manual", "provider": "live"}
 
 
 def ensure_data_source(db: Session, provider: StoreDataProvider) -> DataSource:
@@ -187,7 +187,7 @@ def run_provider_import(db: Session, provider: StoreDataProvider, today: date | 
                 data_source_id=ds.id,
                 region=o.region,
                 regular_price_grosze=o.regular_price_grosze,
-                fetched_at=now,
+                fetched_at=o.observed_at or now,
                 confidence=provider.confidence,
             )
             db.add(offer)
@@ -195,7 +195,7 @@ def run_provider_import(db: Session, provider: StoreDataProvider, today: date | 
         offer.external_id = o.external_id
         offer.valid_from, offer.valid_to = o.valid_from, o.valid_to
         offer.source_url = o.source_url
-        offer.fetched_at = now
+        offer.fetched_at = o.observed_at or now
         offer.confidence = provider.confidence
         offer.is_active = True
         db.flush()
@@ -239,7 +239,7 @@ def run_provider_import(db: Session, provider: StoreDataProvider, today: date | 
                     store_id=store.id,
                     price_grosze=o.regular_price_grosze,
                     promo_price_grosze=best_promo_price,
-                    observed_at=now,
+                    observed_at=o.observed_at or now,
                     source="manual" if provider.kind == "manual" else "offer",
                     data_source_id=ds.id,
                 )

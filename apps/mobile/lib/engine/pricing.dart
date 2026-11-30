@@ -233,3 +233,19 @@ List<Quote> applyBasketThresholds(List<(Offer, Quote)> lines, Shopper s) {
       }(),
   ];
 }
+
+/// If an ingredient has a real (non-demo) price in a store, demo prices for that store+ingredient are ignored
+/// (same rule as backend planner.prefer_real_prices).
+Map<int, List<Offer>> preferRealPrices(Map<int, List<Offer>> offers) => {
+  for (final e in offers.entries)
+    e.key: () {
+      final real = {
+        for (final o in e.value)
+          if (o.confidence != 'demo') o.storeId,
+      };
+      return [
+        for (final o in e.value)
+          if (o.confidence != 'demo' || !real.contains(o.storeId)) o,
+      ]..sort((a, b) => a.id.compareTo(b.id));
+    }(),
+};
