@@ -79,7 +79,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   Future<void> _history(BuildContext context) async {
     final t = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final list = await ref.read(apiProvider).get<List<dynamic>>('/meal-plans');
+    final list = ref.read(planProvider.notifier).history();
     if (!context.mounted) return;
     showModalBottomSheet(
       context: context,
@@ -87,11 +87,11 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
         shrinkWrap: true,
         children: [
           ListTile(title: Text(t.planHistory, style: Theme.of(c).textTheme.titleLarge)),
-          for (final p in list.cast<Json>())
+          for (final p in list)
             ListTile(
               leading: Icon(p['status'] == 'active' ? Icons.event_available : Icons.history),
               title: Text(t.weekOf(DateFormat.yMMMd(lang).format(DateTime.parse(p['week_start'] as String)))),
-              trailing: Text(formatPln(p['basket_total_grosze'] as int?, locale: lang)),
+              trailing: Text(formatPln((p['summary'] as Map?)?['basket_total_grosze'] as int?, locale: lang)),
               onTap: () {
                 Navigator.pop(c);
                 context.push('/plans/${p['id']}');
@@ -123,7 +123,10 @@ class PlanByIdScreen extends ConsumerWidget {
   }
 }
 
-final _planById = FutureProvider.family<Json, int>((ref, id) => ref.read(apiProvider).get<Json>('/meal-plans/$id'));
+final _planById = FutureProvider.family<Json, int>((ref, id) async {
+  await ref.watch(planProvider.future);
+  return ref.read(planProvider.notifier).history().firstWhere((p) => p['id'] == id);
+});
 
 class PlanView extends ConsumerWidget {
   const PlanView({super.key, required this.plan, this.selectedDay, this.onSelectDay, required this.editable});
@@ -435,6 +438,23 @@ class _SummaryCard extends StatelessWidget {
               const SizedBox(height: 10),
               InfoBanner(text: t.demoPricesBanner, warning: true, icon: Icons.science_outlined),
             ],
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Icon(
+                  (s['solver'] as Map?)?['status'] == 'exact_online' ? Icons.cloud_done_outlined : Icons.phone_android,
+                  size: 16,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    (s['solver'] as Map?)?['status'] == 'exact_online' ? t.computedExact : t.computedOffline,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 12),
             SecondaryButton(
               icon: Icons.shopping_basket_outlined,

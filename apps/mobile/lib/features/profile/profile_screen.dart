@@ -1,9 +1,8 @@
-import 'dart:convert';
-
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/config.dart';
@@ -15,16 +14,41 @@ import '../../design/states.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'server_dialog.dart';
 
-class ProfileScreen extends ConsumerWidget {
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
+  @override
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  bool updating = false;
+
+  Future<void> _updatePrices() async {
+    final t = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    setState(() => updating = true);
+    try {
+      final asOf = await ref.read(catalogProvider.notifier).updateFromServer();
+      if (!mounted) return;
+      final when = asOf == null ? '—' : DateFormat.yMd(lang).add_Hm().format(DateTime.parse(asOf).toLocal());
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.pricesUpdated(when))));
+    } on ApiException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.isNetwork ? t.errorNetwork : e.message)));
+      }
+    } finally {
+      if (mounted) setState(() => updating = false);
+    }
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final labels = Labels.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final session = ref.watch(sessionProvider);
     final settings = ref.watch(settingsProvider);
+    final catalog = ref.watch(catalogProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(t.profileTitle)),
       body: session.when(
@@ -34,6 +58,7 @@ class ProfileScreen extends ConsumerWidget {
           final user = p['user'] as Json;
           final prefs = p['preferences'] as Json;
           final budget = p['budget'] as Json?;
+          final asOf = catalog?.pricesAsOf;
           Widget section(String title) => Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
             child: Text(
@@ -44,26 +69,10 @@ class ProfileScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
-              ListTile(
-                leading: CircleAvatar(
-                  radius: 26,
-                  child: Text((user['display_name'] as String? ?? AppConfig.appName).characters.first),
-                ),
-                title: Text(
-                  user['display_name'] as String? ?? (user['is_guest'] == true ? t.guestMode : user['email'] as String),
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                subtitle: Text(user['email'] as String? ?? t.guestMode),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: InfoBanner(text: t.localDataNote, icon: Icons.phone_android),
               ),
-              if (user['is_guest'] == true)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: OutlinedButton.icon(
-                    onPressed: () => _upgrade(context, ref),
-                    icon: const Icon(Icons.person_add_alt),
-                    label: Text(t.upgradeAccount),
-                  ),
-                ),
               section(t.editSettings),
               ListTile(
                 leading: const Icon(Icons.tune),
@@ -101,18 +110,55 @@ class ProfileScreen extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/recipes?favorites=1'),
               ),
-              section(t.family),
+              section(t.onlineSection),
               ListTile(
-                leading: const Icon(Icons.group_add_outlined),
-                title: Text(
-                  p['household']['invite_code'] != null
-                      ? t.inviteCode(p['household']['invite_code'] as String)
-                      : t.family,
+                leading: updating
+                    ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.5))
+                    : const Icon(Icons.cloud_download_outlined),
+                title: Text(t.updatePrices),
+                subtitle: Text(
+                  [
+                    if (asOf != null)
+                      t.pricesSnapshot(DateFormat.yMd(lang).add_Hm().format(DateTime.parse(asOf).toLocal())),
+                    t.updatePricesHelp,
+                  ].join('\n'),
                 ),
-                trailing: TextButton(onPressed: () => _join(context, ref), child: Text(t.joinHousehold)),
-                onTap: p['household']['invite_code'] == null
-                    ? null
-                    : () => Clipboard.setData(ClipboardData(text: p['household']['invite_code'] as String)),
+                isThreeLine: true,
+                onTap: updating ? null : _updatePrices,
+              ),
+              SwitchListTile(
+                secondary: const Icon(Icons.cloud_sync_outlined),
+                title: Text(t.exactOnline),
+                subtitle: Text(t.exactOnlineHelp),
+                isThreeLine: true,
+                value: prefs['exact_online'] == true,
+                onChanged: (v) => ref.read(sessionProvider.notifier).patchPreferences({'exact_online': v}),
+              ),
+              ListTile(
+                leading: const Icon(Icons.dns_outlined),
+                title: Text(t.serverAddress),
+                subtitle: Text(ref.read(apiProvider).baseUrl),
+                onTap: () => showServerUrlDialog(context, ref),
+              ),
+              section(t.dataSources),
+              Consumer(
+                builder: (context, ref, _) {
+                  final stores = ref.watch(storesProvider).value ?? [];
+                  return Column(
+                    children: [
+                      for (final s in stores.cast<Json>().where((s) => (p['stores'] as List).contains(s['code'])))
+                        ListTile(
+                          dense: true,
+                          leading: Icon(
+                            s['integration_status'] == 'none' ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
+                          ),
+                          title: Text(s['name'] as String),
+                          subtitle: Text(labels.storeStatus(s['integration_status'] as String)),
+                          trailing: s['integration_status'] == 'demo' ? const DemoBadge() : null,
+                        ),
+                    ],
+                  );
+                },
               ),
               section(t.language),
               Padding(
@@ -166,32 +212,6 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              ListTile(
-                leading: const Icon(Icons.dns_outlined),
-                title: Text(t.serverAddress),
-                subtitle: Text(ref.read(apiProvider).baseUrl),
-                onTap: () => showServerUrlDialog(context, ref),
-              ),
-              section(t.dataSources),
-              Consumer(
-                builder: (context, ref, _) {
-                  final stores = ref.watch(storesProvider).value ?? [];
-                  return Column(
-                    children: [
-                      for (final s in stores.cast<Json>().where((s) => (p['stores'] as List).contains(s['code'])))
-                        ListTile(
-                          dense: true,
-                          leading: Icon(
-                            s['integration_status'] == 'none' ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
-                          ),
-                          title: Text(s['name'] as String),
-                          subtitle: Text(labels.storeStatus(s['integration_status'] as String)),
-                          trailing: s['integration_status'] == 'demo' ? const DemoBadge() : null,
-                        ),
-                    ],
-                  );
-                },
-              ),
               section('RODO / GDPR'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -201,11 +221,9 @@ class ProfileScreen extends ConsumerWidget {
                 leading: const Icon(Icons.download_outlined),
                 title: Text(t.exportData),
                 onTap: () async {
-                  final data = await ref.read(apiProvider).get<Json>('/profiles/me/export');
-                  await Clipboard.setData(ClipboardData(text: const JsonEncoder.withIndent('  ').convert(data)));
-                  if (context.mounted) {
+                  await Clipboard.setData(ClipboardData(text: ref.read(sessionProvider.notifier).exportData()));
+                  if (context.mounted)
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.copiedToClipboard)));
-                  }
                 },
               ),
               if (user['consent_health_data'] == true)
@@ -216,12 +234,12 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ListTile(
                 leading: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
-                title: Text(t.deleteAccount, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                title: Text(t.deleteLocalData, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 onTap: () async {
                   final ok = await showDialog<bool>(
                     context: context,
                     builder: (c) => AlertDialog(
-                      title: Text(t.deleteAccount),
+                      title: Text(t.deleteLocalData),
                       content: Text(t.deleteConfirm),
                       actions: [
                         TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
@@ -242,7 +260,7 @@ class ProfileScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Text(
-                  '${AppConfig.appName} 0.1.0',
+                  '${AppConfig.appName} 0.3.0',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -252,74 +270,5 @@ class ProfileScreen extends ConsumerWidget {
         },
       ),
     );
-  }
-
-  Future<void> _upgrade(BuildContext context, WidgetRef ref) async {
-    final t = AppLocalizations.of(context);
-    final email = TextEditingController();
-    final pass = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(t.upgradeAccount),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: email,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(labelText: t.email),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: pass,
-              obscureText: true,
-              decoration: InputDecoration(labelText: t.password),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t.save)),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    try {
-      final r = await ref.read(apiProvider).post<Json>('/auth/upgrade', {
-        'email': email.text.trim(),
-        'password': pass.text,
-      });
-      await ref.read(apiProvider).setToken(r['access_token'] as String);
-      ref.invalidate(sessionProvider);
-    } on ApiException catch (e) {
-      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
-    }
-  }
-
-  Future<void> _join(BuildContext context, WidgetRef ref) async {
-    final t = AppLocalizations.of(context);
-    final code = TextEditingController();
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(t.joinHousehold),
-        content: TextField(controller: code, textCapitalization: TextCapitalization.characters),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t.save)),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    try {
-      await ref.read(apiProvider).post<Json>('/households/join', {'invite_code': code.text.trim()});
-      ref.invalidate(sessionProvider);
-      ref.invalidate(planProvider);
-      ref.invalidate(shoppingProvider);
-      ref.invalidate(pantryProvider);
-    } on ApiException catch (e) {
-      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
-    }
   }
 }

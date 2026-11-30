@@ -226,7 +226,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
     if (plan == null) return;
     final t = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final data = await ref.read(apiProvider).get<Json>('/prices/compare', query: {'plan_id': plan['id']});
+    final data = await ref.read(planProvider.notifier).compare();
     if (!context.mounted) return;
     showModalBottomSheet(
       context: context,

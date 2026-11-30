@@ -192,6 +192,18 @@ TASKS = [
 ("S8-09", "Security tests (authz, injection, rate limit)", "P1", "S1-06", IP, "backend", "foreign-data tests done", "test_access_to_foreign_data_denied"),
 ("S8-10", "Load/performance tests", "P2", "S4-24", T, "backend", "-", "-"),
 ("S8-11", "Mobile integration_test on device", "P1", "S8-07", T, "mobile", "-", "-"),
+# ---------------- Stage 11 — offline-first (iteration 3)
+("S11-01", "Catalog + price bundle export (public endpoints, clean-DB build script)", "P0", "S3-10", D, "backend/services/bundle, scripts/build_bundle.sh", "assets regenerated", "test_mobile_bundle_matches_seeds"),
+("S11-02", "Dart pricing engine, parity with Python (400 golden cases)", "P0", "S5-12", D, "mobile/lib/engine/pricing.dart", "bit-exact", "engine_parity_test"),
+("S11-03", "Dart recipe filter + nutrition + text normalisation", "P0", "S4-01", D, "mobile/lib/engine", "same rules as backend", "engine_planner_test"),
+("S11-04", "On-device heuristic planner (greedy + local search, store subsets)", "P0", "S11-02", D, "mobile/lib/engine/planner.dart", "full week < 2 s", "engine_planner_test"),
+("S11-05", "Local data layer (profile, plan, list, pantry tx, favourites, history)", "P0", "S11-04", D, "mobile/lib/data", "works with server stopped", "app_test + E2E flow.js"),
+("S11-06", "Online price update", "P0", "S11-01", D, "mobile+backend", "snapshot replaced, dated", "E2E online.js"),
+("S11-07", "Hybrid exact online plan (stateless /optimize)", "P1", "S11-04", D, "backend/api/v1/optimize.py, mobile", "nothing stored; phone re-verifies", "test_offline_support, E2E online.js"),
+("S11-08", "Improve on-device optimiser quality (swap/ruin-recreate, multi-start)", "P1", "S11-04", T, "mobile/lib/engine", "within 5 % of exact online on benchmark", "benchmark test"),
+("S11-09", "Bundle size/versioning + incremental price updates", "P2", "S11-06", T, "mobile+backend", "ETag/version", "-"),
+("S11-10", "Optional encrypted backup / export-import of local data", "P2", "S11-05", T, "mobile", "-", "-"),
+("S11-11", "Optional family sync on top of local data", "P3", "S11-05", T, "mobile+backend", "-", "-"),
 # ---------------- Stage 9 — release
 ("S9-01", "App icon & splash", "P1", "S1-12", T, "mobile", "-", "-"),
 ("S9-02", "Android release signing config", "P0", "S8-07", T, "mobile/android", "key outside git", "-"),
@@ -213,7 +225,7 @@ def render() -> str:
            f"**Total: {len(TASKS)} tasks** · " + " · ".join(f"{k}: {v}" for k, v in sorted(by.items())), "",
            "Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.", ""]
     stage = None
-    names = {"S0": "Stage 0 — Research & design", "S1": "Stage 1 — Foundation", "S2": "Stage 2 — Mobile UI",
+    names = {"S11": "Stage 11 — Offline-first", "S0": "Stage 0 — Research & design", "S1": "Stage 1 — Foundation", "S2": "Stage 2 — Mobile UI",
              "S3": "Stage 3 — Data catalog", "S4": "Stage 4 — Menu planning", "S5": "Stage 5 — Stores & promotions",
              "S6": "Stage 6 — Extended features", "S7": "Stage 7 — Admin panel", "S8": "Stage 8 — Testing",
              "S9": "Stage 9 — Release preparation"}

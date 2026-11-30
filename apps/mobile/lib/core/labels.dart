@@ -88,6 +88,7 @@ class Labels {
 
   String stage(String code) => switch (code) {
     'fetch_offers' => t.stage_fetch_offers,
+    'load_offers' => t.stage_load_offers,
     'check_pantry' => t.stage_check_pantry,
     'filter_recipes' => t.stage_filter_recipes,
     'optimize_menu_and_basket' => t.stage_optimize_menu_and_basket,

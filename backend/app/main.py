@@ -11,6 +11,7 @@ from app.api.v1 import (
     catalog,
     households,
     meal_plans,
+    optimize,
     pantry,
     prices,
     profiles,
@@ -36,7 +37,19 @@ def create_app() -> FastAPI:
     app.add_middleware(RateLimitMiddleware, per_minute=s.rate_limit_per_minute, redis_url=s.redis_url)
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_origins, allow_methods=["*"], allow_headers=["*"])
     install_error_handlers(app)
-    for r in (auth, profiles, catalog, recipes, meal_plans, shopping_lists, pantry, prices, households, admin):
+    for r in (
+        auth,
+        profiles,
+        catalog,
+        recipes,
+        meal_plans,
+        shopping_lists,
+        pantry,
+        prices,
+        households,
+        admin,
+        optimize,
+    ):
         app.include_router(r.router, prefix="/api/v1")
 
     admin_dir = Path(__file__).resolve().parents[2] / "apps" / "admin"

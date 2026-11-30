@@ -11,6 +11,7 @@ manual items/sync are idempotent via `client_uuid`. Rate limit: `DK_RATE_LIMIT_P
 | `/auth` | `POST /guest`, `POST /register`, `POST /login`, `POST /upgrade` |
 | `/profiles` | `GET /me`, `PATCH /me/preferences`, `PUT /me/members`, `PUT /me/equipment`, `PUT /me/stores`, `PUT /me/loyalty`, `PUT /me/budget`, `PUT /me/nutrition`, `POST /me/nutrition/estimate`, `POST /me/consents`, `GET /me/export`, `DELETE /me` |
 | reference | `GET /reference`, `GET /stores`, `GET /data-freshness` |
+| offline app (public, no auth) | `GET /catalog/bundle` (recipes, ingredients, reference; quantities in milli-units), `GET /catalog/prices` (offer + promotion snapshot with provenance), `POST /optimize` (stateless exact plan: `{profile, pantry[{ingredient_code,quantity,unit,expires_on}], week_start, mode, locked{"day|meal": recipe_code}}` → `{assignment{"day|meal": recipe_code}, solver, gap_pct}`; nothing is stored) |
 | `/ingredients` | `GET ?q=&category=&limit=&offset=`, `GET /{code}` |
 | `/recipes` | `GET ?q=&category=&meal_type=&max_minutes=&eligible_only=&favorites_only=`, `GET /{id}?servings=`, `PUT/DELETE /{id}/favorite`, `PUT /{id}/rating` |
 | `/meal-plans` | `POST /generate`, `GET /current?week_start=`, `GET ""` (history), `GET /{id}`, `GET /{id}/items/{item}/alternatives`, `POST /{id}/items/{item}/replace`, `PATCH /{id}/items/{item}` (portions), `POST /{id}/items/{item}/cooked` |

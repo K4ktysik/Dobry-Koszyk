@@ -1,6 +1,11 @@
 # Project status
 
-_Last updated: 2026-11-30 (iteration 2)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-11-30 (iteration 3 — offline-first)._ Read this first; it lets a new agent continue without re-research.
+
+## Architecture change in iteration 3
+The app is now **offline-first without an account** (D-017/D-018): bundled catalog + price snapshot, all user data
+on the device, planner in Dart. Online is optional: "Update prices" and "More precise plan online" (stateless
+`POST /api/v1/optimize`). See ARCHITECTURE.md §Offline-first.
 
 ## Current stage
 Stages 0–2 and 4 are largely done; Stage 3 (catalog) has an MVP dataset; Stage 5 has the provider architecture,
@@ -9,8 +14,8 @@ Stages 6–9 are partially started. The MVP user flow (spec §34, steps 1–12) 
 
 - **Last completed task:** S3-11 — catalog extended to 103 recipes / 94 ingredients; S4-25 greedy heuristic
   (fixes optimizer timeouts with the larger catalog); S3-19 seed validation tests.
-- **Next task:** S0-04 / S5-09..11 (licensed price source — owner decision), S4-19 (optimality gap),
-  S6-01 (barcode scanning UI), S9-02/03 (Android release build; check the first CI run).
+- **Next task:** S11-08 (improve the on-device optimiser — offline plans can be ~20 % pricier than the exact online plan),
+  then S6-01 (barcode scanner, online), S9-02 (release signing). Licensed price source (S0-04) remains an owner decision.
 
 ## Done (verified)
 | Area | State | Evidence |
@@ -40,8 +45,10 @@ cd backend && .venv/bin/alembic upgrade head && .venv/bin/python -m app.seeds.lo
 cd apps/mobile && flutter test && flutter build web --no-web-resources-cdn --dart-define=API_BASE_URL=http://localhost:8000 --dart-define=E2E=true
 ```
 
-## Test results (2026-11-30)
-- Backend: `71 passed` (pytest, Postgres 16), ruff clean.
+## Test results (2026-11-30, iteration 3)
+- Backend: `75 passed` (pytest, Postgres 16), ruff clean.
+- Mobile: `flutter analyze` clean; `flutter test` 26 passed incl. pricing parity (400 golden cases), on-device planner scenarios, offline plan generation in the widget tree.
+- Browser E2E with the backend **stopped**: full offline flow passed. With the backend running: price update + exact online plan passed.
 - Mobile: `flutter analyze` — no issues; `flutter test` — 13 passed.
 - Browser E2E (web build vs real API): full flow onboarding → plan → recipe → shopping → pantry → promotions passed; admin import/moderation passed.
 - GitHub Actions: run #1 green (backend tests, migrations up/down, flutter analyze/test, APK + web builds).

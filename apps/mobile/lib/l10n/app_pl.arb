@@ -174,6 +174,7 @@
   "stage_calculate_packages": "Wyliczenie kosztu opakowań",
   "stage_verify_constraints": "Sprawdzenie ograniczeń",
   "stage_build_shopping_list": "Utworzenie listy zakupów",
+  "stage_load_offers": "Wczytanie zapisanych cen",
   "seePlan": "Zobacz menu",
   "weekOf": "Tydzień od {date}",
   "@weekOf": {
@@ -507,6 +508,31 @@
   "notifPlan": "Przypomnienie o menu na nowy tydzień",
   "notifShopping": "Przypomnienie o zakupach",
   "dataSources": "Źródła danych o cenach",
+  "onlineSection": "Online (opcjonalnie)",
+  "updatePrices": "Aktualizuj ceny",
+  "updatePricesHelp": "Pobiera aktualne ceny orientacyjne z serwera. Bez internetu aplikacja używa ostatnio zapisanych cen.",
+  "pricesUpdated": "Ceny zaktualizowane ({date})",
+  "@pricesUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pricesSnapshot": "Zapisane ceny z {date}",
+  "@pricesSnapshot": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "exactOnline": "Dokładniejszy plan online",
+  "exactOnlineHelp": "Gdy jest internet, serwer liczy plan dokładnym solverem; telefon sprawdza wynik i wybiera tańszy. Wysyłane są ustawienia planowania (w tym alergie); serwer niczego nie zapisuje.",
+  "computedOffline": "Obliczono na telefonie",
+  "computedExact": "Plan z dokładnego solvera online, sprawdzony na telefonie",
+  "localDataNote": "Wszystkie Twoje dane są zapisane tylko na tym telefonie. Konto nie jest potrzebne.",
+  "deleteLocalData": "Usuń wszystkie dane z telefonu",
   "serverAddress": "Adres serwera",
   "serverAddressHint": "np. http://192.168.1.10:8000",
   "serverAddressHelp": "Adres komputera z uruchomionym serwerem w tej samej sieci Wi-Fi. Zmiana serwera rozpoczyna nową sesję."

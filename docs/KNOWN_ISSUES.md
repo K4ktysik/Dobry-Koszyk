@@ -18,3 +18,7 @@
 | K-14 | Mobile uses untyped JSON maps for API data | Refactoring risk | S2-35 |
 | K-15 | Barcode endpoint exists; camera scanner UI not yet | — | S6-01 |
 | K-16 | Android manifest allows cleartext HTTP (`usesCleartextTraffic`) for testing against a LAN server | Must be removed and HTTPS used before a store release | S9-02 |
+| K-17 | On-device heuristic plans can be noticeably more expensive than the exact online solver (one E2E run: phone 116,45 zł vs server 90,53 zł for a week, not a like-for-like comparison) | Offline plans may cost more | S11-08 (better local search: swap/ruin-recreate moves, multi-start) |
+| K-18 | All user data is stored in SharedPreferences JSON (no encryption at rest beyond the OS sandbox, no backup/sync) | Data lost if the app is uninstalled; no multi-device | S11-10 optional encrypted backup / sync |
+| K-19 | Family sharing is not available in offline mode (server-side households remain but the app no longer uses accounts) | — | S11-11 |
+| K-20 | Price snapshot bundled in the app ages; demo promotions in the bundle expire and are then (correctly) not applied | Cheaper plans need "Update prices" | ship bundle updates with app releases |

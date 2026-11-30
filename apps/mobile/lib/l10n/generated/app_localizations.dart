@@ -63,7 +63,8 @@ import 'app_localizations_ru.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,7 +72,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,15 +85,20 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('pl'), Locale('ru')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('pl'),
+    Locale('ru'),
+  ];
 
   /// No description provided for @continueLabel.
   ///
@@ -1077,6 +1084,12 @@ abstract class AppLocalizations {
   /// **'Utworzenie listy zakupów'**
   String get stage_build_shopping_list;
 
+  /// No description provided for @stage_load_offers.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wczytanie zapisanych cen'**
+  String get stage_load_offers;
+
   /// No description provided for @seePlan.
   ///
   /// In pl, this message translates to:
@@ -2013,6 +2026,72 @@ abstract class AppLocalizations {
   /// **'Źródła danych o cenach'**
   String get dataSources;
 
+  /// No description provided for @onlineSection.
+  ///
+  /// In pl, this message translates to:
+  /// **'Online (opcjonalnie)'**
+  String get onlineSection;
+
+  /// No description provided for @updatePrices.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktualizuj ceny'**
+  String get updatePrices;
+
+  /// No description provided for @updatePricesHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pobiera aktualne ceny orientacyjne z serwera. Bez internetu aplikacja używa ostatnio zapisanych cen.'**
+  String get updatePricesHelp;
+
+  /// No description provided for @pricesUpdated.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ceny zaktualizowane ({date})'**
+  String pricesUpdated(String date);
+
+  /// No description provided for @pricesSnapshot.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisane ceny z {date}'**
+  String pricesSnapshot(String date);
+
+  /// No description provided for @exactOnline.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dokładniejszy plan online'**
+  String get exactOnline;
+
+  /// No description provided for @exactOnlineHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gdy jest internet, serwer liczy plan dokładnym solverem; telefon sprawdza wynik i wybiera tańszy. Wysyłane są ustawienia planowania (w tym alergie); serwer niczego nie zapisuje.'**
+  String get exactOnlineHelp;
+
+  /// No description provided for @computedOffline.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obliczono na telefonie'**
+  String get computedOffline;
+
+  /// No description provided for @computedExact.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plan z dokładnego solvera online, sprawdzony na telefonie'**
+  String get computedExact;
+
+  /// No description provided for @localDataNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie Twoje dane są zapisane tylko na tym telefonie. Konto nie jest potrzebne.'**
+  String get localDataNote;
+
+  /// No description provided for @deleteLocalData.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń wszystkie dane z telefonu'**
+  String get deleteLocalData;
+
   /// No description provided for @serverAddress.
   ///
   /// In pl, this message translates to:
@@ -2032,7 +2111,8 @@ abstract class AppLocalizations {
   String get serverAddressHelp;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2041,7 +2121,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'pl', 'ru'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'pl', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

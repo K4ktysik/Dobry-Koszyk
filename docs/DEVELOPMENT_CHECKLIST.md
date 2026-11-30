@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 184 tasks** · BLOCKED: 6 · DONE: 123 · IN_PROGRESS: 3 · TODO: 52
+**Total: 195 tasks** · BLOCKED: 6 · DONE: 130 · IN_PROGRESS: 3 · TODO: 56
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -227,6 +227,22 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S8-09 | Security tests (authz, injection, rate limit) | P1 | S1-06 | IN_PROGRESS | backend | foreign-data tests done | test_access_to_foreign_data_denied |
 | S8-10 | Load/performance tests | P2 | S4-24 | TODO | backend | - | - |
 | S8-11 | Mobile integration_test on device | P1 | S8-07 | TODO | mobile | - | - |
+
+## Stage 1 — Foundation
+
+| ID | Task | Prio | Deps | Status | Components | Done when | Tests |
+|---|---|---|---|---|---|---|---|
+| S11-01 | Catalog + price bundle export (public endpoints, clean-DB build script) | P0 | S3-10 | DONE | backend/services/bundle, scripts/build_bundle.sh | assets regenerated | test_mobile_bundle_matches_seeds |
+| S11-02 | Dart pricing engine, parity with Python (400 golden cases) | P0 | S5-12 | DONE | mobile/lib/engine/pricing.dart | bit-exact | engine_parity_test |
+| S11-03 | Dart recipe filter + nutrition + text normalisation | P0 | S4-01 | DONE | mobile/lib/engine | same rules as backend | engine_planner_test |
+| S11-04 | On-device heuristic planner (greedy + local search, store subsets) | P0 | S11-02 | DONE | mobile/lib/engine/planner.dart | full week < 2 s | engine_planner_test |
+| S11-05 | Local data layer (profile, plan, list, pantry tx, favourites, history) | P0 | S11-04 | DONE | mobile/lib/data | works with server stopped | app_test + E2E flow.js |
+| S11-06 | Online price update | P0 | S11-01 | DONE | mobile+backend | snapshot replaced, dated | E2E online.js |
+| S11-07 | Hybrid exact online plan (stateless /optimize) | P1 | S11-04 | DONE | backend/api/v1/optimize.py, mobile | nothing stored; phone re-verifies | test_offline_support, E2E online.js |
+| S11-08 | Improve on-device optimiser quality (swap/ruin-recreate, multi-start) | P1 | S11-04 | TODO | mobile/lib/engine | within 5 % of exact online on benchmark | benchmark test |
+| S11-09 | Bundle size/versioning + incremental price updates | P2 | S11-06 | TODO | mobile+backend | ETag/version | - |
+| S11-10 | Optional encrypted backup / export-import of local data | P2 | S11-05 | TODO | mobile | - | - |
+| S11-11 | Optional family sync on top of local data | P3 | S11-05 | TODO | mobile+backend | - | - |
 
 ## Stage 9 — Release preparation
 

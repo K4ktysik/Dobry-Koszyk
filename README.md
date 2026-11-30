@@ -35,6 +35,13 @@ scripts/          dev setup, backups, l10n & checklist generators, browser E2E
 docs/             all project documentation
 ```
 
+## Offline-first
+
+The mobile app works **without internet and without an account**: the catalog and a price snapshot are bundled,
+all your data stays on the phone and the menu is computed on the device. The server is optional — it provides
+fresh approximate prices ("Update prices") and an optional exact online plan. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#offline-first-since-030-decision-d-017).
+
 ## Quick start (Docker)
 
 ```bash

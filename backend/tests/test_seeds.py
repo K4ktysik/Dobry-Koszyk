@@ -50,3 +50,16 @@ def test_every_ingredient_has_demo_price_and_translations():
         row = demo[i["code"]]
         assert float(row["package_qty"]) > 0
         assert any(row[s].strip() for s in ("biedronka", "lidl", "kaufland")), i["code"]
+
+
+def test_mobile_bundle_matches_seeds():
+    """apps/mobile/assets/catalog must be regenerated (scripts/build_bundle.sh) whenever seeds change."""
+    bundle_dir = SEED_DIR.parents[1] / "apps" / "mobile" / "assets" / "catalog"
+    catalog = json.loads((bundle_dir / "catalog.json").read_text(encoding="utf-8"))
+    prices = json.loads((bundle_dir / "prices.json").read_text(encoding="utf-8"))
+    assert {r["code"] for r in catalog["recipes"]} == {r["code"] for r in _recipes()}
+    seed_ings = {r["code"] for r in csv.DictReader((SEED_DIR / "ingredients.csv").open(encoding="utf-8"))}
+    assert {i["code"] for i in catalog["ingredients"]} == seed_ings
+    assert prices["offers"] and all(o["confidence"] == "demo" for o in prices["offers"]), (
+        "bundle must be built from a clean DB"
+    )

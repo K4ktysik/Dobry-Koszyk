@@ -586,7 +586,7 @@ class _CaloriesStepState extends OnboardingStepState<CaloriesStep> {
 
   Future<void> _estimate() async {
     try {
-      final r = await ref.read(apiProvider).post<Json>('/profiles/me/nutrition/estimate', {
+      final r = estimateEnergy({
         'sex': sex,
         'age': int.tryParse(age.text) ?? 30,
         'weight_kg': weight.text.replaceAll(',', '.'),

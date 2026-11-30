@@ -348,6 +348,22 @@ def barcode(code: str, db: Session = Depends(get_db), user: User = Depends(curre
     }
 
 
+@router.get("/catalog/bundle")
+def catalog_bundle(db: Session = Depends(get_db)):
+    """Public, anonymous: reference data + ingredients + recipes for the offline app."""
+    from app.services.bundle import build_catalog
+
+    return build_catalog(db)
+
+
+@router.get("/catalog/prices")
+def catalog_prices(db: Session = Depends(get_db)):
+    """Public, anonymous: current offers/promotions snapshot (prices are approximate; demo data is flagged)."""
+    from app.services.bundle import build_prices
+
+    return build_prices(db)
+
+
 @router.get("/data-freshness")
 def data_freshness(db: Session = Depends(get_db)):
     s = get_settings()

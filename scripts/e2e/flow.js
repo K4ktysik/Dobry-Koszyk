@@ -1,4 +1,4 @@
-// Usage: backend on :8000, web build served on :8080 (see docs/TESTING_GUIDE.md). Screenshots go to the cwd.
+// Offline-first MVP flow: works with the backend stopped. Web build served on :8080 (docs/TESTING_GUIDE.md).
 // End-to-end MVP flow against the real backend (demo data). Screenshots: e2e/*.png
 const { chromium } = require('playwright');
 (async () => {

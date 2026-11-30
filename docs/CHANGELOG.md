@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] — 2026-11-30 — offline-first
+### Changed
+- The app works fully offline without an account: bundled catalog + price snapshot, all user data on the device,
+  meal planner running on the phone (Dart port of the pricing engine with 400-case parity tests, recipe filter,
+  nutrition, heuristic optimiser, basket and shopping list).
+### Added
+- Online (optional): "Update prices" (`GET /api/v1/catalog/prices`, `/catalog/bundle`) and "More precise plan online"
+  (`POST /api/v1/optimize`, stateless, nothing stored).
+- `scripts/build_bundle.sh`; bundle drift test; golden pricing fixtures; E2E `scripts/e2e/online.js`.
+- Android: INTERNET permission for release builds, runtime-configurable server address, cleartext HTTP for LAN testing.
+
 ## [0.2.0] — 2026-11-30
 ### Added
 - 59 new own recipes (total 103): Polish classics (bigos, gołąbki, barszcz, kapuśniak, chłodnik, kopytka,

@@ -55,13 +55,7 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
                   IconButton(
                     tooltip: t.favorite,
                     icon: Icon(rec['is_favorite'] == true ? Icons.favorite : Icons.favorite_border),
-                    onPressed: () async {
-                      final api = ref.read(apiProvider);
-                      rec['is_favorite'] == true
-                          ? await api.delete<dynamic>('/recipes/${widget.id}/favorite')
-                          : await api.put<dynamic>('/recipes/${widget.id}/favorite', {});
-                      ref.invalidate(recipeProvider);
-                    },
+                    onPressed: () => ref.read(favoritesProvider.notifier).toggle(widget.id),
                   ),
                   IconButton(
                     tooltip: t.share,
@@ -266,10 +260,7 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
                               ((rec['rating'] as Json)['mine'] as int? ?? 0) >= i ? Icons.star : Icons.star_border,
                               color: scheme.secondary,
                             ),
-                            onPressed: () async {
-                              await ref.read(apiProvider).put<dynamic>('/recipes/${widget.id}/rating', {'rating': i});
-                              ref.invalidate(recipeProvider);
-                            },
+                            onPressed: () => ref.read(ratingsProvider.notifier).rate(widget.id, i),
                           ),
                       ],
                     ),
@@ -300,16 +291,6 @@ class RecipesScreen extends ConsumerStatefulWidget {
   ConsumerState<RecipesScreen> createState() => _RecipesScreenState();
 }
 
-final _recipeList = FutureProvider.family<Json, (String, bool, bool)>((ref, a) async {
-  ref.watch(settingsProvider);
-  return ref
-      .read(apiProvider)
-      .get<Json>(
-        '/recipes',
-        query: {if (a.$1.isNotEmpty) 'q': a.$1, 'eligible_only': a.$2, 'favorites_only': a.$3, 'limit': 200},
-      );
-});
-
 class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   String q = '';
   bool eligibleOnly = true;
@@ -317,7 +298,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final list = ref.watch(_recipeList((q, eligibleOnly, widget.favoritesOnly)));
+    final list = ref.watch(recipeListProvider((q, eligibleOnly, widget.favoritesOnly)));
     return Scaffold(
       appBar: AppBar(title: Text(widget.favoritesOnly ? t.favorites : t.recipesTitle)),
       body: Column(
@@ -341,8 +322,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             child: list.when(
               loading: () => const LoadingState(),
               error: (e, _) => ErrorState(error: e),
-              data: (r) {
-                final items = (r['items'] as List).cast<Json>();
+              data: (items) {
                 if (items.isEmpty) return EmptyState(title: t.search, icon: Icons.search_off);
                 return LayoutBuilder(
                   builder: (context, c) {
