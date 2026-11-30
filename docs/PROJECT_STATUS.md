@@ -49,7 +49,12 @@ cd backend && .venv/bin/alembic upgrade head && .venv/bin/python -m app.seeds.lo
 cd apps/mobile && flutter test && flutter build web --no-web-resources-cdn --dart-define=API_BASE_URL=http://localhost:8000 --dart-define=E2E=true
 ```
 
-## Test results (2026-11-30, iteration 3)
+## Test results (2026-11-30, iteration 5)
+- Backend: 82 tests passed on PostgreSQL 16. Ruff found no issues.
+- Flutter: 27 tests passed, including offline catalog pagination and planning. The analyzer found no issues.
+- The regenerated offline bundle preserved all existing recipe, ingredient, store and loyalty program IDs and retained the previous price snapshot.
+
+## Earlier test results (2026-11-30)
 - Backend (iteration 4): `81 passed`; Flutter: 26 passed.
 - Backend (iteration 3): `75 passed` (pytest, Postgres 16), ruff clean.
 - Mobile: `flutter analyze` clean; `flutter test` 26 passed incl. pricing parity (400 golden cases), on-device planner scenarios, offline plan generation in the widget tree.

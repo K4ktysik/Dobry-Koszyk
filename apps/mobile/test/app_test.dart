@@ -8,6 +8,7 @@ import 'package:dobry_koszyk/design/badges.dart';
 import 'package:dobry_koszyk/design/cards.dart';
 import 'package:dobry_koszyk/l10n/generated/app_localizations.dart';
 import 'package:dobry_koszyk/router.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Size;
@@ -105,6 +106,12 @@ void main() {
     await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    final catalog = await tester.runAsync(() {
+      rootBundle.evict('assets/catalog/catalog.json');
+      rootBundle.evict('assets/catalog/prices.json');
+      return container.read(catalogProvider.future);
+    });
+    expect(catalog?.recipes.length, 1103);
     container.read(routerProvider).go('/recipes');
     await tester.pump();
     for (var i = 0; i < 20 && find.text('Next').evaluate().isEmpty; i++) {
