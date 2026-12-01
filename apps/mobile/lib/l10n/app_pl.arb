@@ -671,7 +671,7 @@
   "priceSavedShort": "Zapisano z ceną.",
   "syncTitle": "Kopia i synchronizacja (Google Drive)",
   "syncHelp": "Twoje dane (profil — w tym alergie i dieta — plany, listy, zapasy, ceny) są zapisywane w ukrytym folderze aplikacji na Twoim Dysku Google. Ma do nich dostęp tylko ta aplikacja; nasz serwer w tym nie uczestniczy.",
-  "syncUnsupported": "Dostępne w aplikacji na Androida/iOS zbudowanej z konfiguracją Google (patrz instrukcja serwera).",
+  "syncUnsupported": "Kopia zapasowa działa automatycznie: Android zapisuje dane aplikacji na koncie Google telefonu i przywraca je na nowym telefonie. Synchronizacja między telefonami pojawi się w kolejnej wersji aplikacji.",
   "syncSignIn": "Zaloguj przez Google",
   "syncConsentTitle": "Zapisywać dane na Twoim Dysku Google?",
   "syncFoundTitle": "Na Dysku jest kopia z {date}",

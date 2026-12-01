@@ -1249,7 +1249,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncUnsupported =>
-      'Available in the Android/iOS app built with the Google configuration (see the server guide).';
+      'Backup is automatic: Android saves the app data to the phone\'s Google account and restores it on a new phone. Sync between phones will come in a next app version.';
 
   @override
   String get syncSignIn => 'Sign in with Google';

@@ -384,7 +384,7 @@
   "priceSavedShort": "Saved with the price.",
   "syncTitle": "Backup & sync (Google Drive)",
   "syncHelp": "Your data (profile — incl. allergies and diet — plans, lists, pantry, prices) is saved in a hidden app folder in your Google Drive. Only this app can access it; our server is not involved.",
-  "syncUnsupported": "Available in the Android/iOS app built with the Google configuration (see the server guide).",
+  "syncUnsupported": "Backup is automatic: Android saves the app data to the phone's Google account and restores it on a new phone. Sync between phones will come in a next app version.",
   "syncSignIn": "Sign in with Google",
   "syncConsentTitle": "Save your data to your Google Drive?",
   "syncFoundTitle": "Your Drive has a copy from {date}",

@@ -1250,7 +1250,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get syncUnsupported =>
-      'Доступно в приложении для Android/iOS, собранном с настройкой Google (см. инструкцию по серверу).';
+      'Резервная копия работает автоматически: Android сохраняет данные приложения в Google-аккаунт телефона и восстанавливает их на новом телефоне. Синхронизация между телефонами появится в следующей версии приложения.';
 
   @override
   String get syncSignIn => 'Войти через Google';

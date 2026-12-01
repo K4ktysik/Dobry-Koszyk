@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.1] — 2026-12-01
+### Added
+- Zero-setup backup: Android Auto Backup saves the app data to the phone's Google account and restores it on a new
+  phone (secure storage excluded — its keys are device-bound). The Drive sync needs no setup by users either: the
+  app folder and file are created on first sign-in; the Google OAuth client is a one-time setup of the app itself.
+
 ## [0.8.0] — 2026-12-01 — shared prices, Google Drive, Windows server
 ### Added
 - "Add the price" when adding a product: price, store (list, typed by hand or "stores near me" from OpenStreetMap),

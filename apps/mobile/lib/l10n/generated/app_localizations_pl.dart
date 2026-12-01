@@ -1253,7 +1253,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get syncUnsupported =>
-      'Dostępne w aplikacji na Androida/iOS zbudowanej z konfiguracją Google (patrz instrukcja serwera).';
+      'Kopia zapasowa działa automatycznie: Android zapisuje dane aplikacji na koncie Google telefonu i przywraca je na nowym telefonie. Synchronizacja między telefonami pojawi się w kolejnej wersji aplikacji.';
 
   @override
   String get syncSignIn => 'Zaloguj przez Google';

@@ -2400,7 +2400,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncUnsupported.
   ///
   /// In pl, this message translates to:
-  /// **'Dostępne w aplikacji na Androida/iOS zbudowanej z konfiguracją Google (patrz instrukcja serwera).'**
+  /// **'Kopia zapasowa działa automatycznie: Android zapisuje dane aplikacji na koncie Google telefonu i przywraca je na nowym telefonie. Synchronizacja między telefonami pojawi się w kolejnej wersji aplikacji.'**
   String get syncUnsupported;
 
   /// No description provided for @syncSignIn.
