@@ -4,16 +4,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/money.dart';
 import '../../core/ocr/ocr.dart';
-import '../../data/local_services.dart' show searchIngredients;
 import '../../data/providers.dart';
 import '../../design/badges.dart';
 import '../../design/buttons.dart';
-import '../../design/inputs.dart';
 import '../../design/states.dart';
 import '../../engine/catalog.dart';
 import '../../engine/receipt.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../shared/price_entry.dart' show ensureSharingAsked;
+import '../shared/product_picker.dart';
+import '../../engine/products.dart';
 
 /// Receipt → the user's own prices. Photo OCR runs on the device (ML Kit); text can also be pasted.
 /// Every line is reviewed before saving: nothing recognised is stored silently.
@@ -25,13 +25,13 @@ class ReceiptScreen extends ConsumerStatefulWidget {
 }
 
 class _Row {
-  _Row(this.line, this.match) : ingredient = match?.ingredient, selected = match?.confident ?? false;
+  _Row(this.line, this.match) : product = match?.product, selected = match?.confident ?? false;
   final ReceiptLine line;
-  final IngredientMatch? match;
-  Ingredient? ingredient;
+  final ProductMatch? match;
+  ProductHit? product;
   bool selected;
   int? packageOverride;
-  bool get suggested => match != null && ingredient == match!.ingredient && !match!.confident;
+  bool get suggested => match != null && product?.ref == match!.product.ref && !match!.confident;
 }
 
 class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
@@ -63,26 +63,38 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     final cat = await ref.read(catalogProvider.future);
     final profile = ref.read(sessionProvider).value;
     final learned = ref.read(receiptNamesProvider);
+    final learnedProducts = ref.read(receiptProductNamesProvider);
+    final generic = await ref.read(genericProductsProvider.future);
+    final mine = ref.read(myProductsProvider);
+    if (!mounted) return;
+    final lang = Localizations.localeOf(context).languageCode;
     final r = parseReceipt(raw, storeCodes: cat.storesByCode.keys.toSet());
     final myStores = ((profile?['stores'] as List?) ?? const []).cast<String>();
     setState(() {
       nothingFound = r.lines.isEmpty;
       receipt = r.lines.isEmpty ? null : r;
-      rows = [for (final l in r.lines) _Row(l, matchReceiptName(cat, l.name, learned: learned))];
+      rows = [
+        for (final l in r.lines)
+          _Row(
+            l,
+            matchReceiptProduct(cat, generic, mine, l.name, lang, learned: learned, learnedProducts: learnedProducts),
+          ),
+      ];
       store = r.storeCode ?? (myStores.isNotEmpty ? myStores.first : null);
       final d = r.date;
       date = d != null && !d.isAfter(DateTime.now()) ? d : DateTime.now();
     });
   }
 
-  LinePrice? _price(Catalog cat, _Row row) => row.ingredient == null
+  LinePrice? _price(Catalog cat, _Row row) => row.product == null
       ? null
       : linePrice(
           cat,
           row.line,
-          row.ingredient!,
+          row.product!.asIngredient(cat),
           storeId: store == null ? null : cat.storesByCode[store]?.id,
           packageMilliOverride: row.packageOverride,
+          defaultPackageMilli: row.product!.kind == 'ingredient' ? null : row.product!.packageMilli,
         );
 
   Future<void> _save(Catalog cat) async {
@@ -91,11 +103,11 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     final t = AppLocalizations.of(context);
     final items = <ReceiptPriceInput>[
       for (final r in rows)
-        if (r.selected && r.ingredient != null)
+        if (r.selected && r.product != null)
           if (_price(cat, r) case final p?)
             ReceiptPriceInput(
               receiptName: r.line.name,
-              ingredientId: r.ingredient!.id,
+              product: r.product!,
               packageMilli: p.packageMilli,
               packageCount: p.packageCount,
               priceGrosze: p.priceGrosze,
@@ -193,7 +205,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   Widget _review(AppLocalizations t, Catalog cat) {
     final lang = Localizations.localeOf(context).languageCode;
     final r = receipt!;
-    final selected = rows.where((x) => x.selected && x.ingredient != null && _price(cat, x) != null).length;
+    final selected = rows.where((x) => x.selected && x.product != null && _price(cat, x) != null).length;
     final stores = cat.storesByCode.values.toList()..sort((a, b) => a.name.compareTo(b.name));
     return Column(
       children: [
@@ -271,7 +283,8 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   Widget _line(AppLocalizations t, Catalog cat, _Row row, String lang) {
     final l = row.line;
     final p = _price(cat, row);
-    final ing = row.ingredient;
+    final prod = row.product;
+    final ing = prod?.asIngredient(cat);
     final qty = l.weighted ? formatQuantity(l.qtyMilli, 'g', locale: lang) : '${l.qtyMilli ~/ 1000} ×';
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
@@ -315,9 +328,9 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
                     spacing: 8,
                     children: [
                       ActionChip(
-                        avatar: Icon(ing == null ? Icons.search : Icons.edit_outlined, size: 18),
-                        label: Text(ing?.name(lang) ?? t.receiptChooseProduct),
-                        onPressed: () => _pickIngredient(row),
+                        avatar: Icon(prod == null ? Icons.search : productIcon(prod.kind), size: 18),
+                        label: Text(prod?.title ?? t.receiptChooseProduct),
+                        onPressed: () => _pickProduct(row),
                       ),
                       if (ing == null)
                         Text(t.receiptNotAProduct, style: Theme.of(context).textTheme.bodySmall)
@@ -361,18 +374,15 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     );
   }
 
-  Future<void> _pickIngredient(_Row row) async {
-    final cat = await ref.read(catalogProvider.future);
-    if (!mounted) return;
-    final lang = Localizations.localeOf(context).languageCode;
-    final picked = await showModalBottomSheet<int>(
-      context: context,
-      isScrollControlled: true,
-      builder: (c) => _IngredientPicker(cat: cat, lang: lang, initial: row.line.name),
+  Future<void> _pickProduct(_Row row) async {
+    final picked = await pickProduct(
+      context,
+      initialQuery: receiptSearchText(row.line.name),
+      contextText: row.line.name,
     );
     if (picked == null) return;
     setState(() {
-      row.ingredient = cat.ingredients[picked];
+      row.product = picked;
       row.packageOverride = null;
       row.selected = true;
     });
@@ -404,51 +414,5 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     );
     final milli = value == null ? null : parseMilli(value.trim());
     if (milli != null && milli > 0) setState(() => row.packageOverride = milli);
-  }
-}
-
-class _IngredientPicker extends StatefulWidget {
-  const _IngredientPicker({required this.cat, required this.lang, required this.initial});
-  final Catalog cat;
-  final String lang;
-  final String initial;
-
-  @override
-  State<_IngredientPicker> createState() => _IngredientPickerState();
-}
-
-class _IngredientPickerState extends State<_IngredientPicker> {
-  String q = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final items = searchIngredients(widget.cat, q, widget.lang, limit: 200);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.viewInsetsOf(context).bottom + 16),
-      child: SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.6,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(widget.initial, style: const TextStyle(fontFamily: 'monospace')),
-            const SizedBox(height: 8),
-            DkSearchBar(hint: t.productSearch, onChanged: (v) => setState(() => q = v.trim())),
-            Expanded(
-              child: ListView(
-                children: [
-                  for (final i in items)
-                    ListTile(
-                      title: Text(i['name'] as String),
-                      subtitle: Text((i['synonyms'] as List).take(3).join(' · ')),
-                      onTap: () => Navigator.pop(context, i['id'] as int),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

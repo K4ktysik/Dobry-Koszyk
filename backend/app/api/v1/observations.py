@@ -18,12 +18,15 @@ from app.core.errors import AppError
 from app.core.ratelimit import WindowCounter, client_ip
 from app.services.crowd import ObservationIn, record_observations
 from app.services.nearby import ATTRIBUTION, nearby_stores
+from app.services.off_search import search_products
 
 router = APIRouter(tags=["crowd prices"])
 
 
 class ObservationItem(BaseModel):
-    ingredient_code: str = Field(max_length=64)
+    ingredient_code: str | None = Field(default=None, max_length=64)
+    generic_code: str | None = Field(default=None, max_length=64)
+    product_name: str | None = Field(default=None, max_length=160)
     store_code: str | None = Field(default=None, max_length=32)
     store_name: str | None = Field(default=None, max_length=120)
     store_osm_id: str | None = Field(default=None, max_length=32)
@@ -106,3 +109,22 @@ def stores_nearby(
     except httpx.HTTPError as e:
         raise AppError("Map service unavailable, try again later", code="nearby_unavailable", status_code=503) from e
     return {"items": items, "attribution": ATTRIBUTION}
+
+
+@router.get("/products/search")
+def products_search(request: Request, q: str = Query(min_length=3, max_length=80)):
+    """Brands/sizes/fat from Open Food Facts (Poland) for the product editor. Cached; rate-limited."""
+    s = get_settings()
+    if _limits.add(f"offsearch:{client_ip(request)}", 3600) > s.off_search_per_hour_per_ip:
+        raise _too_many("Too many online searches, try again later")
+    try:
+        items = search_products(
+            q, upstream_allowed=lambda: _limits.add("offsearch:upstream", 60) <= s.off_search_per_minute
+        )
+    except RuntimeError as e:
+        raise AppError("Online search is busy, try again in a minute", code="busy", status_code=503) from e
+    except httpx.HTTPError as e:
+        raise AppError(
+            "Open Food Facts is unavailable, try again later", code="off_unavailable", status_code=503
+        ) from e
+    return {"items": items, "attribution": "© Open Food Facts contributors (ODbL)"}

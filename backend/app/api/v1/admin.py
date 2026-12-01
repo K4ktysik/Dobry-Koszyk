@@ -276,6 +276,8 @@ def list_observations(
             {
                 "id": o.id,
                 "ingredient": ings.get(o.ingredient_id),
+                "generic_code": o.generic_code,
+                "product_name": o.product_name,
                 "store": stores.get(o.store_id) if o.store_id else None,
                 "store_name": o.store_name,
                 "package_milli": o.package_milli,

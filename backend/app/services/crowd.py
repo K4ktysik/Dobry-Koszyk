@@ -42,7 +42,6 @@ def device_hash(device_id: str) -> str:
 
 @dataclass
 class ObservationIn:
-    ingredient_code: str
     package_milli: int
     price_grosze: int
     observed_at: datetime
@@ -53,6 +52,20 @@ class ObservationIn:
     regular_price_grosze: int | None = None
     discounted: bool = False
     loyalty_card: bool = False
+    ingredient_code: str | None = None  # recipe ingredient (aggregated for the planner)
+    generic_code: str | None = None  # product from data/seeds/generic_products.json
+    product_name: str | None = None  # product named by the user (brand, variant…)
+
+
+def generic_codes() -> set[str]:
+    import json
+    from pathlib import Path
+
+    f = Path(__file__).resolve().parents[3] / "data" / "seeds" / "generic_products.json"
+    try:
+        return {i["code"] for i in json.loads(f.read_text(encoding="utf-8"))["items"]}
+    except (OSError, ValueError, KeyError):
+        return set()
 
 
 def record_observations(db: Session, device_id: str, items: list[ObservationIn]) -> dict:
@@ -63,6 +76,7 @@ def record_observations(db: Session, device_id: str, items: list[ObservationIn])
     ingredients = {i.code: i for i in db.scalars(select(Ingredient))}
     stores = {st.code: st for st in db.scalars(select(Store))}
     ref = reference_unit_prices()
+    known_generic = generic_codes()
     today_count = db.scalar(
         select(func.count())
         .select_from(PriceObservation)
@@ -70,11 +84,17 @@ def record_observations(db: Session, device_id: str, items: list[ObservationIn])
     )
     results = []
     for it in items:
-        ing = ingredients.get(it.ingredient_code)
+        ing = ingredients.get(it.ingredient_code) if it.ingredient_code else None
+        generic = it.generic_code if it.generic_code in known_generic else None
+        name = " ".join((it.product_name or "").split())[:160] or None
         store = stores.get(it.store_code) if it.store_code else None
         reason = None
-        if ing is None:
+        if it.ingredient_code and ing is None:
             reason = "unknown_ingredient"
+        elif it.generic_code and generic is None:
+            reason = "unknown_product"
+        elif ing is None and generic is None and name is None:
+            reason = "no_product"
         elif it.store_code and store is None:
             reason = "unknown_store"
         elif store is None and not (it.store_name or "").strip():
@@ -91,14 +111,16 @@ def record_observations(db: Session, device_id: str, items: list[ObservationIn])
         status, status_reason = "accepted", None
         if store is None:
             status, status_reason = "review", "unknown_chain"  # kept for moderation/insight, not aggregated
-        r = ref.get(ing.code)
+        r = ref.get(ing.code) if ing else None
         unit = Decimal(_effective_price(it.price_grosze, it.regular_price_grosze, it.discounted) or it.price_grosze)
         unit = unit * 1000 / it.package_milli
         if r and not (r * PLAUSIBLE[0] <= unit <= r * PLAUSIBLE[1]):
             status, status_reason = "review", "implausible"
         obs = PriceObservation(
             device_hash=dh,
-            ingredient_id=ing.id,
+            ingredient_id=ing.id if ing else None,
+            generic_code=generic,
+            product_name=name,
             store_id=store.id if store else None,
             store_name=(it.store_name or "").strip()[:120] or None,
             store_osm_id=(it.store_osm_id or None),
@@ -140,6 +162,7 @@ def aggregate_offers(db: Session, now: datetime | None = None) -> list[Normalize
         select(PriceObservation).where(
             PriceObservation.status == "accepted",
             PriceObservation.store_id.isnot(None),
+            PriceObservation.ingredient_id.isnot(None),  # products outside the recipes are kept, not offered
             PriceObservation.observed_at >= since,
         )
     )

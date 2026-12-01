@@ -6,6 +6,7 @@
 library;
 
 import 'catalog.dart';
+import 'products.dart';
 import 'text.dart';
 
 /// One OCR text line with its bounding box (image pixels).
@@ -146,6 +147,12 @@ final _discountWords = RegExp(
 final _stopWords = RegExp(r'^(sprzedaz opodatk|suma|ptu|razem|do zaplaty|kwota|zaplacono|karta|gotowka|reszta)');
 final _skipWords = RegExp(r'\b(nip|paragon fiskalny|nr wydr|kasjer|kasa|niefiskalny|kaucja|opakowanie zwrotne)\b');
 
+/// Typical OCR slips on receipts: "1szt" read as "iszt"/"lszt"/"|szt"; "x" read as "×".
+String _fixOcr(String line) => line.replaceAllMapped(RegExp(r'(^|\s)[iIl|!]\s*(szt|SZT)'), (m) => '${m[1]}1${m[2]}');
+
+/// Carrefour (and some other printers) put the PTU group before the name: "C_PIELMIENI JANO 45".
+String _cleanName(String name) => name.trim().replaceFirst(RegExp(r'^[A-G]_\s*'), '').trim();
+
 ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
   final rawLines = text
       .split(RegExp(r'\r?\n'))
@@ -158,7 +165,8 @@ ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
   var ended = false;
   final hasHeader = rawLines.any((l) => normalizeText(l).contains('paragon fiskalny'));
   String? pendingName; // Lidl-style: name on one row, "2 * 3,29 6,58 C" on the next
-  for (final line in rawLines) {
+  for (final raw in rawLines) {
+    final line = _fixOcr(raw);
     final norm = normalizeText(line);
     if (norm.contains('paragon fiskalny')) {
       started = true;
@@ -191,7 +199,9 @@ ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
       var name = m[1]!.trim();
       if (name.isEmpty && pendingName != null) name = pendingName;
       if (qty != null && qty > 0 && tot != null && tot > 0 && name.isNotEmpty) {
-        lines.add(ReceiptLine(raw: line, name: name, qtyMilli: qty, unitPriceGrosze: unit, totalGrosze: tot));
+        lines.add(
+          ReceiptLine(raw: raw, name: _cleanName(name), qtyMilli: qty, unitPriceGrosze: unit, totalGrosze: tot),
+        );
         pendingName = null;
         continue;
       }
@@ -200,7 +210,9 @@ ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
     if (m != null) {
       final tot = parseGrosze(m[2]!);
       if (tot != null && tot > 0) {
-        lines.add(ReceiptLine(raw: line, name: m[1]!.trim(), qtyMilli: 1000, unitPriceGrosze: tot, totalGrosze: tot));
+        lines.add(
+          ReceiptLine(raw: raw, name: _cleanName(m[1]!), qtyMilli: 1000, unitPriceGrosze: tot, totalGrosze: tot),
+        );
         pendingName = null;
         continue;
       }
@@ -350,7 +362,14 @@ int? _typicalPackage(Catalog cat, int ingredientId, int? storeId) {
 
 /// Converts a receipt line into a per-package price for `ing`. Returns null when the units cannot be reconciled
 /// (the user then enters the package size by hand).
-LinePrice? linePrice(Catalog cat, ReceiptLine line, Ingredient ing, {int? storeId, int? packageMilliOverride}) {
+LinePrice? linePrice(
+  Catalog cat,
+  ReceiptLine line,
+  Ingredient ing, {
+  int? storeId,
+  int? packageMilliOverride,
+  int? defaultPackageMilli,
+}) {
   if (line.paidGrosze <= 0 || line.qtyMilli <= 0) return null;
   if (line.weighted) {
     // Loose goods: price per kilogram (after discount) → per 1 kg package, or per piece via the average weight.
@@ -380,7 +399,9 @@ LinePrice? linePrice(Catalog cat, ReceiptLine line, Ingredient ing, {int? storeI
       if (pkg != null && unit != ing.unit) guessed = true;
     }
     if (pkg == null) {
-      pkg = ing.unit == 'pcs' && parseSize(line.name) == null ? 1000 : _typicalPackage(cat, ing.id, storeId);
+      pkg =
+          defaultPackageMilli ??
+          (ing.unit == 'pcs' && parseSize(line.name) == null ? 1000 : _typicalPackage(cat, ing.id, storeId));
       guessed = true;
     }
   }
@@ -392,3 +413,75 @@ LinePrice? linePrice(Catalog cat, ReceiptLine line, Ingredient ing, {int? storeI
     guessed: guessed,
   );
 }
+
+// ------------------------------------------------------------------------------------------ products
+
+/// A receipt line matched to any product (recipe ingredient, generic product or the user's own product).
+class ProductMatch {
+  const ProductMatch(this.product, {this.confident = false, this.learned = false});
+  final ProductHit product;
+  final bool confident;
+  final bool learned;
+}
+
+int _aliasScore(List<String> rt, String alias) {
+  final at = _tokens(alias);
+  if (at.isEmpty || !at.every((a) => rt.any((r) => _tokMatch(r, a)))) return 0;
+  return at.fold<int>(0, (s, a) => s + a.length) + (_tokMatch(rt.first, at.first) ? 5 : 0);
+}
+
+/// Remembered names first; then the best of ingredient / generic / own product matches. On a tie the recipe
+/// ingredient wins (it feeds the planner); a more specific product name wins otherwise ("PARÓWKI BERLINKI").
+ProductMatch? matchReceiptProduct(
+  Catalog cat,
+  List<GenericProduct> generic,
+  List<Map<String, dynamic>> mine,
+  String name,
+  String lang, {
+  Map<String, int> learned = const {},
+  Map<String, String> learnedProducts = const {},
+}) {
+  final key = receiptKey(name);
+  final ref = learnedProducts[key];
+  if (ref != null) {
+    final p = resolveProduct(ref, cat, generic, mine, lang);
+    if (p != null) return ProductMatch(p, confident: true, learned: true);
+  }
+  final ing = matchReceiptName(cat, name, learned: learned);
+  if (ing != null && ing.learned) {
+    return ProductMatch(hitForIngredient(ing.ingredient, lang), confident: true, learned: true);
+  }
+  final rt = _tokens(name);
+  if (rt.isEmpty) return null;
+  ProductHit? best;
+  var bestScore = 0;
+  var bestLeading = false;
+  void consider(ProductHit hit, Iterable<String> aliases) {
+    for (final a in aliases) {
+      final s = _aliasScore(rt, a);
+      if (s > bestScore) {
+        best = hit;
+        bestScore = s;
+        bestLeading = _tokens(a).isNotEmpty && _tokMatch(rt.first, _tokens(a).first);
+      }
+    }
+  }
+
+  for (final p in mine) {
+    consider(hitForMine(p), [userProductTitle(p), ...(p['aliases'] as List? ?? const []).cast<String>()]);
+  }
+  for (final g in generic) {
+    consider(hitForGeneric(g, cat, lang), [
+      ...(g.j['aliases'] as List).cast<String>(),
+      for (final n in (g.j['names'] as Map).values) n as String,
+    ]);
+  }
+  if (ing != null && ing.score >= bestScore) {
+    return ProductMatch(hitForIngredient(ing.ingredient, lang), confident: ing.confident);
+  }
+  final b = best;
+  return b == null ? null : ProductMatch(b, confident: bestLeading);
+}
+
+/// Search text suggested for a receipt name: its significant words ("C_PARÓWKI BERLINKI 250G" → "parowki berlinki").
+String receiptSearchText(String name) => _tokens(name).take(3).join(' ');

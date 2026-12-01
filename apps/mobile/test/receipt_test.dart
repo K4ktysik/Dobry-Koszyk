@@ -41,6 +41,18 @@ SUMA PLN 14,29
 28.11.2026 18:42
 ''';
 
+// Carrefour layout from a user's photo: PTU group as a name prefix ("C_"), OCR read "1szt" as "iszt".
+const carrefour = '''
+CARREFOUR POLSKA SP. Z O.O.
+NIP 937-00-08-168
+29.03.2025
+PARAGON FISKALNY
+C_PIELMIENI JANO 45      1szt*13,69=  13,69C
+C_PARÓWKI BERLINKI       1szt*11,88=  11,88C
+A_NAPÓJ 1,5L COCA C  iszt*8,79=  8,79A
+SUMA PLN  34,36
+''';
+
 void main() {
   test('money and quantities are parsed as integers', () {
     expect(parseGrosze('6,98'), 698);
@@ -149,5 +161,17 @@ void main() {
       final p = linePrice(cat, l, cat.ingredientsByCode['potatoes']!)!;
       expect((p.packageMilli, p.priceGrosze), (1000 * 1000, 259)); // (3,72 − 0,50) / 1,245 kg
     });
+  });
+
+  test('Carrefour layout: PTU prefix removed, OCR "iszt" read as 1 piece', () {
+    final r = parseReceipt(carrefour, storeCodes: cat.storesByCode.keys.toSet());
+    expect(r.storeCode, 'carrefour');
+    expect(r.date, DateTime.utc(2025, 3, 29));
+    expect(r.lines.map((l) => (l.name, l.qtyMilli, l.paidGrosze)), [
+      ('PIELMIENI JANO 45', 1000, 1369),
+      ('PARÓWKI BERLINKI', 1000, 1188),
+      ('NAPÓJ 1,5L COCA', 1000, 879), // the lone 'C' is read as a PTU letter
+    ]);
+    expect(r.totalMatches, isTrue);
   });
 }

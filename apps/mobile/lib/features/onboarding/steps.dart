@@ -7,7 +7,10 @@ import '../../data/providers.dart';
 import '../../design/badges.dart';
 import '../../design/inputs.dart';
 import '../../design/states.dart';
+import '../../engine/products.dart';
+import '../shared/online_products.dart';
 import '../shared/price_entry.dart';
+import '../shared/product_picker.dart';
 import 'onboarding_screen.dart';
 
 Widget buildStep(int step, GlobalKey<OnboardingStepState> key, Json profile) => switch (step) {
@@ -1004,7 +1007,7 @@ class _AddPantrySheet extends ConsumerStatefulWidget {
 
 class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
   String query = '';
-  Json? picked;
+  ProductHit? picked;
   final qty = TextEditingController();
   String unit = 'g';
   bool unknown = false;
@@ -1016,7 +1019,15 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
   @override
   Widget build(BuildContext context) {
     final t = Labels.of(context).t;
-    final results = ref.watch(ingredientSearchProvider(query));
+    final results = ref.watch(productSearchProvider(query));
+    void choose(ProductHit h) => setState(() {
+      picked = h;
+      unit = h.unit;
+      if (h.packageMilli != null && qty.text.isEmpty) {
+        final v = h.packageMilli! / 1000;
+        qty.text = (v == v.roundToDouble() ? v.round().toString() : '$v').replaceAll('.', ',');
+      }
+    });
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(context).bottom + 20),
       child: Column(
@@ -1028,29 +1039,56 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
           if (picked == null) ...[
             DkSearchBar(hint: t.productSearch, onChanged: (v) => setState(() => query = v.trim())),
             SizedBox(
-              height: 240,
-              child: results.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => ErrorState(error: e),
-                data: (items) => ListView(
-                  children: [
-                    for (final i in items.cast<Json>())
-                      ListTile(
-                        title: Text(i['name'] as String),
-                        subtitle: Text((i['synonyms'] as List).take(3).join(' · ')),
-                        onTap: () => setState(() {
-                          picked = i;
-                          unit = i['unit'] as String;
-                        }),
-                      ),
-                  ],
-                ),
+              height: 300,
+              child: ListView(
+                children: [
+                  ListTile(
+                    key: const Key('product-create'),
+                    leading: const Icon(Icons.add_circle_outline),
+                    title: Text(query.isEmpty ? t.productCreateEmpty : t.productCreate(query)),
+                    onTap: () async {
+                      final h = await openProductEditor(context, name: query, aliases: [query]);
+                      if (h != null) choose(h);
+                    },
+                  ),
+                  OnlineProductsTile(
+                    query: query,
+                    onPicked: (p) async {
+                      final h = await openProductEditor(
+                        context,
+                        name: p['name'] as String? ?? query,
+                        brand: p['brand'] as String?,
+                        variant: p['variant'] as String?,
+                        unit: p['unit'] as String?,
+                        packageMilli: p['package_milli'] as int?,
+                        category: p['category'] as String?,
+                        aliases: [query],
+                      );
+                      if (h != null) choose(h);
+                    },
+                  ),
+                  ...switch (results) {
+                    AsyncData(:final value) => [
+                      for (final h in value)
+                        ListTile(
+                          leading: Icon(productIcon(h.kind)),
+                          title: Text(h.title),
+                          subtitle: Text(productSubtitle(context, h)),
+                          onTap: () => choose(h),
+                        ),
+                    ],
+                    AsyncError(:final error) => [ErrorState(error: error)],
+                    _ => const [Center(child: CircularProgressIndicator())],
+                  },
+                ],
               ),
             ),
           ] else ...[
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(picked!['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700)),
+              leading: Icon(productIcon(picked!.kind)),
+              title: Text(picked!.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(productSubtitle(context, picked!)),
               trailing: IconButton(icon: const Icon(Icons.close), onPressed: () => setState(() => picked = null)),
             ),
             CheckboxListTile(
@@ -1073,7 +1111,7 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
                   DropdownButton<String>(
                     value: unit,
                     items: [
-                      for (final u in switch (picked!['unit']) {
+                      for (final u in switch (picked!.unit) {
                         'g' => ['g', 'kg'],
                         'ml' => ['ml', 'l'],
                         _ => ['pcs'],
@@ -1125,8 +1163,13 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
                       if (withPrice) await ensureSharingAsked(context, ref);
                       setState(() => saving = true);
                       try {
+                        final ingCode = picked!.ingredientId == null
+                            ? null
+                            : ref.read(catalogProvider).value?.ingredients[picked!.ingredientId]?.code;
                         await ref.read(pantryProvider.notifier).add({
-                          'ingredient_code': picked!['code'],
+                          'ingredient_code': ?ingCode,
+                          if (ingCode == null || picked!.kind != 'ingredient') 'name': picked!.title,
+                          'product_ref': picked!.ref,
                           'quantity': unknown ? null : q,
                           'unit': unit,
                           if (expires != null) 'expires_on': expires!.toIso8601String().substring(0, 10),
@@ -1139,7 +1182,7 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
                           await ref
                               .read(myPricesProvider.notifier)
                               .addManual(
-                                ingredientId: picked!['id'] as int,
+                                product: picked!,
                                 packageMilli: (q * factor * 1000).round(),
                                 priceGrosze: price.priceGrosze!,
                                 storeCode: price.storeCode,

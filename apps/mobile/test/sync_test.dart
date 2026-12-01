@@ -4,6 +4,7 @@ import 'package:dobry_koszyk/data/local_services.dart' show customStore;
 import 'package:dobry_koszyk/data/local_store.dart';
 import 'package:dobry_koszyk/data/providers.dart';
 import 'package:dobry_koszyk/data/sync.dart';
+import 'package:dobry_koszyk/engine/products.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -216,7 +217,12 @@ void main() {
     final butter = (await c.read(catalogProvider.future)).ingredientsByCode['butter']!;
     await c
         .read(myPricesProvider.notifier)
-        .addManual(ingredientId: butter.id, packageMilli: 200000, priceGrosze: 450, storeName: 'Bazar na Kole');
+        .addManual(
+          product: hitForIngredient(butter, 'pl'),
+          packageMilli: 200000,
+          priceGrosze: 450,
+          storeName: 'Bazar na Kole',
+        );
     final store = c.read(customStoresProvider).single;
     expect(store['name'], 'Bazar na Kole');
     expect((await c.read(sessionProvider.future))['stores'], unorderedEquals(['lidl', store['code']]));
@@ -229,7 +235,12 @@ void main() {
     // the same name again reuses the store
     await c
         .read(myPricesProvider.notifier)
-        .addManual(ingredientId: butter.id, packageMilli: 200000, priceGrosze: 470, storeName: 'bazar na kole');
+        .addManual(
+          product: hitForIngredient(butter, 'pl'),
+          packageMilli: 200000,
+          priceGrosze: 470,
+          storeName: 'bazar na kole',
+        );
     expect(c.read(customStoresProvider), hasLength(1));
     c.dispose();
   });

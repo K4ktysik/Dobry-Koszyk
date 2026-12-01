@@ -19,6 +19,7 @@ import '../engine/catalog.dart';
 import '../engine/nutrition.dart';
 import '../engine/plan_service.dart';
 import '../engine/planner.dart';
+import '../engine/products.dart';
 import '../engine/receipt.dart';
 import 'local_services.dart';
 import 'local_store.dart';
@@ -740,16 +741,19 @@ class MyPricesNotifier extends Notifier<List<Json>> {
     final local = ref.read(storeProvider);
     final added = <Json>[];
     final learned = Map<String, int>.from(ref.read(receiptNamesProvider));
+    final learnedProducts = Map<String, String>.from(ref.read(receiptProductNamesProvider));
     for (final it in items) {
-      final ing = cat.ingredients[it.ingredientId];
-      if (ing == null || it.priceGrosze <= 0 || it.packageMilli <= 0 || it.packageCount <= 0) continue;
+      final ing = it.product.ingredientId == null ? null : cat.ingredients[it.product.ingredientId];
+      if (it.priceGrosze <= 0 || it.packageMilli <= 0 || it.packageCount <= 0) continue;
       added.add({
         'id': local.nextId('my_price'),
-        'ingredient_id': ing.id,
+        'ingredient_id': ing?.id, // null: a product outside the recipes (kept for price history/sharing)
+        'product_ref': it.product.ref,
+        'product_title': it.product.title,
         'store_id': store.id,
         'store_code': storeCode,
         'product_name': it.receiptName,
-        'unit': ing.unit,
+        'unit': ing?.unit ?? it.product.unit,
         'package_milli': it.packageMilli,
         'price': it.priceGrosze,
         'package_count': it.packageCount,
@@ -759,11 +763,19 @@ class MyPricesNotifier extends Notifier<List<Json>> {
         'source': 'receipt',
       });
       final key = receiptKey(it.receiptName);
-      if (key.isNotEmpty) learned[key] = ing.id;
+      if (key.isEmpty) continue;
+      if (it.product.kind == 'ingredient') {
+        learned[key] = ing!.id;
+        learnedProducts.remove(key);
+      } else {
+        learnedProducts[key] = it.product.ref;
+        learned.remove(key);
+      }
     }
     if (added.isEmpty) return 0;
     await _save([...state, ...added]);
     await ref.read(receiptNamesProvider.notifier).replace(learned);
+    await ref.read(receiptProductNamesProvider.notifier).replace(learnedProducts);
     await ref.read(outboxProvider.notifier).enqueueMyPrices(added, source: 'receipt');
     ref.invalidate(recipeProvider);
     return added.length;
@@ -772,7 +784,7 @@ class MyPricesNotifier extends Notifier<List<Json>> {
   /// A price entered while adding a product (pantry). A store typed by hand (or picked on the map) becomes one of
   /// the user's own stores: it is added to "my stores" and the planner uses it like any chain.
   Future<void> addManual({
-    required int ingredientId,
+    required ProductHit product,
     required int packageMilli,
     required int priceGrosze,
     String? storeCode,
@@ -784,9 +796,9 @@ class MyPricesNotifier extends Notifier<List<Json>> {
   }) async {
     // (not effectiveCatalog: this notifier must not read itself)
     final cat = withUserData(await ref.read(catalogProvider.future), state, ref.read(customStoresProvider));
-    final ing = cat.ingredients[ingredientId];
+    final ing = product.ingredientId == null ? null : cat.ingredients[product.ingredientId];
     var store = storeCode == null ? null : cat.storesByCode[storeCode];
-    if (ing == null || priceGrosze <= 0 || packageMilli <= 0 || (store == null && (storeName ?? '').trim().isEmpty)) {
+    if (priceGrosze <= 0 || packageMilli <= 0 || (store == null && (storeName ?? '').trim().isEmpty)) {
       throw ApiException('invalid_price', 'Missing price data');
     }
     Json? custom;
@@ -804,13 +816,15 @@ class MyPricesNotifier extends Notifier<List<Json>> {
     }
     final obs = <String, dynamic>{
       'id': ref.read(storeProvider).nextId('my_price'),
-      'ingredient_id': ing.id,
+      'ingredient_id': ing?.id,
+      'product_ref': product.ref,
+      'product_title': product.title,
       'store_id': custom?['id'] ?? store!.id,
       'store_code': custom?['code'] ?? store!.code,
       'store_name': custom?['name'],
       'store_osm_id': custom?['osm_id'] ?? storeOsmId,
-      'product_name': ing.name('pl'),
-      'unit': ing.unit,
+      'product_name': product.title,
+      'unit': ing?.unit ?? product.unit,
       'package_milli': packageMilli,
       'price': priceGrosze,
       'regular_price': regularPriceGrosze,
@@ -880,9 +894,12 @@ class OutboxNotifier extends Notifier<List<Json>> {
     final cat = await ref.read(catalogProvider.future);
     final items = <Json>[
       for (final p in prices)
-        if (cat.ingredients[p['ingredient_id']] case final ing?)
+        if (cat.ingredients[p['ingredient_id']] != null || (p['product_ref'] as String?) != null)
           {
-            'ingredient_code': ing.code,
+            if (cat.ingredients[p['ingredient_id']] case final ing?) 'ingredient_code': ing.code,
+            if ((p['product_ref'] as String?)?.startsWith('g:') == true)
+              'generic_code': (p['product_ref'] as String).substring(2),
+            if (p['product_title'] != null) 'product_name': p['product_title'],
             // Own stores are unknown to the server: they travel by name (reviewed there, never auto-published).
             if (p['store_code'] != null && !isCustomStore(p['store_code'] as String)) 'store_code': p['store_code'],
             if (p['store_name'] != null) 'store_name': p['store_name'],
@@ -923,14 +940,14 @@ final outboxProvider = NotifierProvider<OutboxNotifier, List<Json>>(OutboxNotifi
 class ReceiptPriceInput {
   const ReceiptPriceInput({
     required this.receiptName,
-    required this.ingredientId,
+    required this.product,
     required this.packageMilli,
     required this.packageCount,
     required this.priceGrosze,
     required this.discounted,
   });
   final String receiptName;
-  final int ingredientId;
+  final ProductHit product; // ingredient, generic or own product
   final int packageMilli;
   final int packageCount;
   final int priceGrosze;
@@ -944,10 +961,63 @@ class ReceiptNamesNotifier extends Notifier<Map<String, int>> {
       ((ref.read(storeProvider).read('receipt_names')?['map'] as Map?) ?? {}).cast<String, int>();
 
   Future<void> replace(Map<String, int> map) async {
-    await ref.read(storeProvider).write('receipt_names', {'map': map});
+    final doc = ref.read(storeProvider).read('receipt_names') ?? {};
+    await ref.read(storeProvider).write('receipt_names', {...doc, 'map': map});
     state = map;
   }
 }
+
+/// Receipt names the user mapped to a generic or own product → product ref (g:… / u:…).
+class ReceiptProductNamesNotifier extends Notifier<Map<String, String>> {
+  @override
+  Map<String, String> build() =>
+      ((ref.read(storeProvider).read('receipt_names')?['products'] as Map?) ?? {}).cast<String, String>();
+
+  Future<void> replace(Map<String, String> map) async {
+    final doc = ref.read(storeProvider).read('receipt_names') ?? {};
+    await ref.read(storeProvider).write('receipt_names', {...doc, 'products': map});
+    state = map;
+  }
+}
+
+final receiptProductNamesProvider = NotifierProvider<ReceiptProductNamesNotifier, Map<String, String>>(
+  ReceiptProductNamesNotifier.new,
+);
+
+// ------------------------------------------------------------------ products (generic list + my products)
+
+/// Bundled generic grocery products (pelmeni, cola, parówki…), PL/EN/RU.
+final genericProductsProvider = FutureProvider<List<GenericProduct>>((ref) async {
+  try {
+    return parseGenericProducts(
+      jsonDecode(await rootBundle.loadString('assets/catalog/products.json', cache: false)) as Json,
+    );
+  } catch (_) {
+    return const [];
+  }
+});
+
+/// The user's own products: brand, variant (fat %…), package, optional link to a recipe ingredient. Synced.
+class MyProductsNotifier extends Notifier<List<Json>> {
+  @override
+  List<Json> build() => ((ref.read(storeProvider).read('my_products')?['items'] as List?) ?? []).cast<Json>();
+
+  Future<Json> add(Json product) async {
+    final items = [...state.where((p) => p['id'] != product['id']), product];
+    await ref.read(storeProvider).write('my_products', {'items': items});
+    state = items;
+    return product;
+  }
+}
+
+final myProductsProvider = NotifierProvider<MyProductsNotifier, List<Json>>(MyProductsNotifier.new);
+
+final productSearchProvider = FutureProvider.family<List<ProductHit>, String>((ref, q) async {
+  ref.watch(settingsProvider);
+  final cat = await ref.watch(catalogProvider.future);
+  final generic = await ref.watch(genericProductsProvider.future);
+  return searchProducts(cat, generic, ref.watch(myProductsProvider), q, _lang(ref));
+});
 
 final receiptNamesProvider = NotifierProvider<ReceiptNamesNotifier, Map<String, int>>(ReceiptNamesNotifier.new);
 

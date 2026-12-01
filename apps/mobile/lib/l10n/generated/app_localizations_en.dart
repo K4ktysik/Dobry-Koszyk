@@ -1286,6 +1286,126 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get pcDairy => 'Dairy & eggs';
+
+  @override
+  String get pcMeat => 'Meat & cold cuts';
+
+  @override
+  String get pcFish => 'Fish';
+
+  @override
+  String get pcBakery => 'Bakery';
+
+  @override
+  String get pcFrozen => 'Frozen';
+
+  @override
+  String get pcReadyMeals => 'Ready meals';
+
+  @override
+  String get pcDrinks => 'Drinks';
+
+  @override
+  String get pcAlcohol => 'Alcohol';
+
+  @override
+  String get pcSweets => 'Sweets';
+
+  @override
+  String get pcSnacks => 'Snacks';
+
+  @override
+  String get pcCereals => 'Grains, pasta, flour';
+
+  @override
+  String get pcCanned => 'Canned & jars';
+
+  @override
+  String get pcCondiments => 'Sauces, oils, condiments';
+
+  @override
+  String get pcSpices => 'Spices';
+
+  @override
+  String get pcFruit => 'Fruit';
+
+  @override
+  String get pcVegetables => 'Vegetables';
+
+  @override
+  String get pcHousehold => 'Household';
+
+  @override
+  String get pcBaby => 'Baby';
+
+  @override
+  String get pcOther => 'Other';
+
+  @override
+  String get productPick => 'Choose a product';
+
+  @override
+  String productCreate(String name) {
+    return 'Create product “$name”';
+  }
+
+  @override
+  String get productCreateEmpty => 'Create your own product';
+
+  @override
+  String get productMine => 'My product';
+
+  @override
+  String get productGeneric => 'Product catalog';
+
+  @override
+  String get productIngredient => 'Recipe ingredient';
+
+  @override
+  String get productEditorTitle => 'New product';
+
+  @override
+  String get productName => 'Name';
+
+  @override
+  String get productBrand => 'Brand / maker';
+
+  @override
+  String get productVariant => 'Variant (e.g. 3.2%, light, lactose-free)';
+
+  @override
+  String get productPackage => 'Package';
+
+  @override
+  String get productCategory => 'Category';
+
+  @override
+  String get productLink => 'Use in recipes as…';
+
+  @override
+  String get productLinkNone => 'not used in recipes';
+
+  @override
+  String get productLinkHelp =>
+      'If it is a kind of an ingredient (e.g. milk 3.2% → milk), its prices help plan the menu.';
+
+  @override
+  String get productSaved => 'Product saved.';
+
+  @override
+  String get onlineSearch => 'Search brands online';
+
+  @override
+  String get onlineSearchHelp => 'Open Food Facts: brands, sizes, fat. Needs internet and the server.';
+
+  @override
+  String get onlineNone => 'Nothing found online.';
+
+  @override
+  String get onlineFailed => 'Online search unavailable (internet or server).';
+
+  @override
   String myPricesTitle(String count) {
     return 'My prices ($count)';
   }

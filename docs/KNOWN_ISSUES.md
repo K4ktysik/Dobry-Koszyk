@@ -32,3 +32,5 @@
 | K-28 | "Stores near me" depends on the public Overpass API (rate limits) and on the server having internet | Falls back to the store list | cache is 7 days per ~1 km cell |
 | K-29 | Own stores get the lowest known price for every ingredient they were not priced at (owner's choice): the planner may prefer an own store for items whose real price there is higher | Plans with own stores can look cheaper than reality until real prices are entered there; those items are marked as estimates | enter prices from that store (receipt, pantry) |
 | K-30 | Per-IP limits treat users behind one NAT/carrier IP as one client (1000 shared prices/day per IP) | Heavy sharing from one network may be throttled | raise DK_CROWD_IP_ITEMS_PER_DAY |
+| K-31 | Prices of generic/own products not linked to an ingredient are stored and shared, but not yet published back to users (only ingredient prices are aggregated) | No crowd "typical price" for e.g. cola yet | aggregate generic products (S13-12) |
+| K-32 | The generic product list (190) is hand-made; OFF brand search needs internet + server | Rare products need "Create product" | grow the list from receipts |

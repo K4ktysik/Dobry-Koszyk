@@ -24,6 +24,7 @@ const syncedKeys = [
   'my_prices',
   'receipt_names',
   'custom_stores',
+  'my_products',
   'counters',
 ];
 
@@ -65,7 +66,7 @@ MergeResult mergeSnapshots(Json local, Json? remote, DateTime now, {bool restore
         'my_prices' => _mergeMyPrices(le['data'] as Map, re['data'] as Map),
         'receipt_names' => _mergeMaps(le['data'] as Map, re['data'] as Map, localWins: identical(newer, le)),
         'counters' => _maxCounters(le['data'] as Map, re['data'] as Map),
-        'custom_stores' => _unionById(le['data'] as Map, re['data'] as Map),
+        'custom_stores' || 'my_products' => _unionById(le['data'] as Map, re['data'] as Map),
         _ => newer['data'] as Json,
       };
       entry = {'mtime': newer['mtime'], 'data': data};
@@ -111,10 +112,13 @@ Json _mergeMyPrices(Map a, Map b) {
 }
 
 Json _mergeMaps(Map a, Map b, {required bool localWins}) {
-  final am = (a['map'] as Map? ?? {}), bm = (b['map'] as Map? ?? {});
-  return {
-    'map': localWins ? {...bm, ...am} : {...am, ...bm},
-  };
+  Map union(String k) {
+    final am = (a[k] as Map? ?? {}), bm = (b[k] as Map? ?? {});
+    return localWins ? {...bm, ...am} : {...am, ...bm};
+  }
+
+  final products = union('products');
+  return {'map': union('map'), if (products.isNotEmpty) 'products': products};
 }
 
 Json _unionById(Map a, Map b) {

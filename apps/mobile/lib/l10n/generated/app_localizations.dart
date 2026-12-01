@@ -2463,6 +2463,240 @@ abstract class AppLocalizations {
   /// **'Synchronizacja nie powiodła się: {error}'**
   String syncFailed(String error);
 
+  /// No description provided for @pcDairy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nabiał i jaja'**
+  String get pcDairy;
+
+  /// No description provided for @pcMeat.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mięso i wędliny'**
+  String get pcMeat;
+
+  /// No description provided for @pcFish.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ryby'**
+  String get pcFish;
+
+  /// No description provided for @pcBakery.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pieczywo'**
+  String get pcBakery;
+
+  /// No description provided for @pcFrozen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mrożonki'**
+  String get pcFrozen;
+
+  /// No description provided for @pcReadyMeals.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dania gotowe'**
+  String get pcReadyMeals;
+
+  /// No description provided for @pcDrinks.
+  ///
+  /// In pl, this message translates to:
+  /// **'Napoje'**
+  String get pcDrinks;
+
+  /// No description provided for @pcAlcohol.
+  ///
+  /// In pl, this message translates to:
+  /// **'Alkohol'**
+  String get pcAlcohol;
+
+  /// No description provided for @pcSweets.
+  ///
+  /// In pl, this message translates to:
+  /// **'Słodycze'**
+  String get pcSweets;
+
+  /// No description provided for @pcSnacks.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przekąski'**
+  String get pcSnacks;
+
+  /// No description provided for @pcCereals.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zboża, makarony, mąka'**
+  String get pcCereals;
+
+  /// No description provided for @pcCanned.
+  ///
+  /// In pl, this message translates to:
+  /// **'Konserwy i słoiki'**
+  String get pcCanned;
+
+  /// No description provided for @pcCondiments.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sosy, oleje, dodatki'**
+  String get pcCondiments;
+
+  /// No description provided for @pcSpices.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przyprawy'**
+  String get pcSpices;
+
+  /// No description provided for @pcFruit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Owoce'**
+  String get pcFruit;
+
+  /// No description provided for @pcVegetables.
+  ///
+  /// In pl, this message translates to:
+  /// **'Warzywa'**
+  String get pcVegetables;
+
+  /// No description provided for @pcHousehold.
+  ///
+  /// In pl, this message translates to:
+  /// **'Chemia i dom'**
+  String get pcHousehold;
+
+  /// No description provided for @pcBaby.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dla dzieci'**
+  String get pcBaby;
+
+  /// No description provided for @pcOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Inne'**
+  String get pcOther;
+
+  /// No description provided for @productPick.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz produkt'**
+  String get productPick;
+
+  /// No description provided for @productCreate.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz produkt „{name}”'**
+  String productCreate(String name);
+
+  /// No description provided for @productCreateEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz własny produkt'**
+  String get productCreateEmpty;
+
+  /// No description provided for @productMine.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mój produkt'**
+  String get productMine;
+
+  /// No description provided for @productGeneric.
+  ///
+  /// In pl, this message translates to:
+  /// **'Katalog produktów'**
+  String get productGeneric;
+
+  /// No description provided for @productIngredient.
+  ///
+  /// In pl, this message translates to:
+  /// **'Składnik przepisów'**
+  String get productIngredient;
+
+  /// No description provided for @productEditorTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowy produkt'**
+  String get productEditorTitle;
+
+  /// No description provided for @productName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa'**
+  String get productName;
+
+  /// No description provided for @productBrand.
+  ///
+  /// In pl, this message translates to:
+  /// **'Marka / producent'**
+  String get productBrand;
+
+  /// No description provided for @productVariant.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wariant (np. 3,2%, light, bez laktozy)'**
+  String get productVariant;
+
+  /// No description provided for @productPackage.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opakowanie'**
+  String get productPackage;
+
+  /// No description provided for @productCategory.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kategoria'**
+  String get productCategory;
+
+  /// No description provided for @productLink.
+  ///
+  /// In pl, this message translates to:
+  /// **'Używaj w przepisach jako…'**
+  String get productLink;
+
+  /// No description provided for @productLinkNone.
+  ///
+  /// In pl, this message translates to:
+  /// **'nie dotyczy przepisów'**
+  String get productLinkNone;
+
+  /// No description provided for @productLinkHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jeśli to odmiana składnika (np. mleko 3,2% → mleko), jego ceny pomogą planować menu.'**
+  String get productLinkHelp;
+
+  /// No description provided for @productSaved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano produkt.'**
+  String get productSaved;
+
+  /// No description provided for @onlineSearch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj marek online'**
+  String get onlineSearch;
+
+  /// No description provided for @onlineSearchHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Open Food Facts: marki, gramatura, tłuszcz. Wymaga internetu i serwera.'**
+  String get onlineSearchHelp;
+
+  /// No description provided for @onlineNone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nic nie znaleziono online.'**
+  String get onlineNone;
+
+  /// No description provided for @onlineFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyszukiwanie online niedostępne (internet lub serwer).'**
+  String get onlineFailed;
+
   /// No description provided for @myPricesTitle.
   ///
   /// In pl, this message translates to:

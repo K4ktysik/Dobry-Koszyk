@@ -1,6 +1,10 @@
 # Project status
 
-_Last updated: 2026-12-01 (iteration 9 — own stores, add-only sharing)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-01 (iteration 10 — products, brands, receipts)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 10 — products, brands, receipts
+- Generic product list + my products (brand, fat %, package) + one search in PL/EN/RU (D-031); online brand search
+  via the server (D-032); Carrefour receipt fixes. Tests: backend 92, Flutter 60.
 
 ## Iteration 9 — own stores, add-only sharing
 - Stores typed by hand are planner stores (D-029, K-29); price sharing is add-only with flood limits (D-030).

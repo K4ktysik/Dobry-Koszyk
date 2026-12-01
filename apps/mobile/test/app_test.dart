@@ -18,7 +18,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'helpers.dart';
 
 /// No network anywhere in these tests: the app must work fully offline.
-Future<ProviderScope> scope({Map<String, Object> local = const {}, String lang = 'pl'}) async {
+Future<ProviderScope> scope({
+  Map<String, Object> local = const {},
+  String lang = 'pl',
+  Map<String, Handler> routes = const {},
+}) async {
   SharedPreferences.setMockInitialValues({
     'settings:lang': lang,
     for (final e in local.entries) 'cache:local:${e.key}': jsonEncode(e.value),
@@ -28,7 +32,7 @@ Future<ProviderScope> scope({Map<String, Object> local = const {}, String lang =
     retry: (_, _) => null,
     overrides: [
       cacheProvider.overrideWithValue(cache),
-      apiProvider.overrideWithValue(fakeApi(FakeAdapter({}))), // any network call would 404
+      apiProvider.overrideWithValue(fakeApi(FakeAdapter(Map.of(routes)))), // anything else would 404
     ],
     child: const DobryKoszykApp(),
   );
@@ -190,31 +194,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('add up to the receipt total'), findsOneWidget);
     expect(find.text('Milk 2%'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.textContaining('Choose product'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    expect(find.textContaining('Not recognised'), findsOneWidget); // the paper bag is not food
+    // The paper bag is in the product catalog now (household), not an unknown line.
+    await tester.scrollUntilVisible(find.text('Shopping bag'), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.text('Shopping bag'), findsOneWidget);
     await tester.tap(find.byKey(const Key('receipt-save')));
     await tester.pumpAndSettle();
     expect(find.text('Help others with prices?'), findsOneWidget); // asked once, before the first shared price
     await tester.tap(find.text('Share'));
-    for (var i = 0; i < 40 && container.read(outboxProvider).length < 4; i++) {
+    for (var i = 0; i < 40 && container.read(outboxProvider).length < 5; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 50));
     }
     final saved = container.read(myPricesProvider);
-    expect(saved, hasLength(4));
+    expect(saved, hasLength(5));
+    expect(saved.where((p) => p['ingredient_id'] != null), hasLength(4)); // the bag is not a recipe ingredient
+    expect(saved.firstWhere((p) => p['product_name'] == 'Torba papierowa')['product_ref'], 'g:torba');
     expect(saved.every((p) => p['source'] == 'receipt' && p['store_code'] == 'biedronka'), isTrue);
     final milk = saved.firstWhere((p) => p['product_name'] == 'Mleko UHT 3,2% 1L');
     expect((milk['price'], milk['package_milli'], milk['observed_at']), (349, 1000000, '2026-11-28T12:00:00.000Z'));
     final butter = saved.firstWhere((p) => p['product_name'] == 'Masło Ekstra 200g');
     expect((butter['price'], butter['discounted']), (599, true));
-    expect(container.read(receiptNamesProvider), hasLength(4));
+    // remembered: ingredients by id, catalog/own products by reference (eggs "z wolnego wybiegu" → generic eggs M10)
+    expect(container.read(receiptNamesProvider).length + container.read(receiptProductNamesProvider).length, 5);
     // Consent given → queued for the server (the fake server is unreachable, so they stay queued for later).
     final queued = container.read(outboxProvider);
-    expect(queued, hasLength(4));
+    expect(queued, hasLength(5));
+    expect(queued.firstWhere((q) => q['generic_code'] == 'torba').containsKey('ingredient_code'), isFalse);
     expect(queued.first.keys, isNot(contains('device_id'))); // the install id travels once per batch, not per item
     expect(queued.map((q) => q['ingredient_code']), containsAll(['milk', 'banana', 'butter', 'eggs']));
     expect(queued.firstWhere((q) => q['ingredient_code'] == 'butter')['discounted'], isTrue);
@@ -227,6 +232,7 @@ void main() {
     await settle(tester);
     final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
     await tester.runAsync(() => container.read(catalogProvider.future));
+    await tester.runAsync(() => container.read(genericProductsProvider.future));
     container.read(routerProvider).go('/pantry');
     await settle(tester);
     await tester.tap(find.byIcon(Icons.add).first);
@@ -266,6 +272,90 @@ void main() {
     );
     expect(container.read(outboxProvider), isEmpty); // no consent → nothing queued for the server
     expect(container.read(sharingProvider)['asked'], isTrue);
+  });
+
+  testWidgets('create an own product (brand, variant, package) while adding to the pantry', (tester) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    await tester.runAsync(() => container.read(catalogProvider.future));
+    await tester.runAsync(() => container.read(genericProductsProvider.future));
+    container.read(routerProvider).go('/pantry');
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.add).first);
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).first, 'Pielmieni syberyjskie');
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('product-create')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('product-brand')), 'Jano');
+    await tester.enterText(find.byKey(const Key('product-variant')), 'z wołowiną');
+    await tester.enterText(find.byKey(const Key('product-qty')), '450');
+    await tester.ensureVisible(find.byKey(const Key('product-save')));
+    await tester.tap(find.byKey(const Key('product-save')));
+    await settle(tester);
+    final p = container.read(myProductsProvider).single;
+    expect(
+      (p['name'], p['brand'], p['variant'], p['unit'], p['package_milli']),
+      ('Pielmieni syberyjskie', 'Jano', 'z wołowiną', 'g', 450000),
+    );
+    expect(p['aliases'], contains('Pielmieni syberyjskie'));
+    // the new product is now chosen in the sheet, with its package as the amount
+    expect(find.text('Pielmieni syberyjskie z wołowiną'), findsOneWidget);
+    expect(find.widgetWithText(TextField, '450'), findsOneWidget);
+  });
+
+  testWidgets('online brand search pre-fills the product editor (brand, fat %, size, ingredient link)', (tester) async {
+    await tester.pumpWidget(
+      await scope(
+        local: {'profile': readyProfile()},
+        lang: 'en',
+        routes: {
+          'GET /products/search': (o) => {
+            'items': [
+              {
+                'code': '5900820000011',
+                'name': 'Mleko UHT',
+                'brand': 'Łaciate',
+                'variant': '3,2%',
+                'unit': 'ml',
+                'package_milli': 1000000,
+                'category': 'dairy',
+              },
+            ],
+            'attribution': '© Open Food Facts contributors (ODbL)',
+          },
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    await tester.runAsync(() => container.read(catalogProvider.future));
+    await tester.runAsync(() => container.read(genericProductsProvider.future));
+    container.read(routerProvider).go('/pantry');
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.add).first);
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).first, 'łaciate');
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('product-online')));
+    await settle(tester);
+    await tester.tap(find.text('Mleko UHT 3,2%'));
+    await settle(tester);
+    expect(find.widgetWithText(TextField, 'Łaciate'), findsOneWidget);
+    expect(find.textContaining('Milk 2%'), findsWidgets); // suggested recipe ingredient
+    await tester.ensureVisible(find.byKey(const Key('product-save')));
+    await tester.tap(find.byKey(const Key('product-save')));
+    await settle(tester);
+    final p = container.read(myProductsProvider).single;
+    expect(
+      (p['name'], p['brand'], p['variant'], p['unit'], p['package_milli'], p['category']),
+      ('Mleko UHT', 'Łaciate', '3,2%', 'ml', 1000000, 'dairy'),
+    );
+    expect(
+      p['ingredient_id'],
+      (await tester.runAsync(() => container.read(catalogProvider.future)))!.ingredientsByCode['milk']!.id,
+    );
   });
 
   test('all three locales load', () async {

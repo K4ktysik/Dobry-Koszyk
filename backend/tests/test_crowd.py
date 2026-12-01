@@ -235,3 +235,77 @@ def test_nearby_is_rate_limited(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "nearby_per_hour", 3)
     codes = [client.get("/api/v1/stores/nearby", params={"lat": 50 + i / 10, "lon": 20}).status_code for i in range(4)]
     assert codes == [200, 200, 200, 429]
+
+
+def test_generic_and_named_products_are_accepted_but_not_offered(client):
+    res = submit(
+        client,
+        "device-products-0001",
+        [
+            obs(ingredient_code=None, generic_code="cola", package_milli=1_500_000, price_grosze=879),
+            obs(ingredient_code=None, product_name="Pielmieni Jano 450 g", package_milli=450_000, price_grosze=1369),
+            obs(ingredient_code=None, generic_code="no-such-product"),
+            obs(ingredient_code=None),  # nothing identifies the product
+        ],
+    )
+    assert [(r["status"], r["reason"]) for r in res["results"]] == [
+        ("accepted", None),
+        ("accepted", None),
+        ("rejected", "unknown_product"),
+        ("rejected", "no_product"),
+    ]
+    with SessionLocal() as db:
+        cola = db.scalar(select(PriceObservation).where(PriceObservation.generic_code == "cola"))
+        assert cola.ingredient_id is None and cola.price_grosze == 879
+    aggregate()  # must not break on observations without an ingredient
+
+
+def test_brand_search_maps_off_products_caches_and_limits(client, monkeypatch):
+    from app.core.config import get_settings
+    from app.services import off_search
+
+    calls = []
+
+    def fake(q):
+        calls.append(q)
+        return {
+            "products": [
+                {
+                    "code": "5900820000011",
+                    "product_name_pl": "Mleko UHT",
+                    "brands": "Łaciate, Mlekpol",
+                    "product_quantity": "1000",
+                    "product_quantity_unit": "ml",
+                    "nutriments": {"fat_100g": 3.2},
+                    "categories_tags": ["en:dairies", "en:milks"],
+                },
+                {"code": "1", "product_name": "Pierogi ruskie", "product_quantity": 450, "categories_tags": []},
+                {"code": "2", "product_name": ""},  # no name: skipped
+            ]
+        }
+
+    monkeypatch.setattr(off_search, "_fetch", fake)
+    off_search._CACHE.clear()
+    r = client.get("/api/v1/products/search", params={"q": "mleko łaciate"})
+    assert r.status_code == 200
+    items = r.json()["items"]
+    assert items[0] == {
+        "code": "5900820000011",
+        "name": "Mleko UHT",
+        "brand": "Łaciate",
+        "variant": "3,2%",
+        "unit": "ml",
+        "package_milli": 1_000_000,
+        "category": "dairy",
+    }
+    assert (items[1]["unit"], items[1]["package_milli"], items[1]["variant"]) == ("g", 450_000, None)
+    assert len(items) == 2 and "Open Food Facts" in r.json()["attribution"]
+    client.get("/api/v1/products/search", params={"q": "Mleko Łaciate"})
+    assert len(calls) == 1  # cached (normalised query)
+
+    # server-wide upstream budget protects Open Food Facts
+    monkeypatch.setattr(get_settings(), "off_search_per_minute", 0)
+    assert client.get("/api/v1/products/search", params={"q": "chipsy"}).status_code == 503
+    # per-client limit
+    monkeypatch.setattr(get_settings(), "off_search_per_hour_per_ip", 1)
+    assert client.get("/api/v1/products/search", params={"q": "mleko laciate"}).status_code == 429

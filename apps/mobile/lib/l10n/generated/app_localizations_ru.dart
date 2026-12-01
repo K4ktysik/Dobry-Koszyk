@@ -1288,6 +1288,126 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get pcDairy => 'Молочное и яйца';
+
+  @override
+  String get pcMeat => 'Мясо и колбасы';
+
+  @override
+  String get pcFish => 'Рыба';
+
+  @override
+  String get pcBakery => 'Хлеб и выпечка';
+
+  @override
+  String get pcFrozen => 'Замороженное';
+
+  @override
+  String get pcReadyMeals => 'Готовая еда';
+
+  @override
+  String get pcDrinks => 'Напитки';
+
+  @override
+  String get pcAlcohol => 'Алкоголь';
+
+  @override
+  String get pcSweets => 'Сладости';
+
+  @override
+  String get pcSnacks => 'Снеки';
+
+  @override
+  String get pcCereals => 'Крупы, макароны, мука';
+
+  @override
+  String get pcCanned => 'Консервы';
+
+  @override
+  String get pcCondiments => 'Соусы, масла, приправы';
+
+  @override
+  String get pcSpices => 'Специи';
+
+  @override
+  String get pcFruit => 'Фрукты';
+
+  @override
+  String get pcVegetables => 'Овощи';
+
+  @override
+  String get pcHousehold => 'Бытовая химия и дом';
+
+  @override
+  String get pcBaby => 'Детское';
+
+  @override
+  String get pcOther => 'Другое';
+
+  @override
+  String get productPick => 'Выберите продукт';
+
+  @override
+  String productCreate(String name) {
+    return 'Создать продукт «$name»';
+  }
+
+  @override
+  String get productCreateEmpty => 'Создать свой продукт';
+
+  @override
+  String get productMine => 'Мой продукт';
+
+  @override
+  String get productGeneric => 'Каталог продуктов';
+
+  @override
+  String get productIngredient => 'Ингредиент рецептов';
+
+  @override
+  String get productEditorTitle => 'Новый продукт';
+
+  @override
+  String get productName => 'Название';
+
+  @override
+  String get productBrand => 'Марка / производитель';
+
+  @override
+  String get productVariant => 'Вариант (напр. 3,2%, лайт, без лактозы)';
+
+  @override
+  String get productPackage => 'Упаковка';
+
+  @override
+  String get productCategory => 'Категория';
+
+  @override
+  String get productLink => 'Использовать в рецептах как…';
+
+  @override
+  String get productLinkNone => 'не для рецептов';
+
+  @override
+  String get productLinkHelp =>
+      'Если это разновидность ингредиента (напр. молоко 3,2% → молоко), его цены помогут планировать меню.';
+
+  @override
+  String get productSaved => 'Продукт сохранён.';
+
+  @override
+  String get onlineSearch => 'Искать марки онлайн';
+
+  @override
+  String get onlineSearchHelp => 'Open Food Facts: марки, вес, жирность. Нужны интернет и сервер.';
+
+  @override
+  String get onlineNone => 'Онлайн ничего не найдено.';
+
+  @override
+  String get onlineFailed => 'Онлайн-поиск недоступен (интернет или сервер).';
+
+  @override
   String myPricesTitle(String count) {
     return 'Мои цены ($count)';
   }

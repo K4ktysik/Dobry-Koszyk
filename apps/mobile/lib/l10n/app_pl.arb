@@ -699,6 +699,52 @@
       }
     }
   },
+  "pcDairy": "Nabiał i jaja",
+  "pcMeat": "Mięso i wędliny",
+  "pcFish": "Ryby",
+  "pcBakery": "Pieczywo",
+  "pcFrozen": "Mrożonki",
+  "pcReadyMeals": "Dania gotowe",
+  "pcDrinks": "Napoje",
+  "pcAlcohol": "Alkohol",
+  "pcSweets": "Słodycze",
+  "pcSnacks": "Przekąski",
+  "pcCereals": "Zboża, makarony, mąka",
+  "pcCanned": "Konserwy i słoiki",
+  "pcCondiments": "Sosy, oleje, dodatki",
+  "pcSpices": "Przyprawy",
+  "pcFruit": "Owoce",
+  "pcVegetables": "Warzywa",
+  "pcHousehold": "Chemia i dom",
+  "pcBaby": "Dla dzieci",
+  "pcOther": "Inne",
+  "productPick": "Wybierz produkt",
+  "productCreate": "Utwórz produkt „{name}”",
+  "@productCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productCreateEmpty": "Utwórz własny produkt",
+  "productMine": "Mój produkt",
+  "productGeneric": "Katalog produktów",
+  "productIngredient": "Składnik przepisów",
+  "productEditorTitle": "Nowy produkt",
+  "productName": "Nazwa",
+  "productBrand": "Marka / producent",
+  "productVariant": "Wariant (np. 3,2%, light, bez laktozy)",
+  "productPackage": "Opakowanie",
+  "productCategory": "Kategoria",
+  "productLink": "Używaj w przepisach jako…",
+  "productLinkNone": "nie dotyczy przepisów",
+  "productLinkHelp": "Jeśli to odmiana składnika (np. mleko 3,2% → mleko), jego ceny pomogą planować menu.",
+  "productSaved": "Zapisano produkt.",
+  "onlineSearch": "Szukaj marek online",
+  "onlineSearchHelp": "Open Food Facts: marki, gramatura, tłuszcz. Wymaga internetu i serwera.",
+  "onlineNone": "Nic nie znaleziono online.",
+  "onlineFailed": "Wyszukiwanie online niedostępne (internet lub serwer).",
   "myPricesTitle": "Moje ceny ({count})",
   "@myPricesTitle": {
     "placeholders": {

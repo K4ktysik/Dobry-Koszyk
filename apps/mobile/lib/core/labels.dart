@@ -79,6 +79,34 @@ class Labels {
     _ => t.storageCupboard,
   };
 
+  static const productCategories = [
+    'dairy', 'meat', 'fish', 'bakery', 'frozen', 'ready_meals', 'drinks', 'alcohol', 'sweets', 'snacks', 'cereals',
+    'canned', 'condiments', 'spices', 'fruit', 'vegetables', 'household', 'baby', 'other', //
+  ];
+
+  /// Product / ingredient category (ingredient categories map onto the same labels).
+  String productCategory(String? code) => switch (code) {
+    'dairy' => t.pcDairy,
+    'meat' => t.pcMeat,
+    'fish' || 'seafood' => t.pcFish,
+    'bakery' || 'bread' => t.pcBakery,
+    'frozen' => t.pcFrozen,
+    'ready_meals' => t.pcReadyMeals,
+    'drinks' => t.pcDrinks,
+    'alcohol' => t.pcAlcohol,
+    'sweets' => t.pcSweets,
+    'snacks' || 'nuts' => t.pcSnacks,
+    'cereals' || 'grains' || 'pasta' => t.pcCereals,
+    'canned' || 'legumes' => t.pcCanned,
+    'condiments' || 'oils' || 'sauces' => t.pcCondiments,
+    'spices' || 'herbs' => t.pcSpices,
+    'fruit' => t.pcFruit,
+    'vegetables' => t.pcVegetables,
+    'household' => t.pcHousehold,
+    'baby' => t.pcBaby,
+    _ => t.pcOther,
+  };
+
   String storeStatus(String code) => switch (code) {
     'demo' => t.storeStatusDemo,
     'manual' => t.storeStatusManual,

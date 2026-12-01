@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     # "Stores near me": OpenStreetMap Overpass API, queried by the server with coordinates rounded to ~1 km.
     nearby_enabled: bool = True
     nearby_per_hour: int = 30
+    # Brand search (Open Food Facts asks for <= 10 searches/min): server-wide upstream budget + per-client limit.
+    off_search_per_minute: int = 8
+    off_search_per_hour_per_ip: int = 60
     overpass_url: str = "https://overpass-api.de/api/interpreter"
 
     optimizer_time_limit_seconds: float = 10.0

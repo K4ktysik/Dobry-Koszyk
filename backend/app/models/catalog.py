@@ -272,7 +272,10 @@ class PriceObservation(Base):
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     device_hash: Mapped[str] = mapped_column(String(64), index=True)
-    ingredient_id: Mapped[int] = mapped_column(ForeignKey("ingredients.id", ondelete="CASCADE"), index=True)
+    # Recipe ingredient (aggregated into offers) — or a generic product code / a product the user named.
+    ingredient_id: Mapped[int | None] = mapped_column(ForeignKey("ingredients.id", ondelete="CASCADE"), index=True)
+    generic_code: Mapped[str | None] = mapped_column(String(64), index=True)
+    product_name: Mapped[str | None] = mapped_column(String(160))
     store_id: Mapped[int | None] = mapped_column(ForeignKey("stores.id", ondelete="CASCADE"))
     store_name: Mapped[str | None] = mapped_column(String(120))  # store typed by the user (not a known chain)
     store_osm_id: Mapped[str | None] = mapped_column(String(32))

@@ -822,7 +822,7 @@ Catalog withUserData(Catalog cat, List<Json> myPrices, List<Json> customStores) 
   ];
   final offers = [
     ...(cat.pricesJson['offers'] as List).cast<Map>(),
-    ...myPrices.where((p) => p['store_id'] != null).map(myPriceOffer),
+    ...myPrices.where((p) => p['store_id'] != null && p['ingredient_id'] != null).map(myPriceOffer),
   ];
   final cheapest = <int, Map>{};
   for (final o in offers) {

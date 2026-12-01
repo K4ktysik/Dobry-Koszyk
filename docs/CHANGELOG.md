@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.10.0] — 2026-12-01 — products, brands, receipts
+### Added
+- 190 generic grocery products beyond recipe ingredients (pelmeni, parówki, cola, sweets, drinks, household…),
+  PL/EN/RU names + receipt abbreviations; 59 are linked to recipe ingredients (e.g. milk 3.2% → milk).
+- "My products": create a product with brand, variant (fat %, light…), package and category, optionally used in
+  recipes as an ingredient; from the receipt, the pantry or search. Synced via Google Drive; included in the export.
+- One search over my products, the catalog and recipe ingredients in any language ("пельмени", "сосиски",
+  "кока кола"); exact names first, own products first.
+- "Search brands online": the server asks Open Food Facts (Poland) and pre-fills brand, size, fat % (cached, rate
+  limited, ODbL attribution).
+- Receipts: lines are matched to any product (not only ingredients); remembered per receipt name.
+- Server accepts shared prices of generic and named products (migration 0004); only ingredient prices are aggregated
+  into offers for the planner.
+### Fixed
+- Carrefour receipts: PTU group prefix ("C_", "A_") removed from names; OCR "iszt" read as "1szt".
+- A shared price without a recipe ingredient would have been rejected by the server and blocked the send queue.
+
 ## [0.9.0] — 2026-12-01 — own stores, add-only price sharing
 ### Added
 - Stores typed by hand (or picked on the map) become the user's own stores: added to "my stores", used by the
