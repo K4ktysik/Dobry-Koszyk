@@ -1415,6 +1415,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptStoreName => 'Shop or place name';
 
   @override
+  String get excludeIngredient => 'Exclude from menus';
+
+  @override
+  String excludeConfirmTitle(String name) {
+    return 'Exclude “$name”?';
+  }
+
+  @override
+  String get excludeConfirmBody =>
+      'It will not be used in any meal (for the whole household). Meals with it in the current menu are replaced right away.';
+
+  @override
+  String excludeDone(String name, String count) {
+    return 'Excluded “$name”. Meals replaced: $count.';
+  }
+
+  @override
+  String get excludeUndo => 'Allow again';
+
+  @override
+  String excludedTitle(String count) {
+    return 'Excluded products ($count)';
+  }
+
+  @override
+  String get excludedHelp =>
+      'These products never get into menus. After excluding, meals with them are replaced right away.';
+
+  @override
+  String get excludedNone => 'Nothing is excluded.';
+
+  @override
+  String get excludedAddHint => 'Exclude a product…';
+
+  @override
+  String get menuRebuild => 'Rebuild the menu with the new options';
+
+  @override
+  String get menuUpdated => 'Menu updated.';
+
+  @override
+  String planHasExcluded(String count) {
+    return 'Meals with excluded products in the menu: $count';
+  }
+
+  @override
+  String get planReplaceExcluded => 'Replace them';
+
+  @override
   String myPricesTitle(String count) {
     return 'My prices ($count)';
   }

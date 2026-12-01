@@ -1417,6 +1417,54 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptStoreName => 'Название магазина или заведения';
 
   @override
+  String get excludeIngredient => 'Исключить из меню';
+
+  @override
+  String excludeConfirmTitle(String name) {
+    return 'Исключить «$name»?';
+  }
+
+  @override
+  String get excludeConfirmBody =>
+      'Он не будет использоваться ни в одном блюде (для всей семьи). Блюда с ним в текущем меню сразу заменим другими.';
+
+  @override
+  String excludeDone(String name, String count) {
+    return 'Исключено «$name». Заменено блюд: $count.';
+  }
+
+  @override
+  String get excludeUndo => 'Вернуть продукт';
+
+  @override
+  String excludedTitle(String count) {
+    return 'Исключённые продукты ($count)';
+  }
+
+  @override
+  String get excludedHelp => 'Эти продукты не попадут в меню. После исключения блюда с ними сразу заменяются.';
+
+  @override
+  String get excludedNone => 'Ничего не исключено.';
+
+  @override
+  String get excludedAddHint => 'Исключить продукт…';
+
+  @override
+  String get menuRebuild => 'Пересобрать меню с новыми возможностями';
+
+  @override
+  String get menuUpdated => 'Меню обновлено.';
+
+  @override
+  String planHasExcluded(String count) {
+    return 'В меню есть блюда с исключёнными продуктами: $count';
+  }
+
+  @override
+  String get planReplaceExcluded => 'Заменить их';
+
+  @override
   String myPricesTitle(String count) {
     return 'Мои цены ($count)';
   }

@@ -12,6 +12,7 @@ import '../../design/cards.dart';
 import '../../design/inputs.dart';
 import '../../design/states.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../shared/exclusions.dart';
 import 'cooking_mode_screen.dart';
 
 class RecipeScreen extends ConsumerStatefulWidget {
@@ -190,9 +191,21 @@ class _RecipeScreenState extends ConsumerState<RecipeScreen> {
                                       '${i['estimate']['store']} · ${formatPln(i['estimate']['used_cost_grosze'] as int, locale: lang)}',
                                     )
                                   : Text(t.priceUnknown)),
-                        trailing: Text(
-                          formatQuantity(parseNum(i['quantity']), i['unit'] as String, locale: lang),
-                          style: tt.titleSmall,
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              formatQuantity(parseNum(i['quantity']), i['unit'] as String, locale: lang),
+                              style: tt.titleSmall,
+                            ),
+                            IconButton(
+                              key: Key('exclude-${i['code']}'),
+                              tooltip: t.excludeIngredient,
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.block, size: 18),
+                              onPressed: () => excludeAndReplan(context, ref, i['code'] as String, i['name'] as String),
+                            ),
+                          ],
                         ),
                       ),
                     if (allergens.isNotEmpty) ...[

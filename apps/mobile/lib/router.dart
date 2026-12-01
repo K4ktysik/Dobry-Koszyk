@@ -11,6 +11,7 @@ import 'features/profile/profile_screen.dart';
 import 'features/promotions/promotions_screen.dart';
 import 'features/recipe/recipe_screen.dart';
 import 'features/shell/home_shell.dart';
+import 'features/profile/excluded_screen.dart';
 import 'features/shopping/receipt_screen.dart';
 import 'features/shopping/shopping_screen.dart';
 
@@ -49,6 +50,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/receipt', builder: (_, _) => const ReceiptScreen()),
+      GoRoute(path: '/excluded', builder: (_, _) => const ExcludedScreen()),
       GoRoute(
         path: '/plans/:id',
         builder: (_, s) => PlanByIdScreen(id: int.parse(s.pathParameters['id']!)),

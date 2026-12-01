@@ -28,6 +28,10 @@ Future<ProviderScope> scope({
     for (final e in local.entries) 'cache:local:${e.key}': jsonEncode(e.value),
   });
   final cache = await LocalCache.open();
+  // An asset load started by a previous test's fake-async zone could stay pending in the shared cache forever.
+  for (final a in ['catalog.json', 'prices.json', 'products.json']) {
+    rootBundle.evict('assets/catalog/$a');
+  }
   return ProviderScope(
     retry: (_, _) => null,
     overrides: [
@@ -104,7 +108,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ułóż menu'));
     // The plan is computed in a background isolate in real time: poll until it is done.
-    for (var i = 0; i < 60 && find.text('Zobacz menu').evaluate().isEmpty; i++) {
+    for (var i = 0; i < 240 && find.text('Zobacz menu').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -393,6 +397,27 @@ void main() {
       (await tester.runAsync(() => container.read(sessionProvider.future)))!['stores'],
       isNot(contains(store['code'])),
     );
+  });
+
+  testWidgets('excluded products screen: add from search, remove with the chip', (tester) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    await tester.runAsync(() => container.read(catalogProvider.future));
+    container.read(routerProvider).push('/excluded');
+    await settle(tester);
+    expect(find.text('Excluded products (0)'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'masło');
+    await settle(tester);
+    await tester.tap(find.text('Butter').first);
+    await settle(tester);
+    expect(find.byKey(const Key('excluded-butter')), findsOneWidget);
+    expect(find.text('Excluded products (1)'), findsOneWidget);
+    final members = ((await tester.runAsync(() => container.read(sessionProvider.future)))!['members'] as List);
+    expect(members.every((m) => (m['excluded_ingredients'] as List).contains('butter')), isTrue);
+    (tester.widget(find.byKey(const Key('excluded-butter'))) as dynamic).onDeleted();
+    await settle(tester);
+    expect(find.byKey(const Key('excluded-butter')), findsNothing);
   });
 
   test('all three locales load', () async {

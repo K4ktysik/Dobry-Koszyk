@@ -2715,6 +2715,84 @@ abstract class AppLocalizations {
   /// **'Nazwa sklepu lub lokalu'**
   String get receiptStoreName;
 
+  /// No description provided for @excludeIngredient.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyklucz z menu'**
+  String get excludeIngredient;
+
+  /// No description provided for @excludeConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wykluczyć „{name}”?'**
+  String excludeConfirmTitle(String name);
+
+  /// No description provided for @excludeConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie będzie używany w żadnym daniu (dla całego domu). Dania z nim w obecnym menu od razu zastąpimy innymi.'**
+  String get excludeConfirmBody;
+
+  /// No description provided for @excludeDone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wykluczono „{name}”. Zastąpiono dań: {count}.'**
+  String excludeDone(String name, String count);
+
+  /// No description provided for @excludeUndo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywróć produkt'**
+  String get excludeUndo;
+
+  /// No description provided for @excludedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wykluczone produkty ({count})'**
+  String excludedTitle(String count);
+
+  /// No description provided for @excludedHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Te produkty nie trafią do menu. Po wykluczeniu dania z nimi są od razu zastępowane.'**
+  String get excludedHelp;
+
+  /// No description provided for @excludedNone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nic nie jest wykluczone.'**
+  String get excludedNone;
+
+  /// No description provided for @excludedAddHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyklucz produkt…'**
+  String get excludedAddHint;
+
+  /// No description provided for @menuRebuild.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ułóż menu od nowa z nowymi możliwościami'**
+  String get menuRebuild;
+
+  /// No description provided for @menuUpdated.
+  ///
+  /// In pl, this message translates to:
+  /// **'Menu zaktualizowane.'**
+  String get menuUpdated;
+
+  /// No description provided for @planHasExcluded.
+  ///
+  /// In pl, this message translates to:
+  /// **'W menu są dania z wykluczonymi produktami: {count}'**
+  String planHasExcluded(String count);
+
+  /// No description provided for @planReplaceExcluded.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zastąp je'**
+  String get planReplaceExcluded;
+
   /// No description provided for @myPricesTitle.
   ///
   /// In pl, this message translates to:

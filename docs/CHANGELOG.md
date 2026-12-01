@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.0] — 2026-12-01 — exclude products after onboarding
+### Added
+- "Exclude from menus" next to every ingredient of a recipe, and Profile → "Excluded products" (search to add, chip
+  to remove). Exclusions apply to the whole household and immediately re-plan only the meals that need the product;
+  other meals stay, the shopping list is recomputed; "Allow again" in the confirmation.
+- "Rebuild the menu with the new options" on the excluded-products screen (full re-optimisation).
+- Menu banner when meals with excluded products remain (e.g. after editing the settings) with "Replace them".
+
 ## [0.10.1] — 2026-12-01 — real receipts
 ### Added
 - Receipts from shops/places that are not a known chain: "Other shop / place…" with the name taken from the receipt

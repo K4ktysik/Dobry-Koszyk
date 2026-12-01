@@ -441,6 +441,7 @@ class _SummaryCard extends StatelessWidget {
               const SizedBox(height: 10),
               InfoBanner(text: t.demoPricesBanner, warning: true, icon: Icons.science_outlined),
             ],
+            const _ExcludedBanner(),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -465,6 +466,47 @@ class _SummaryCard extends StatelessWidget {
               onPressed: () => context.go('/shopping'),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "The menu has meals with excluded products — replace them": after exclusions changed in the settings.
+class _ExcludedBanner extends ConsumerStatefulWidget {
+  const _ExcludedBanner();
+  @override
+  ConsumerState<_ExcludedBanner> createState() => _ExcludedBannerState();
+}
+
+class _ExcludedBannerState extends ConsumerState<_ExcludedBanner> {
+  bool busy = false;
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final n = ref.watch(excludedMealsProvider).value?.length ?? 0;
+    if (n == 0) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Card(
+        color: Theme.of(context).colorScheme.errorContainer,
+        child: ListTile(
+          leading: const Icon(Icons.block),
+          title: Text(t.planHasExcluded('$n')),
+          trailing: busy
+              ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2))
+              : TextButton(
+                  key: const Key('replace-excluded'),
+                  onPressed: () async {
+                    setState(() => busy = true);
+                    try {
+                      await ref.read(planProvider.notifier).applyExclusions();
+                    } finally {
+                      if (mounted) setState(() => busy = false);
+                    }
+                  },
+                  child: Text(t.planReplaceExcluded),
+                ),
         ),
       ),
     );

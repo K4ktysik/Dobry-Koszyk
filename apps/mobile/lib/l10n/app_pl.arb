@@ -748,6 +748,50 @@
   "onlineFailed": "Wyszukiwanie online niedostępne (internet lub serwer).",
   "receiptStoreOther": "Inny sklep / lokal…",
   "receiptStoreName": "Nazwa sklepu lub lokalu",
+  "excludeIngredient": "Wyklucz z menu",
+  "excludeConfirmTitle": "Wykluczyć „{name}”?",
+  "@excludeConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "excludeConfirmBody": "Nie będzie używany w żadnym daniu (dla całego domu). Dania z nim w obecnym menu od razu zastąpimy innymi.",
+  "excludeDone": "Wykluczono „{name}”. Zastąpiono dań: {count}.",
+  "@excludeDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "excludeUndo": "Przywróć produkt",
+  "excludedTitle": "Wykluczone produkty ({count})",
+  "@excludedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "excludedHelp": "Te produkty nie trafią do menu. Po wykluczeniu dania z nimi są od razu zastępowane.",
+  "excludedNone": "Nic nie jest wykluczone.",
+  "excludedAddHint": "Wyklucz produkt…",
+  "menuRebuild": "Ułóż menu od nowa z nowymi możliwościami",
+  "menuUpdated": "Menu zaktualizowane.",
+  "planHasExcluded": "W menu są dania z wykluczonymi produktami: {count}",
+  "@planHasExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "planReplaceExcluded": "Zastąp je",
   "myPricesTitle": "Moje ceny ({count})",
   "@myPricesTitle": {
     "placeholders": {

@@ -173,6 +173,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/receipt'),
               ),
+              ListTile(
+                key: const Key('open-excluded'),
+                leading: const Icon(Icons.block),
+                title: Text(
+                  t.excludedTitle(
+                    '${{for (final m in ((ref.watch(sessionProvider).value?['members'] as List?) ?? const []).cast<Map>()) ...(m['excluded_ingredients'] as List? ?? const [])}.length}',
+                  ),
+                ),
+                subtitle: Text(t.excludedHelp),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/excluded'),
+              ),
               const GoogleSyncSection(),
               section(t.dataSources),
               Padding(

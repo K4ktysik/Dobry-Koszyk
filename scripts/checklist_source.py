@@ -231,6 +231,7 @@ TASKS = [
 ("S13-13", "My products with brand/variant/package/category + editor; unified search", "P0", "S13-12", D, "engine/products.dart, product_picker.dart", "own products first", "products_test, app_test"),
 ("S13-14", "Online brand search via server (Open Food Facts, cached, rate-limited)", "P1", "S13-13", D, "services/off_search.py, online_products.dart", "pre-fills editor", "test_crowd, app_test"),
 ("S13-15", "Publish crowd typical prices for generic products", "P2", "S13-12", T, "backend", "-", "-"),
+("S13-16", "Exclude products after onboarding (recipe action, profile screen) with immediate partial re-plan", "P0", "S4-07", D, "exclusions.dart, excluded_screen.dart, PlanNotifier.applyExclusions", "unaffected meals stay", "exclusions_test, app_test"),
 ("S12-07", "Real prices preferred over demo (backend + app)", "P0", "S12-01", D, "planner.py, pricing.dart", "-", "test_real_price_beats_demo_for_same_store"),
 # ---------------- Stage 9 — release
 ("S9-01", "App icon & splash", "P1", "S1-12", T, "mobile", "-", "-"),

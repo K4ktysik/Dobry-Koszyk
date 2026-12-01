@@ -1,6 +1,10 @@
 # Project status
 
-_Last updated: 2026-12-01 (iteration 10 — products, brands, receipts)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-01 (iteration 11 — exclusions after onboarding)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 11 — exclude products after onboarding
+- Exclusions from recipes/profile with immediate partial re-plan (`PlanNotifier.applyExclusions`), menu banner.
+  Tests: Flutter 67, backend 92.
 
 ## Iteration 10 — products, brands, receipts
 - Generic product list + my products (brand, fat %, package) + one search in PL/EN/RU (D-031); online brand search

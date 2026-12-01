@@ -171,6 +171,22 @@ class SessionNotifier extends AsyncNotifier<Json> {
     ];
   });
 
+  /// Exclude (or allow again) an ingredient for the whole household, e.g. from a recipe or the profile.
+  Future<Json> setExcluded(String code, bool excluded) => _apply((p) {
+    p['members'] = [
+      for (final m in (p['members'] as List).cast<Map>())
+        {
+          ...m,
+          'excluded_ingredients': excluded
+              ? {...(m['excluded_ingredients'] as List? ?? const []), code}.toList()
+              : [
+                  for (final c in (m['excluded_ingredients'] as List? ?? const []))
+                    if (c != code) c,
+                ],
+        },
+    ];
+  });
+
   Future<Json> putLoyalty(List<Json> programs) => _apply((p) => p['loyalty_programs'] = programs);
 
   Future<Json> putBudget(String amountPln, String period) => _apply((p) {
@@ -396,6 +412,49 @@ class PlanNotifier extends AsyncNotifier<Json?> {
       portions: portions,
       newPlan: false,
     );
+  }
+
+  /// Meals of the current plan whose recipe needs an ingredient the household excluded (cooked meals stay).
+  Future<List<int>> itemsWithExcluded() async {
+    final plan = state.value;
+    if (plan == null) return const [];
+    final cat = await ref.read(catalogProvider.future);
+    final excluded = excludedIngredientIds(cat, await ref.read(sessionProvider.future));
+    return [
+      for (final i in (plan['items'] as List).cast<Map>())
+        if (i['cooked'] != true &&
+            (cat.recipes[i['recipe_id']]?.ingredients.any((ri) => !ri.optional && excluded.contains(ri.ingredientId)) ??
+                false))
+          i['id'] as int,
+    ];
+  }
+
+  /// Re-plans only the meals that need an excluded ingredient; everything else stays. Returns how many changed.
+  Future<int> applyExclusions() async {
+    final plan = state.value;
+    final affected = (await itemsWithExcluded()).toSet();
+    if (plan == null || affected.isEmpty) {
+      // Optional ingredients may still be dropped: refresh the list/costs of the same meals.
+      if (plan != null) await setPortions(-1, 100);
+      return 0;
+    }
+    final locked = <String, int>{};
+    final excluded = <String, List<int>>{};
+    final portions = <String, int>{};
+    for (final i in (plan['items'] as List).cast<Map>()) {
+      portions[_key(i)] = i['portions_pct'] as int;
+      affected.contains(i['id'])
+          ? excluded[_key(i)] = [i['recipe_id'] as int]
+          : locked[_key(i)] = i['recipe_id'] as int;
+    }
+    await _run(
+      mode: plan['optimization_mode'] as String?,
+      locked: locked,
+      excluded: excluded,
+      portions: portions,
+      newPlan: false,
+    );
+    return affected.length;
   }
 
   Future<Json> setPortions(int itemId, int portionsPct) {
@@ -1163,3 +1222,17 @@ class SyncNotifier extends Notifier<Json> {
 }
 
 final syncProvider = NotifierProvider<SyncNotifier, Json>(SyncNotifier.new);
+
+/// Ingredient ids excluded by any household member.
+Set<int> excludedIngredientIds(Catalog cat, Json profile) => {
+  for (final m in (profile['members'] as List).cast<Map>())
+    for (final c in (m['excluded_ingredients'] as List? ?? const []).cast<String>())
+      if (cat.ingredientsByCode[c] case final ing?) ing.id,
+};
+
+/// Meals of the current plan that need an excluded product (e.g. excluded later in the settings).
+final excludedMealsProvider = FutureProvider<List<int>>((ref) async {
+  ref.watch(planProvider);
+  ref.watch(sessionProvider);
+  return ref.read(planProvider.notifier).itemsWithExcluded();
+});
