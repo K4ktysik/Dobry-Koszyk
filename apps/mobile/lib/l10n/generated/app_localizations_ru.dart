@@ -1339,6 +1339,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pcHousehold => 'Бытовая химия и дом';
 
   @override
+  String get pcEatingOut => 'Еда вне дома';
+
+  @override
   String get pcBaby => 'Детское';
 
   @override
@@ -1406,6 +1409,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onlineFailed => 'Онлайн-поиск недоступен (интернет или сервер).';
+
+  @override
+  String get receiptStoreOther => 'Другой магазин / заведение…';
+
+  @override
+  String get receiptStoreName => 'Название магазина или заведения';
 
   @override
   String myPricesTitle(String count) {

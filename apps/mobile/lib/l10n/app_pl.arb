@@ -716,6 +716,7 @@
   "pcFruit": "Owoce",
   "pcVegetables": "Warzywa",
   "pcHousehold": "Chemia i dom",
+  "pcEatingOut": "Jedzenie na mieście",
   "pcBaby": "Dla dzieci",
   "pcOther": "Inne",
   "productPick": "Wybierz produkt",
@@ -745,6 +746,8 @@
   "onlineSearchHelp": "Open Food Facts: marki, gramatura, tłuszcz. Wymaga internetu i serwera.",
   "onlineNone": "Nic nie znaleziono online.",
   "onlineFailed": "Wyszukiwanie online niedostępne (internet lub serwer).",
+  "receiptStoreOther": "Inny sklep / lokal…",
+  "receiptStoreName": "Nazwa sklepu lub lokalu",
   "myPricesTitle": "Moje ceny ({count})",
   "@myPricesTitle": {
     "placeholders": {

@@ -1337,6 +1337,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pcHousehold => 'Household';
 
   @override
+  String get pcEatingOut => 'Eating out';
+
+  @override
   String get pcBaby => 'Baby';
 
   @override
@@ -1404,6 +1407,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineFailed => 'Online search unavailable (internet or server).';
+
+  @override
+  String get receiptStoreOther => 'Other shop / place…';
+
+  @override
+  String get receiptStoreName => 'Shop or place name';
 
   @override
   String myPricesTitle(String count) {

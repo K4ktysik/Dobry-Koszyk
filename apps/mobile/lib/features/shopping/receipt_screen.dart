@@ -43,6 +43,8 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   ParsedReceipt? receipt;
   List<_Row> rows = [];
   String? store;
+  final otherStore = TextEditingController();
+  static const _other = '__other';
   DateTime date = DateTime.now();
 
   Future<void> _scan(ReceiptImageSource source) async {
@@ -80,7 +82,9 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
             matchReceiptProduct(cat, generic, mine, l.name, lang, learned: learned, learnedProducts: learnedProducts),
           ),
       ];
-      store = r.storeCode ?? (myStores.isNotEmpty ? myStores.first : null);
+      final merchant = r.storeCode == null ? detectMerchantName(raw) : null;
+      otherStore.text = merchant ?? '';
+      store = r.storeCode ?? (merchant != null ? _other : (myStores.isNotEmpty ? myStores.first : null));
       final d = r.date;
       date = d != null && !d.isAfter(DateTime.now()) ? d : DateTime.now();
     });
@@ -92,7 +96,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
           cat,
           row.line,
           row.product!.asIngredient(cat),
-          storeId: store == null ? null : cat.storesByCode[store]?.id,
+          storeId: store == null || store == _other ? null : cat.storesByCode[store]?.id,
           packageMilliOverride: row.packageOverride,
           defaultPackageMilli: row.product!.kind == 'ingredient' ? null : row.product!.packageMilli,
         );
@@ -118,7 +122,12 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     try {
       final n = await ref
           .read(myPricesProvider.notifier)
-          .addFromReceipt(items, storeCode: store!, observedAt: DateTime.utc(date.year, date.month, date.day, 12));
+          .addFromReceipt(
+            items,
+            storeCode: store == _other ? null : store,
+            storeName: store == _other ? otherStore.text : null,
+            observedAt: DateTime.utc(date.year, date.month, date.day, 12),
+          );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.receiptSaved('$n'))));
       Navigator.of(context).maybePop();
@@ -130,7 +139,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final cat = ref.watch(catalogProvider).value;
+    final cat = ref.watch(userCatalogProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(t.receiptTitle)),
       body: cat == null
@@ -222,7 +231,11 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
                       key: const Key('receipt-store'),
                       initialValue: store,
                       decoration: InputDecoration(labelText: store == null ? t.receiptStoreUnknown : t.storeLabel),
-                      items: [for (final s in stores) DropdownMenuItem(value: s.code, child: Text(s.name))],
+                      isExpanded: true,
+                      items: [
+                        for (final s in stores) DropdownMenuItem(value: s.code, child: Text(s.name)),
+                        DropdownMenuItem(value: _other, child: Text(t.receiptStoreOther)),
+                      ],
                       onChanged: (v) => setState(() => store = v),
                     ),
                   ),
@@ -246,6 +259,13 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
                   ),
                 ],
               ),
+              if (store == _other)
+                TextField(
+                  key: const Key('receipt-store-name'),
+                  controller: otherStore,
+                  decoration: InputDecoration(labelText: t.receiptStoreName),
+                  onChanged: (_) => setState(() {}),
+                ),
               const SizedBox(height: 12),
               if (r.totalGrosze != null)
                 InfoBanner(
@@ -272,7 +292,9 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
               label: t.receiptSave('$selected'),
               icon: Icons.save_outlined,
               loading: busy,
-              onPressed: selected == 0 || store == null || busy ? null : () => _save(cat),
+              onPressed: selected == 0 || store == null || (store == _other && otherStore.text.trim().isEmpty) || busy
+                  ? null
+                  : () => _save(cat),
             ),
           ),
         ),

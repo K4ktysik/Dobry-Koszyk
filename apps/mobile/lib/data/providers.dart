@@ -730,14 +730,28 @@ class MyPricesNotifier extends Notifier<List<Json>> {
 
   /// Prices read from a receipt (already reviewed by the user). `observedAt` is the receipt date, so old receipts
   /// expire sooner. Confirmed receipt names are remembered for the next receipt.
+  ///
+  /// A shop or place that is not a known chain ([storeName]) becomes an own store; it joins "my stores" (planner)
+  /// unless the receipt is only eating out (coffee, kebab…).
   Future<int> addFromReceipt(
     List<ReceiptPriceInput> items, {
-    required String storeCode,
+    String? storeCode,
+    String? storeName,
     required DateTime observedAt,
   }) async {
-    final cat = await ref.read(catalogProvider.future);
-    final store = cat.storesByCode[storeCode];
+    final cat = withUserData(await ref.read(catalogProvider.future), state, ref.read(customStoresProvider));
+    var store = storeCode == null ? null : cat.storesByCode[storeCode];
+    if (store == null && (storeName ?? '').trim().isNotEmpty) {
+      final custom = await ref.read(customStoresProvider.notifier).add(storeName!);
+      store = Store(custom);
+      if (items.any((i) => i.product.category != 'eating_out')) {
+        final profile = await ref.read(sessionProvider.future);
+        final mine = ((profile['stores'] as List?) ?? const []).cast<String>();
+        if (!mine.contains(store.code)) await ref.read(sessionProvider.notifier).putStores([...mine, store.code]);
+      }
+    }
     if (store == null) throw ApiException('invalid_price', 'Unknown store');
+    storeCode = store.code;
     final local = ref.read(storeProvider);
     final added = <Json>[];
     final learned = Map<String, int>.from(ref.read(receiptNamesProvider));
@@ -752,6 +766,7 @@ class MyPricesNotifier extends Notifier<List<Json>> {
         'product_title': it.product.title,
         'store_id': store.id,
         'store_code': storeCode,
+        if (isCustomStore(storeCode)) 'store_name': store.name,
         'product_name': it.receiptName,
         'unit': ing?.unit ?? it.product.unit,
         'package_milli': it.packageMilli,

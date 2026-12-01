@@ -2565,6 +2565,12 @@ abstract class AppLocalizations {
   /// **'Chemia i dom'**
   String get pcHousehold;
 
+  /// No description provided for @pcEatingOut.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jedzenie na mieście'**
+  String get pcEatingOut;
+
   /// No description provided for @pcBaby.
   ///
   /// In pl, this message translates to:
@@ -2696,6 +2702,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Wyszukiwanie online niedostępne (internet lub serwer).'**
   String get onlineFailed;
+
+  /// No description provided for @receiptStoreOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Inny sklep / lokal…'**
+  String get receiptStoreOther;
+
+  /// No description provided for @receiptStoreName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa sklepu lub lokalu'**
+  String get receiptStoreName;
 
   /// No description provided for @myPricesTitle.
   ///

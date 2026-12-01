@@ -184,8 +184,10 @@ void main() {
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
     await tester.runAsync(() => container.read(catalogProvider.future));
+    await tester.runAsync(() => container.read(userCatalogProvider.future));
+    await tester.runAsync(() => container.read(genericProductsProvider.future));
     container.read(routerProvider).push('/receipt');
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.textContaining('Android and iOS'), findsOneWidget); // no camera OCR in tests/web → paste
     await tester.enterText(find.byKey(const Key('receipt-text')), receiptSample);
     await tester.ensureVisible(find.text('Recognise'));
@@ -358,6 +360,41 @@ void main() {
     );
   });
 
+  testWidgets('receipt from a place that is not a chain: name from the header, not added to planner stores', (
+    tester,
+  ) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    await tester.runAsync(() => container.read(catalogProvider.future));
+    await tester.runAsync(() => container.read(userCatalogProvider.future));
+    await tester.runAsync(() => container.read(genericProductsProvider.future));
+    container.read(routerProvider).push('/receipt');
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('receipt-text')), kebabReceipt);
+    await tester.ensureVisible(find.text('Recognise'));
+    await tester.tap(find.text('Recognise'));
+    await settle(tester);
+    expect(find.widgetWithText(TextField, 'ASTANA Kebab'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('receipt-save')));
+    await settle(tester);
+    await tester.tap(find.text('Not now'));
+    for (var i = 0; i < 40 && container.read(myPricesProvider).isEmpty; i++) {
+      await settle(tester, rounds: 1);
+    }
+    final store = container.read(customStoresProvider).single;
+    expect(store['name'], 'ASTANA Kebab');
+    expect(container.read(myPricesProvider).map((p) => (p['product_ref'], p['price'], p['store_code'])), [
+      ('g:kebab', 2600, store['code']),
+      ('g:oplata_opakowanie', 200, store['code']),
+    ]);
+    // eating out only: the kebab place does not become a planner store
+    expect(
+      (await tester.runAsync(() => container.read(sessionProvider.future)))!['stores'],
+      isNot(contains(store['code'])),
+    );
+  });
+
   test('all three locales load', () async {
     for (final l in AppLocalizations.supportedLocales) {
       final t = await AppLocalizations.delegate.load(l);
@@ -381,4 +418,17 @@ Masło Ekstra 200g        C     1 x7,99     7,99C
 Jaja z wolnego wybiegu M 10szt C 1 x12,99 12,99C
 Torba papierowa          A     1 x0,99     0,99A
 SUMA PLN                                  31,95
+''';
+
+const kebabReceipt = '''
+ASTANA Kebab
+ABA ASTANA SP. Z O.O.
+ul. Marszałkowska 6
+NIP: 9522261738
+PARAGON FISKALNY
+a. Średnia Tortilla.  1 * 26,00 = 26,00 E
+Opakowanie.  1 * 2,00 = 2,00 E
+PODSUMA  28,00
+SUMA PLN  28,00
+01.04.2025 17:07
 ''';

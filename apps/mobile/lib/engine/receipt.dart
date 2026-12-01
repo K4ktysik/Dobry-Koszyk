@@ -144,14 +144,22 @@ final _discount = RegExp('$_price$_ptu\\s*\$');
 final _discountWords = RegExp(
   r'\b(rabat\w*|opust\w*|upust\w*|obnizk\w*|promocj\w*|znizk\w*|kupon\w*|lidl plus|taniej)\b',
 );
-final _stopWords = RegExp(r'^(sprzedaz opodatk|suma|ptu|razem|do zaplaty|kwota|zaplacono|karta|gotowka|reszta)');
+final _stopWords = RegExp(
+  r'^(sprzedaz opodatk|sprzed\.? ?opod|sprzed\.|suma|podsuma|ptu|razem|do zaplaty|kwota|zaplacono|karta|gotowka|reszta|'
+  r'podatek|sp\.? ?zw|rozliczenie|platnosc|wplacono)',
+);
 final _skipWords = RegExp(r'\b(nip|paragon fiskalny|nr wydr|kasjer|kasa|niefiskalny|kaucja|opakowanie zwrotne)\b');
 
 /// Typical OCR slips on receipts: "1szt" read as "iszt"/"lszt"/"|szt"; "x" read as "×".
 String _fixOcr(String line) => line.replaceAllMapped(RegExp(r'(^|\s)[iIl|!]\s*(szt|SZT)'), (m) => '${m[1]}1${m[2]}');
 
 /// Carrefour (and some other printers) put the PTU group before the name: "C_PIELMIENI JANO 45".
-String _cleanName(String name) => name.trim().replaceFirst(RegExp(r'^[A-G]_\s*'), '').trim();
+/// Others print it as a lone letter ("A Kubek SUP") or number lines ("a. Średnia Tortilla.").
+String _cleanName(String name) => name
+    .trim()
+    .replaceFirst(RegExp(r'^[A-Ga-g](?:_|\.\s+|\s+)(?=\S{2})'), '')
+    .replaceFirst(RegExp(r'[.\s]+$'), '')
+    .trim();
 
 ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
   final rawLines = text
@@ -310,13 +318,12 @@ IngredientMatch? matchReceiptName(Catalog cat, String name, {Map<String, int> le
   IngredientMatch? best;
   for (final ing in cat.ingredients.values) {
     for (final alias in ing.normalized) {
+      var score = _aliasScore(rt, alias);
+      if (score == 0) continue;
       final at = _tokens(alias);
-      if (at.isEmpty || !at.every((a) => rt.any((r) => _tokMatch(r, a)))) continue;
-      var score = at.fold<int>(0, (s, a) => s + a.length);
       final leading = _tokMatch(rt.first, at.first);
-      if (leading) score += 5;
       // Prefer ingredients sold in the unit printed on the receipt (canned tomatoes in g vs fresh per piece).
-      if (size != null && size.$1 == ing.unit) score += 3;
+      if (size != null && size.$1 == ing.unit) score += 30;
       if (best == null || score > best.score) best = IngredientMatch(ing, score, confident: leading);
     }
   }
@@ -424,10 +431,25 @@ class ProductMatch {
   final bool learned;
 }
 
+/// Score of an alias against the receipt words: every alias word must be found. Counts the letters that actually
+/// match (an abbreviation "HERB" matches "herbata" and "herbatniki" equally) minus a small penalty for the
+/// letters the receipt did not show, so the closest word wins; +50 when the receipt starts with the alias.
 int _aliasScore(List<String> rt, String alias) {
   final at = _tokens(alias);
-  if (at.isEmpty || !at.every((a) => rt.any((r) => _tokMatch(r, a)))) return 0;
-  return at.fold<int>(0, (s, a) => s + a.length) + (_tokMatch(rt.first, at.first) ? 5 : 0);
+  if (at.isEmpty) return 0;
+  var score = 0;
+  for (final a in at) {
+    var best = -1;
+    for (final r in rt) {
+      if (!_tokMatch(r, a)) continue;
+      final common = r.length < a.length ? r.length : a.length;
+      final s = common * 10 - (a.length - r.length).abs();
+      if (s > best) best = s;
+    }
+    if (best < 0) return 0;
+    score += best;
+  }
+  return score + (_tokMatch(rt.first, at.first) ? 50 : 0);
 }
 
 /// Remembered names first; then the best of ingredient / generic / own product matches. On a tie the recipe
@@ -485,3 +507,24 @@ ProductMatch? matchReceiptProduct(
 
 /// Search text suggested for a receipt name: its significant words ("C_PARÓWKI BERLINKI 250G" → "parowki berlinki").
 String receiptSearchText(String name) => _tokens(name).take(3).join(' ');
+
+/// Seller name from the receipt header, for shops that are not a known chain ("ABA ASTANA SP. Z O.O." →
+/// "ABA ASTANA"). The first lines with letters that are not an address, tax id or document number.
+String? detectMerchantName(String text) {
+  final lines = text.split(RegExp(r'\r?\n')).map((l) => l.trim()).where((l) => l.isNotEmpty).take(8);
+  for (final l in lines) {
+    final n = normalizeText(l);
+    if (n.contains('paragon')) break;
+    if (RegExp(r'\b(nip|bdo|tel|ul|al|pl|nr)\b|\d{2}-\d{3}|^\d').hasMatch(n)) continue;
+    if (!RegExp(r'\p{L}{3}', unicode: true).hasMatch(l)) continue;
+    final name = l
+        .replaceAll(
+          RegExp(r'\b(sp\.?\s*z\s*o\.?\s*o\.?|sp\.?\s*k\.?|s\.?\s*a\.?|sp\.?\s*j\.?)\s*$', caseSensitive: false),
+          '',
+        )
+        .replaceAll(RegExp(r'[#*]+'), '')
+        .trim();
+    if (name.length >= 3) return name;
+  }
+  return null;
+}

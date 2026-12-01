@@ -81,7 +81,7 @@ class Labels {
 
   static const productCategories = [
     'dairy', 'meat', 'fish', 'bakery', 'frozen', 'ready_meals', 'drinks', 'alcohol', 'sweets', 'snacks', 'cereals',
-    'canned', 'condiments', 'spices', 'fruit', 'vegetables', 'household', 'baby', 'other', //
+    'canned', 'condiments', 'spices', 'fruit', 'vegetables', 'eating_out', 'household', 'baby', 'other', //
   ];
 
   /// Product / ingredient category (ingredient categories map onto the same labels).
@@ -102,6 +102,7 @@ class Labels {
     'spices' || 'herbs' => t.pcSpices,
     'fruit' => t.pcFruit,
     'vegetables' => t.pcVegetables,
+    'eating_out' => t.pcEatingOut,
     'household' => t.pcHousehold,
     'baby' => t.pcBaby,
     _ => t.pcOther,

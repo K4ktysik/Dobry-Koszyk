@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.10.1] — 2026-12-01 — real receipts
+### Added
+- Receipts from shops/places that are not a known chain: "Other shop / place…" with the name taken from the receipt
+  header (e.g. "ASTANA Kebab", "Green Caffe Nero"); saved as an own store. It joins the planner stores only when
+  the receipt has groceries (not only eating out).
+- "Eating out" products (kebab/tortilla, coffee to go, meal, packaging/cup fee) and pet items (cat food, litter),
+  more aliases (Sheba, Ptasie Mleczko, Heinz beans, luncheon meat).
+### Fixed
+- Receipt parser: "Sprzed. opod. PTU …", "PODSUMA", "Sp.zw.", "Podatek PTU", payment lines no longer risk being read
+  as items; PTU letter before the name ("A Kubek"), numbered lines ("a. Średnia Tortilla.") cleaned.
+- Abbreviation matching counts the letters that actually match ("HERB." → tea, not "herbatniki").
+- Tests with the text of four real receipts (Carrefour Market/Express, a kebab place, Caffe Nero).
+
 ## [0.10.0] — 2026-12-01 — products, brands, receipts
 ### Added
 - 190 generic grocery products beyond recipe ingredients (pelmeni, parówki, cola, sweets, drinks, household…),

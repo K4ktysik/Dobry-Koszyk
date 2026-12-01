@@ -123,7 +123,7 @@ wino|alcohol|ml|750|Wino|Wine|Вино|wino;вино|
 wodka|alcohol|ml|500|Wódka|Vodka|Водка|wodka;водка|
 czekolada|sweets|g|100|Czekolada|Chocolate|Шоколад|czekolada;milka;wedel;wawel;шоколад|
 baton|sweets|g|50|Baton|Chocolate bar|Шоколадный батончик|baton;snickers;mars;twix;prince polo;батончик|
-cukierki|sweets|g|200|Cukierki|Sweets / candies|Конфеты|cukierki;krowki;michalki;конфеты|
+cukierki|sweets|g|200|Cukierki|Sweets / candies|Конфеты|cukierki;krowki;michalki;ptasie mleczko;merci;raffaello;конфеты;птичье молоко|
 zelki|sweets|g|200|Żelki|Jelly sweets|Мармелад|zelki;haribo;мармелад|
 ciastka|sweets|g|200|Ciastka / herbatniki|Biscuits / cookies|Печенье|ciastka;herbatniki;petitki;delicje;oreo;печенье|
 wafelki|sweets|g|150|Wafelki|Wafers|Вафли|wafelki;wafle;knoppers;вафли|
@@ -149,11 +149,11 @@ kostka_rosolowa|condiments|g|60|Kostki rosołowe / bulion|Stock cubes|Бульо
 przyprawa_uniwersalna|spices|g|200|Przyprawa uniwersalna (Vegeta)|All-purpose seasoning|Универсальная приправа|vegeta;kucharek;przyprawa;приправа|
 ziele_angielskie|spices|g|15|Ziele angielskie / liść laurowy|Allspice / bay leaf|Душистый перец / лавровый лист|ziele angielskie;lisc laurowy;лавровый лист|
 czosnek_granulowany|spices|g|20|Czosnek granulowany|Garlic granules|Сушёный чеснок|czosnek granulowany|
-fasolka_konserwowa|canned|g|400|Fasolka po bretońsku|Baked beans|Фасоль в томате|fasolka po bretonsku;baked beans|
+fasolka_konserwowa|canned|g|415|Fasolka po bretońsku / w sosie|Baked beans|Фасоль в томате|fasolka po bretonsku;baked beans;fasola heinz;fasolka w sosie pomidorowym|
 groszek_konserwowy|canned|g|400|Groszek konserwowy|Canned peas|Консервированный горошек|groszek konserwowy;горошек|frozen_peas
 ogorki_konserwowe|canned|g|900|Ogórki konserwowe|Pickled gherkins|Маринованные огурцы|ogorki konserwowe;корнишоны|pickled_cucumbers
 koncentrat|canned|g|200|Koncentrat pomidorowy|Tomato paste|Томатная паста|koncentrat;томатная паста|tomato_paste
-mielonka|canned|g|300|Konserwa mięsna / mielonka|Canned meat|Мясные консервы|mielonka;konserwa;tuszonka;тушёнка|
+mielonka|canned|g|300|Konserwa mięsna / mielonka|Canned meat|Мясные консервы|mielonka;konserwa;tuszonka;luncheon meat;szynka konserwowa w puszce;тушёнка|
 pomidory_suszone|canned|g|280|Pomidory suszone|Sun-dried tomatoes|Вяленые томаты|pomidory suszone|
 gotowe_danie|ready_meals|g|400|Danie gotowe (słoik / tacka)|Ready meal|Готовое блюдо|danie gotowe;flaki;golabki;bigos;gulasz;готовое блюдо|
 zupa_instant|ready_meals|g|60|Zupa w proszku / kubek|Instant soup|Суп быстрого приготовления|zupa;goracy kubek;zupa w proszku|
@@ -187,7 +187,7 @@ mleko_skondensowane|dairy|g|500|Mleko skondensowane|Condensed milk|Сгущён�
 twarog_tlusty|dairy|g|250|Twaróg tłusty|Full-fat curd cheese|Творог жирный|twarog tlusty;творог|twarog
 twarog_chudy|dairy|g|250|Twaróg chudy|Low-fat curd cheese|Творог обезжиренный|twarog chudy|twarog
 smietana_kwasna|dairy|g|200|Śmietana 30% kwaśna|Sour cream 30%|Сметана 30%|smietana 30|sour_cream
-karma_kot|household|g|400|Karma dla kota|Cat food|Корм для кошек|karma kot;whiskas;felix;корм для кошек|
+karma_kot|household|g|400|Karma dla kota|Cat food|Корм для кошек|karma kot;karma mk;karma dla kota;whiskas;felix;sheba;kitekat;корм для кошек|
 karma_pies|household|g|1000|Karma dla psa|Dog food|Корм для собак|karma pies;pedigree;корм для собак|
 papier_toaletowy|household|pcs|8|Papier toaletowy|Toilet paper|Туалетная бумага|papier toaletowy;туалетная бумага|
 reczniki_papierowe|household|pcs|2|Ręczniki papierowe|Paper towels|Бумажные полотенца|reczniki papierowe;бумажные полотенца|
@@ -200,6 +200,14 @@ torba|household|pcs|1|Torba na zakupy|Shopping bag|Пакет|torba;torba papier
 mydlo|household|ml|500|Mydło / żel pod prysznic|Soap / shower gel|Мыло / гель для душа|mydlo;zel pod prysznic;мыло;гель для душа|
 szampon|household|ml|400|Szampon|Shampoo|Шампунь|szampon;шампунь|
 pasta_zeby|household|ml|75|Pasta do zębów|Toothpaste|Зубная паста|pasta do zebow;зубная паста|
+zwirek|household|g|3800|Żwirek dla kota|Cat litter|Наполнитель для кошачьего туалета|zwirek;zwir silikonowy;zwirek silikonowy;zwir dla kota;наполнитель|
+karma_mokra|household|g|85|Karma mokra (saszetka)|Wet pet food (pouch)|Влажный корм (пауч)|saszetka;karma mokra;karma w saszetce|
+kebab|eating_out|pcs|1|Kebab / tortilla na wynos|Kebab / wrap (takeaway)|Кебаб / шаурма|kebab;srednia tortilla;duza tortilla;mala tortilla;kebab w tortilli;kebab w bulce;doner;шаурма;кебаб|
+pizza_lokal|eating_out|pcs|1|Pizza w lokalu|Pizza (restaurant)|Пицца в заведении|pizza srednia;pizza duza;pizza mala|
+burger|eating_out|pcs|1|Burger / zestaw|Burger / meal deal|Бургер / комбо|burger;cheeseburger;zestaw;frytki male;frytki duze;бургер|
+kawa_wynos|eating_out|pcs|1|Kawa na wynos|Coffee to go|Кофе с собой|cappuccino;latte;americano;espresso;flat white;kawa duza;kawa mala;капучино;латте;кофе с собой|
+obiad_lokal|eating_out|pcs|1|Obiad / danie w lokalu|Meal at a restaurant|Обед в заведении|obiad;zestaw obiadowy;danie dnia;zupa dnia;обед|
+oplata_opakowanie|eating_out|pcs|1|Opakowanie / kubek (opłata)|Packaging / cup fee|Упаковка / стакан (сбор)|opakowanie;kubek sup;kubek;oplata za opakowanie;pojemnik|
 pieluchy|baby|pcs|50|Pieluchy|Nappies|Подгузники|pieluchy;pampers;dada;подгузники|
 kaszka_dziecieca|baby|g|200|Kaszka dla dzieci|Baby cereal|Детская каша|kaszka;bobovita;детская каша|
 sloik_dzieciecy|baby|g|190|Słoiczek dla dzieci|Baby food jar|Детское пюре|sloiczek;gerber;hipp;детское пюре|
