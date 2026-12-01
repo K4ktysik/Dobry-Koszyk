@@ -31,9 +31,8 @@ foreign resources return 404.
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| POST | `/api/v1/observations` | none (anonymous install id) | `{device_id, items:[{ingredient_code, store_code? \| store_name?, store_osm_id?, package_milli, price_grosze, regular_price_grosze?, discounted, loyalty_card, observed_at, source}]}` → per item `accepted` / `review` (implausible, unknown chain) / `rejected` (reason). Max 100 items per call, 300 per device per day. Sent by the app only with the user's consent. |
-| POST | `/api/v1/observations/delete` | none | `{device_id}` → deletes everything this install shared (consent withdrawal). |
-| GET | `/api/v1/stores/nearby?lat&lon&radius_m` | none | Grocery stores from OpenStreetMap; coordinates rounded to 2 decimals before querying Overpass, never stored; returns `store_code` for known chains and coordinates so the app sorts by exact distance locally. 503 when the map service is unreachable. |
+| POST | `/api/v1/observations` | none (anonymous install id) | `{device_id, items:[{ingredient_code, store_code? \| store_name?, store_osm_id?, package_milli, price_grosze, regular_price_grosze?, discounted, loyalty_card, observed_at, source}]}` → per item `accepted` / `review` (implausible, unknown chain) / `rejected` (reason). Max 100 items and 64 KB per call; per IP 10 calls/min and 1000 items/day; 300 items per device per day; plus the global limit. Sent by the app only with the user's consent. **Add-only:** there is no public endpoint to delete or change anything. |
+| GET | `/api/v1/stores/nearby?lat&lon&radius_m` | none | Grocery stores from OpenStreetMap (30 searches per IP per hour); coordinates rounded to 2 decimals before querying Overpass, never stored; returns `store_code` for known chains and coordinates so the app sorts by exact distance locally. 503 when the map service is unreachable. |
 | GET | `/api/v1/admin/observations?status=review` | admin | Moderation queue. |
 | PATCH | `/api/v1/admin/observations/{id}` | admin | `{status: accepted \| rejected}` (audited). |
 | POST | `/api/v1/admin/crowd/aggregate` | admin | Publish crowd prices now (the worker does it every `DK_CROWD_REFRESH_MINUTES`). |

@@ -1210,7 +1210,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareHelp =>
-      'На сервер отправляются только продукт, магазин, цена и дата — без аккаунта, имени и местоположения. Цены, подтверждённые несколькими людьми, получат все пользователи.';
+      'На сервер отправляются только продукт, магазин, цена и дата — без аккаунта, имени и местоположения, поэтому цены нельзя связать с вами. Цены, подтверждённые несколькими людьми, получат все пользователи. Выключение останавливает дальнейшую отправку.';
 
   @override
   String get shareAskTitle => 'Помочь другим с ценами?';
@@ -1224,14 +1224,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareNo => 'Не сейчас';
-
-  @override
-  String get shareDelete => 'Удалить с сервера отправленные мной цены';
-
-  @override
-  String shareDeleted(String count) {
-    return 'Удалено с сервера: $count';
-  }
 
   @override
   String sharePending(String count) {

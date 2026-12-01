@@ -1,7 +1,8 @@
 """Crowd prices: prices users paid, shared with explicit consent, aggregated into offers for everyone.
 
 Privacy: no account, no location, no free text besides an optional store name. Devices are identified only by a
-salted hash of a random install id (users can delete everything they shared with that id).
+salted hash of a random install id, so shared prices cannot be linked to a person. Users can only add prices;
+nothing is deleted or changed through the public API (moderation is admin-only).
 
 Honesty rules:
 * Implausible prices (outside 0.33×–3× of the reference unit price) go to moderation, never straight to users.
@@ -20,7 +21,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core import clock
@@ -122,11 +123,6 @@ def record_observations(db: Session, device_id: str, items: list[ObservationIn])
         "review": sum(r["status"] == "review" for r in results),
         "rejected": sum(r["status"] == "rejected" for r in results),
     }
-
-
-def delete_device_observations(db: Session, device_id: str) -> int:
-    res = db.execute(delete(PriceObservation).where(PriceObservation.device_hash == device_hash(device_id)))
-    return res.rowcount or 0
 
 
 def _effective_price(price: int, regular: int | None, discounted: bool) -> int | None:

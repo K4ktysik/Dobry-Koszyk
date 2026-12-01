@@ -1213,7 +1213,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get shareHelp =>
-      'Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników.';
+      'Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji, więc cen nie da się powiązać z Tobą. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników. Wyłączenie zatrzymuje dalsze wysyłanie.';
 
   @override
   String get shareAskTitle => 'Pomóc innym z cenami?';
@@ -1227,14 +1227,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get shareNo => 'Nie teraz';
-
-  @override
-  String get shareDelete => 'Usuń z serwera ceny, które wysłałem';
-
-  @override
-  String shareDeleted(String count) {
-    return 'Usunięto z serwera: $count';
-  }
 
   @override
   String sharePending(String count) {

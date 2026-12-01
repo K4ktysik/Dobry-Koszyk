@@ -5,6 +5,7 @@
 ///   ids are renumbered (they are only device-local).
 /// * `receipt_names`: union; on conflict the more recently changed side wins.
 /// * `counters`: maximum of each counter (ids created after a restore never collide).
+/// * `custom_stores`: union (ids are derived from the store name, so the same store has the same id everywhere).
 /// * everything else (profile, plan, shopping list, pantry, favourites, ratings, history): the side changed last wins.
 /// Per-device documents (sharing consent + install id, outbox, sync state, caches) are never synced.
 library;
@@ -22,6 +23,7 @@ const syncedKeys = [
   'plan_history',
   'my_prices',
   'receipt_names',
+  'custom_stores',
   'counters',
 ];
 
@@ -63,6 +65,7 @@ MergeResult mergeSnapshots(Json local, Json? remote, DateTime now, {bool restore
         'my_prices' => _mergeMyPrices(le['data'] as Map, re['data'] as Map),
         'receipt_names' => _mergeMaps(le['data'] as Map, re['data'] as Map, localWins: identical(newer, le)),
         'counters' => _maxCounters(le['data'] as Map, re['data'] as Map),
+        'custom_stores' => _unionById(le['data'] as Map, re['data'] as Map),
         _ => newer['data'] as Json,
       };
       entry = {'mtime': newer['mtime'], 'data': data};
@@ -112,6 +115,14 @@ Json _mergeMaps(Map a, Map b, {required bool localWins}) {
   return {
     'map': localWins ? {...bm, ...am} : {...am, ...bm},
   };
+}
+
+Json _unionById(Map a, Map b) {
+  final byId = <Object?, Map>{};
+  for (final s in [...(a['items'] as List? ?? []), ...(b['items'] as List? ?? [])].cast<Map>()) {
+    byId.putIfAbsent(s['id'], () => s);
+  }
+  return {'items': byId.values.toList()};
 }
 
 Json _maxCounters(Map a, Map b) => {

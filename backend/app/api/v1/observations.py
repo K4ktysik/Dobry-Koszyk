@@ -1,16 +1,22 @@
-"""Crowd prices from the app (sent only with the user's consent) and "stores near me"."""
+"""Crowd prices from the app (sent only with the user's consent) and "stores near me".
+
+Users can only ADD prices (and download the published prices via /catalog/prices). Nothing can be deleted or
+changed through the public API; moderation is admin-only. Flood protection: body size cap, per-IP request and
+daily item limits, per-device daily cap, max 100 items per request, plus the global per-minute limit."""
 
 from datetime import datetime
 
 import httpx
-from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, Query, Request
+from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import AppError
-from app.services.crowd import ObservationIn, delete_device_observations, record_observations
+from app.core.ratelimit import WindowCounter, client_ip
+from app.services.crowd import ObservationIn, record_observations
 from app.services.nearby import ATTRIBUTION, nearby_stores
 
 router = APIRouter(tags=["crowd prices"])
@@ -35,30 +41,64 @@ class ObservationBatch(BaseModel):
     items: list[ObservationItem] = Field(min_length=1, max_length=100)
 
 
-class DeviceBody(BaseModel):
-    device_id: str = Field(min_length=16, max_length=64)
+_limits = WindowCounter(get_settings().redis_url)
+
+
+def _too_many(message: str) -> AppError:
+    return AppError(message, code="rate_limited", status_code=429)
+
+
+async def _read_limited(request: Request, limit: int) -> bytes:
+    """Reads the body but stops at `limit` bytes (a huge or endless upload never fills memory)."""
+    if int(request.headers.get("content-length") or 0) > limit:
+        raise AppError("Request too large", code="payload_too_large", status_code=413)
+    body = bytearray()
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > limit:
+            raise AppError("Request too large", code="payload_too_large", status_code=413)
+    return bytes(body)
 
 
 @router.post("/observations")
-def submit(body: ObservationBatch, db: Session = Depends(get_db)):
+async def submit(request: Request, db: Session = Depends(get_db)):
     """Anonymous price observations. Plausible prices from known chains are accepted; the rest goes to review."""
-    res = record_observations(db, body.device_id, [ObservationIn(**i.model_dump()) for i in body.items])
-    db.commit()
-    return res
+    s = get_settings()
+    ip = client_ip(request)
+    if _limits.add(f"obs-req:{ip}", 60) > s.crowd_ip_requests_per_minute:
+        raise _too_many("Too many submissions, try again in a minute")
+    raw = await _read_limited(request, s.crowd_max_body_bytes)
+    try:
+        body = ObservationBatch.model_validate_json(raw)
+    except ValidationError as e:
+        raise AppError(
+            "Invalid request",
+            code="validation_error",
+            status_code=422,
+            details=e.errors(include_url=False, include_context=False, include_input=False)[:5],
+        ) from e
+    if _limits.add(f"obs-items:{ip}", 86400, len(body.items)) > s.crowd_ip_items_per_day:
+        raise _too_many("Daily limit for this network reached")
+    items = [ObservationIn(**i.model_dump()) for i in body.items]
 
+    def save() -> dict:
+        res = record_observations(db, body.device_id, items)
+        db.commit()
+        return res
 
-@router.post("/observations/delete")
-def delete_mine(body: DeviceBody, db: Session = Depends(get_db)):
-    """Withdraw consent: delete everything this install has shared."""
-    n = delete_device_observations(db, body.device_id)
-    db.commit()
-    return {"deleted": n}
+    return await run_in_threadpool(save)  # DB work off the event loop
 
 
 @router.get("/stores/nearby")
 def stores_nearby(
-    lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180), radius_m: int = Query(1500, ge=100, le=5000)
+    request: Request,
+    lat: float = Query(ge=-90, le=90),
+    lon: float = Query(ge=-180, le=180),
+    radius_m: int = Query(1500, ge=100, le=5000),
 ):
+    # Each new ~1 km cell costs a request to the public Overpass API: cap per client so nobody can get us banned.
+    if _limits.add(f"nearby:{client_ip(request)}", 3600) > get_settings().nearby_per_hour:
+        raise _too_many("Too many map searches, try again later")
     if not get_settings().nearby_enabled:
         raise AppError("Nearby search is disabled on this server", code="nearby_disabled", status_code=503)
     try:

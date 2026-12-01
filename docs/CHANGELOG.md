@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.9.0] — 2026-12-01 — own stores, add-only price sharing
+### Added
+- Stores typed by hand (or picked on the map) become the user's own stores: added to "my stores", used by the
+  planner with the prices paid there and, for everything else, the lowest known price from any source (marked as an
+  estimate). Same store name → same store on every phone (synced via Google Drive).
+### Changed
+- Price sharing is add-only: there is no way to delete or change anything on the server through the app or the
+  public API (moderation stays admin-only). The "delete my shared prices" button and endpoint are removed.
+- Flood protection on POST /observations: 64 KB body cap read in a streaming way, 10 requests/min and 1000 items/day
+  per IP (device-id rotation does not help), 300 items/day per install, DB work off the event loop; "stores near me"
+  limited to 30 searches/hour per IP.
+### Fixed (security)
+- The global rate limiter keyed on any Authorization header, so random headers bypassed it; it now keys on the client
+  IP. The API trusts X-Forwarded-For only from the Docker host side (real client IPs behind a tunnel).
+
 ## [0.8.1] — 2026-12-01
 ### Added
 - Zero-setup backup: Android Auto Backup saves the app data to the phone's Google account and restores it on a new

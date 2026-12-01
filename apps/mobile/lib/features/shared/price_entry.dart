@@ -91,7 +91,7 @@ class _PriceEntryFieldsState extends ConsumerState<PriceEntryFields> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final cat = ref.watch(catalogProvider).value;
+    final cat = ref.watch(userCatalogProvider).value;
     final mine = ((ref.watch(sessionProvider).value?['stores'] as List?) ?? const []).cast<String>();
     final stores = [...?cat?.storesByCode.values]
       ..sort((a, b) {

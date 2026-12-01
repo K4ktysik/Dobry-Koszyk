@@ -219,7 +219,7 @@ final referenceProvider = FutureProvider<Json>((ref) async {
 });
 
 final storesProvider = FutureProvider<List<dynamic>>(
-  (ref) async => storesJson(await ref.watch(catalogProvider.future)),
+  (ref) async => storesJson(await ref.watch(userCatalogProvider.future)),
 );
 
 // ------------------------------------------------------------------ meal plan (computed on device)
@@ -343,7 +343,14 @@ class PlanNotifier extends AsyncNotifier<Json?> {
             },
       ];
       final res = await ref.read(apiProvider).post<Json>('/optimize', {
-        'profile': profile,
+        // the server does not know the user's own stores; the on-device plan still uses them
+        'profile': {
+          ...profile,
+          'stores': [
+            for (final c in (profile['stores'] as List).cast<String>())
+              if (!isCustomStore(c)) c,
+          ],
+        },
         'pantry': pantryByCode,
         'week_start': isoDate(ws),
         'mode': mode,
@@ -619,7 +626,7 @@ final ratingsProvider = NotifierProvider<RatingsNotifier, Map<String, dynamic>>(
 
 final recipeProvider = FutureProvider.family<Json, (int, int?)>((ref, args) async {
   ref.watch(settingsProvider);
-  final cat = withMyPrices(await ref.watch(catalogProvider.future), ref.watch(myPricesProvider));
+  final cat = await ref.watch(userCatalogProvider.future);
   final profile = await ref.watch(sessionProvider.future);
   return recipeDetail(
     cat,
@@ -762,8 +769,8 @@ class MyPricesNotifier extends Notifier<List<Json>> {
     return added.length;
   }
 
-  /// A price entered while adding a product (pantry). Known chains become "my prices" used by the planner; a store
-  /// typed by hand is only shared (with consent), because the planner needs a store from the catalog.
+  /// A price entered while adding a product (pantry). A store typed by hand (or picked on the map) becomes one of
+  /// the user's own stores: it is added to "my stores" and the planner uses it like any chain.
   Future<void> addManual({
     required int ingredientId,
     required int packageMilli,
@@ -775,19 +782,33 @@ class MyPricesNotifier extends Notifier<List<Json>> {
     bool discounted = false,
     bool loyaltyCard = false,
   }) async {
-    final cat = await ref.read(catalogProvider.future);
+    // (not effectiveCatalog: this notifier must not read itself)
+    final cat = withUserData(await ref.read(catalogProvider.future), state, ref.read(customStoresProvider));
     final ing = cat.ingredients[ingredientId];
-    final store = storeCode == null ? null : cat.storesByCode[storeCode];
+    var store = storeCode == null ? null : cat.storesByCode[storeCode];
     if (ing == null || priceGrosze <= 0 || packageMilli <= 0 || (store == null && (storeName ?? '').trim().isEmpty)) {
       throw ApiException('invalid_price', 'Missing price data');
+    }
+    Json? custom;
+    if (store == null) {
+      custom = await ref.read(customStoresProvider.notifier).add(storeName!, osmId: storeOsmId);
+    } else if (isCustomStore(store.code)) {
+      custom = ref.read(customStoresProvider).firstWhere((c) => c['code'] == store.code);
+    }
+    if (custom != null) {
+      final profile = await ref.read(sessionProvider.future);
+      final mine = ((profile['stores'] as List?) ?? const []).cast<String>();
+      if (!mine.contains(custom['code'])) {
+        await ref.read(sessionProvider.notifier).putStores([...mine, custom['code'] as String]);
+      }
     }
     final obs = <String, dynamic>{
       'id': ref.read(storeProvider).nextId('my_price'),
       'ingredient_id': ing.id,
-      'store_id': store?.id,
-      'store_code': store?.code,
-      'store_name': store == null ? storeName!.trim() : null,
-      'store_osm_id': storeOsmId,
+      'store_id': custom?['id'] ?? store!.id,
+      'store_code': custom?['code'] ?? store!.code,
+      'store_name': custom?['name'],
+      'store_osm_id': custom?['osm_id'] ?? storeOsmId,
       'product_name': ing.name('pl'),
       'unit': ing.unit,
       'package_milli': packageMilli,
@@ -800,10 +821,8 @@ class MyPricesNotifier extends Notifier<List<Json>> {
       'observed_at': ref.read(clockProvider)().toIso8601String(),
       'source': 'pantry',
     };
-    if (store != null) {
-      await _save([...state, obs]);
-      ref.invalidate(recipeProvider);
-    }
+    await _save([...state, obs]);
+    ref.invalidate(recipeProvider);
     await ref.read(outboxProvider.notifier).enqueueMyPrices([obs], source: 'pantry');
   }
 
@@ -840,12 +859,6 @@ class SharingNotifier extends Notifier<Json> {
       await ref.read(outboxProvider.notifier).clear();
     }
   }
-
-  /// Withdraw: delete everything this install has shared from the server. Returns the number deleted.
-  Future<int> deleteShared() async {
-    final res = await ref.read(apiProvider).post<Json>('/observations/delete', {'device_id': deviceId});
-    return (res['deleted'] as num?)?.toInt() ?? 0;
-  }
 }
 
 final sharingProvider = NotifierProvider<SharingNotifier, Json>(SharingNotifier.new);
@@ -870,7 +883,8 @@ class OutboxNotifier extends Notifier<List<Json>> {
         if (cat.ingredients[p['ingredient_id']] case final ing?)
           {
             'ingredient_code': ing.code,
-            if (p['store_code'] != null) 'store_code': p['store_code'],
+            // Own stores are unknown to the server: they travel by name (reviewed there, never auto-published).
+            if (p['store_code'] != null && !isCustomStore(p['store_code'] as String)) 'store_code': p['store_code'],
             if (p['store_name'] != null) 'store_name': p['store_name'],
             if (p['store_osm_id'] != null) 'store_osm_id': p['store_osm_id'],
             'package_milli': p['package_milli'],
@@ -941,7 +955,34 @@ final myPricesProvider = NotifierProvider<MyPricesNotifier, List<Json>>(MyPrices
 
 /// Catalog used for any calculation: bundled/downloaded snapshot + the user's own paid prices.
 Future<Catalog> effectiveCatalog(Ref ref) async =>
-    withMyPrices(await ref.read(catalogProvider.future), ref.read(myPricesProvider));
+    withUserData(await ref.read(catalogProvider.future), ref.read(myPricesProvider), ref.read(customStoresProvider));
+
+/// Same as [effectiveCatalog], reactive (rebuilds when prices or own stores change).
+final userCatalogProvider = FutureProvider<Catalog>(
+  (ref) async => withUserData(
+    await ref.watch(catalogProvider.future),
+    ref.watch(myPricesProvider),
+    ref.watch(customStoresProvider),
+  ),
+);
+
+/// Stores the user typed by hand; synced with Google Drive (stable ids from the name).
+class CustomStoresNotifier extends Notifier<List<Json>> {
+  @override
+  List<Json> build() => ((ref.read(storeProvider).read('custom_stores')?['items'] as List?) ?? []).cast<Json>();
+
+  Future<Json> add(String name, {String? osmId}) async {
+    final s = customStore(name, osmId: osmId);
+    final existing = state.where((c) => c['id'] == s['id']).firstOrNull;
+    if (existing != null) return existing;
+    final items = [...state, s];
+    await ref.read(storeProvider).write('custom_stores', {'items': items});
+    state = items;
+    return s;
+  }
+}
+
+final customStoresProvider = NotifierProvider<CustomStoresNotifier, List<Json>>(CustomStoresNotifier.new);
 
 // ------------------------------------------------------------------ Google Drive sync (optional, user-initiated)
 
@@ -1003,6 +1044,7 @@ class SyncNotifier extends Notifier<Json> {
           ..invalidate(favoritesProvider)
           ..invalidate(ratingsProvider)
           ..invalidate(myPricesProvider)
+          ..invalidate(customStoresProvider)
           ..invalidate(receiptNamesProvider);
       }
       return res.changedLocally.keys.toList();

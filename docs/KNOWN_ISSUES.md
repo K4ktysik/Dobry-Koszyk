@@ -30,3 +30,5 @@
 | K-26 | `scripts/windows/server.ps1` was not executed on Windows (no Windows here); the same compose stack was verified in a Linux container | First run on Windows may need a fix | S13-09 |
 | K-27 | Crowd prices need ≥2 devices per store+ingredient before anyone benefits; for a single tester set DK_CROWD_MIN_DEVICES=1 temporarily | Slow start with few users | — |
 | K-28 | "Stores near me" depends on the public Overpass API (rate limits) and on the server having internet | Falls back to the store list | cache is 7 days per ~1 km cell |
+| K-29 | Own stores get the lowest known price for every ingredient they were not priced at (owner's choice): the planner may prefer an own store for items whose real price there is higher | Plans with own stores can look cheaper than reality until real prices are entered there; those items are marked as estimates | enter prices from that store (receipt, pantry) |
+| K-30 | Per-IP limits treat users behind one NAT/carrier IP as one client (1000 shared prices/day per IP) | Heavy sharing from one network may be throttled | raise DK_CROWD_IP_ITEMS_PER_DAY |

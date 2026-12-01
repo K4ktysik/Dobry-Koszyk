@@ -1,6 +1,10 @@
 # Project status
 
-_Last updated: 2026-12-01 (iteration 8 — shared prices, Google Drive, Windows server)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-01 (iteration 9 — own stores, add-only sharing)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 9 — own stores, add-only sharing
+- Stores typed by hand are planner stores (D-029, K-29); price sharing is add-only with flood limits (D-030).
+- Zero-setup Android Auto Backup (D-028). Tests: backend 90, Flutter 51.
 
 ## Iteration 8 — shared prices, Google Drive, Windows server
 - Price entry when adding products + opt-in sharing with the server (S13-01..07, D-025): `features/shared/price_entry.dart`,

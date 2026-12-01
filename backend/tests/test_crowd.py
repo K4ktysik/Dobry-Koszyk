@@ -3,8 +3,10 @@ and the "stores near me" lookup."""
 
 from datetime import timedelta
 
+import pytest
 from sqlalchemy import select
 
+from app.api.v1 import observations
 from app.core import clock
 from app.core.db import SessionLocal
 from app.core.security import create_access_token
@@ -14,6 +16,12 @@ from app.services.crowd import run_crowd_aggregation
 
 DEV_A = "device-aaaaaaaaaaaaaaaa"
 DEV_B = "device-bbbbbbbbbbbbbbbb"
+
+
+@pytest.fixture(autouse=True)
+def fresh_limits():
+    observations._limits.reset()
+    yield
 
 
 def obs(**kw):
@@ -105,25 +113,6 @@ def test_price_is_published_only_when_independent_devices_agree(client):
     assert any(o["confidence"] == "user_observed" and o["price"] == 357 for o in bundle["offers"])
 
 
-def test_withdrawing_consent_deletes_and_unpublishes(client):
-    submit(
-        client,
-        "device-withdraw-00001",
-        [obs(ingredient_code="rice", store_code="zabka", package_milli=1_000_000, price_grosze=699)],
-    )
-    submit(
-        client,
-        "device-withdraw-00002",
-        [obs(ingredient_code="rice", store_code="zabka", package_milli=1_000_000, price_grosze=649)],
-    )
-    aggregate()
-    assert len(crowd_offers("zabka", "rice")) == 1
-    r = client.post("/api/v1/observations/delete", json={"device_id": "device-withdraw-00001"})
-    assert r.json() == {"deleted": 1}
-    aggregate()
-    assert crowd_offers("zabka", "rice") == []
-
-
 def test_admin_moderates_review_queue(client):
     with SessionLocal() as db:
         u = User(email="crowd-admin@example.org", is_guest=False, is_admin=True)
@@ -194,3 +183,55 @@ def test_nearby_stores_rounds_coordinates_and_maps_chains(client, monkeypatch):
     assert items[1]["address"] == "Marszałkowska 1, Warszawa" and items[1]["osm_id"] == "w2"
     assert (items[1]["lat"], items[1]["lon"]) == (52.2297, 21.0099)
     assert "OpenStreetMap" in r.json()["attribution"]
+
+
+def test_users_cannot_delete_or_change_anything(client):
+    submit(client, "device-nodelete-00001", [obs(ingredient_code="rice", store_code="aldi", price_grosze=699)])
+    for method, url in [
+        ("post", "/api/v1/observations/delete"),
+        ("delete", "/api/v1/observations"),
+        ("delete", "/api/v1/observations/1"),
+        ("patch", "/api/v1/observations/1"),
+        ("put", "/api/v1/observations/1"),
+    ]:
+        r = getattr(client, method)(url) if method != "post" else client.post(url, json={"device_id": "x" * 20})
+        assert r.status_code in (404, 405), (method, url, r.status_code)
+    with SessionLocal() as db:
+        assert db.scalar(select(PriceObservation).where(PriceObservation.price_grosze == 699)) is not None
+
+
+def test_flood_protection(client, monkeypatch):
+    from app.core.config import get_settings
+
+    s = get_settings()
+    # body too large -> rejected before parsing
+    big = {"device_id": "device-flood-0000001", "items": [obs(store_name="x" * 120, store_code=None)] * 100}
+    big["padding"] = "y" * (s.crowd_max_body_bytes + 1)
+    assert client.post("/api/v1/observations", json=big).status_code == 413
+    # more than N requests per minute from one IP
+    observations._limits.reset()
+    codes = [
+        client.post("/api/v1/observations", json={"device_id": f"device-flood-{i:08d}", "items": [obs()]}).status_code
+        for i in range(s.crowd_ip_requests_per_minute + 2)
+    ]
+    assert codes[: s.crowd_ip_requests_per_minute] == [200] * s.crowd_ip_requests_per_minute
+    assert codes[-1] == 429
+    # daily item cap per IP, even when the device id is rotated
+    observations._limits.reset()
+    monkeypatch.setattr(s, "crowd_ip_items_per_day", 150)
+    first = client.post("/api/v1/observations", json={"device_id": "device-rotate-0000001", "items": [obs()] * 100})
+    second = client.post("/api/v1/observations", json={"device_id": "device-rotate-0000002", "items": [obs()] * 100})
+    assert (first.status_code, second.status_code) == (200, 429)
+    # malformed JSON is a clean 422, not a crash
+    observations._limits.reset()
+    r = client.post("/api/v1/observations", content=b"{not json", headers={"Content-Type": "application/json"})
+    assert r.status_code == 422
+
+
+def test_nearby_is_rate_limited(client, monkeypatch):
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(nearby, "_overpass", lambda lat, lon, r: {"elements": []})
+    monkeypatch.setattr(get_settings(), "nearby_per_hour", 3)
+    codes = [client.get("/api/v1/stores/nearby", params={"lat": 50 + i / 10, "lon": 20}).status_code for i in range(4)]
+    assert codes == [200, 200, 200, 429]

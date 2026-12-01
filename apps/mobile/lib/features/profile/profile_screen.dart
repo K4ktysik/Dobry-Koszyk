@@ -168,19 +168,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 onChanged: (v) => ref.read(sharingProvider.notifier).setConsent(v),
               ),
               ListTile(
-                leading: const Icon(Icons.delete_sweep_outlined),
-                title: Text(t.shareDelete),
-                onTap: () async {
-                  final messenger = ScaffoldMessenger.of(context);
-                  try {
-                    final n = await ref.read(sharingProvider.notifier).deleteShared();
-                    messenger.showSnackBar(SnackBar(content: Text(t.shareDeleted('$n'))));
-                  } catch (e) {
-                    messenger.showSnackBar(SnackBar(content: Text('$e')));
-                  }
-                },
-              ),
-              ListTile(
                 leading: const Icon(Icons.document_scanner_outlined),
                 title: Text(t.receiptScan),
                 trailing: const Icon(Icons.chevron_right),

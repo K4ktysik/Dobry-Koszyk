@@ -781,9 +781,91 @@ Json myPriceOffer(Json obs) {
 }
 
 /// Catalog with the user's paid prices merged into the price snapshot.
-Catalog withMyPrices(Catalog cat, List<Json> myPrices) => myPrices.isEmpty
-    ? cat
-    : Catalog(cat.catalogJson, {
-        ...cat.pricesJson,
-        'offers': [...cat.pricesJson['offers'] as List, ...myPrices.map(myPriceOffer)],
-      });
+Catalog withMyPrices(Catalog cat, List<Json> myPrices) => withUserData(cat, myPrices, const []);
+
+// ------------------------------------------------------------------------------------------ own stores
+
+/// Stores the user typed by hand (a market stall, a local shop…). The id/code are derived from the name, so two
+/// phones agree after a Google Drive sync. Ids start at 100000 — far from catalog store ids.
+const customStoreIdBase = 100000;
+
+bool isCustomStore(String? code) => code != null && code.startsWith('custom-');
+
+Json customStore(String name, {String? osmId}) {
+  var h = 7;
+  for (final c in normalizeText(name).codeUnits) {
+    h = (h * 31 + c) & 0x3fffffff;
+  }
+  final n = h % 900000;
+  return {
+    'id': customStoreIdBase + n,
+    'code': 'custom-$n',
+    'name': name.trim(),
+    'brand_color': null,
+    'website': null,
+    'custom': true,
+    'osm_id': osmId,
+  };
+}
+
+/// Catalog used for every calculation: price snapshot + the user's own prices + the user's own stores.
+///
+/// An own store has the prices the user paid there; for every other ingredient it gets the **lowest known price**
+/// from any source (own prices or the app's data), marked `estimated` so it ranks below real prices and the plan
+/// shows it as an estimate.
+Catalog withUserData(Catalog cat, List<Json> myPrices, List<Json> customStores) {
+  if (myPrices.isEmpty && customStores.isEmpty) return cat;
+  final known = {for (final s in cat.catalogJson['stores'] as List) (s as Map)['id']};
+  final stores = [
+    for (final s in customStores)
+      if (!known.contains(s['id'])) s,
+  ];
+  final offers = [
+    ...(cat.pricesJson['offers'] as List).cast<Map>(),
+    ...myPrices.where((p) => p['store_id'] != null).map(myPriceOffer),
+  ];
+  final cheapest = <int, Map>{};
+  for (final o in offers) {
+    final iid = o['ingredient_id'] as int;
+    final unit = (o['price'] as num) / (o['package_milli'] as num);
+    final best = cheapest[iid];
+    if (best == null || unit < (best['price'] as num) / (best['package_milli'] as num)) cheapest[iid] = o;
+  }
+  var nextId = -3000000;
+  final estimated = <Json>[
+    for (final s in stores)
+      for (final o in cheapest.values)
+        {
+          'id': nextId--,
+          'store_id': s['id'],
+          'ingredient_id': o['ingredient_id'],
+          'product_name': o['product_name'],
+          'brand': null,
+          'unit': o['unit'],
+          'package_milli': o['package_milli'],
+          'price': o['price'],
+          'confidence': 'estimated',
+          'fetched_at': o['fetched_at'],
+          'valid_from': null,
+          'valid_to': null,
+          'region': null,
+          'promotions': <Json>[],
+        },
+  ];
+  return Catalog(
+    stores.isEmpty
+        ? cat.catalogJson
+        : {
+            ...cat.catalogJson,
+            'stores': [...cat.catalogJson['stores'] as List, ...stores],
+          },
+    {
+      ...cat.pricesJson,
+      'offers': [...offers, ...estimated],
+      'store_status': {
+        ...((cat.pricesJson['store_status'] as Map?) ?? {}),
+        for (final s in stores) s['code']: 'manual',
+      },
+    },
+  );
+}

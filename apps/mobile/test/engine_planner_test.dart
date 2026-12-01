@@ -232,6 +232,55 @@ void main() {
     checkMath(out);
   });
 
+  group('own stores typed by hand', () {
+    final bazar = customStore('Bazar na Kole');
+
+    test('stable id from the name; the planner shops there with own prices and the lowest known prices', () {
+      expect(customStore('  bazar na kole ')['id'], bazar['id']); // same store on every phone
+      expect(isCustomStore(bazar['code'] as String), isTrue);
+      final butter = cat.ingredientsByCode['butter']!;
+      final own = {
+        'id': 1,
+        'ingredient_id': butter.id,
+        'store_id': bazar['id'],
+        'store_code': bazar['code'],
+        'product_name': 'Masło od pani Basi',
+        'unit': 'g',
+        'package_milli': 200000,
+        'price': 450,
+        'discounted': false,
+        'observed_at': today.toIso8601String(),
+      };
+      final c = withUserData(cat, [own], [bazar]);
+      final storeId = bazar['id'] as int;
+      expect(c.storesByCode[bazar['code']]?.name, 'Bazar na Kole');
+      expect(c.storeStatus(bazar['code'] as String), 'manual');
+      final atBazar = (c.pricesJson['offers'] as List).cast<Map>().where((o) => o['store_id'] == storeId).toList();
+      // every ingredient with any known price is available there
+      expect(atBazar.map((o) => o['ingredient_id']).toSet().length, greaterThanOrEqualTo(100));
+      // the estimate is the cheapest unit price across all stores and sources
+      final milk = cat.ingredientsByCode['milk']!;
+      double unit(Map o) => (o['price'] as num) / (o['package_milli'] as num);
+      final cheapestMilk = (cat.pricesJson['offers'] as List)
+          .cast<Map>()
+          .where((o) => o['ingredient_id'] == milk.id)
+          .map(unit)
+          .reduce((a, b) => a < b ? a : b);
+      final est = atBazar.firstWhere((o) => o['ingredient_id'] == milk.id);
+      expect((est['confidence'], unit(est)), ('estimated', cheapestMilk));
+
+      final out = generateLocalPlan(
+        PlanContext(c, profile(stores: [bazar['code'] as String], maxStores: 1), const [], today, 'pl'),
+        weekStart: defaultWeekStart(today),
+      );
+      final items = (out.shoppingList['items'] as List).cast<Map>();
+      expect(items, isNotEmpty);
+      expect(items.every((i) => (i['store'] as Map)['code'] == bazar['code']), isTrue);
+      final b = items.where((i) => i['ingredient_id'] == butter.id);
+      if (b.isNotEmpty) expect(b.first['price_confidence'], 'my_price'); // own price beats the estimate
+    });
+  });
+
   group('my paid prices', () {
     Map<String, dynamic> obsFor(Map item, {required DateTime seen, bool promo = false, int price = 1}) => {
       'id': 1,

@@ -45,9 +45,14 @@ class Settings(BaseSettings):
     crowd_window_days: int = 60
     crowd_max_per_device_per_day: int = 300
     crowd_refresh_minutes: int = 30
+    # Flood protection for POST /observations (on top of the global per-minute limit).
+    crowd_ip_requests_per_minute: int = 10
+    crowd_ip_items_per_day: int = 1000
+    crowd_max_body_bytes: int = 64 * 1024
 
     # "Stores near me": OpenStreetMap Overpass API, queried by the server with coordinates rounded to ~1 km.
     nearby_enabled: bool = True
+    nearby_per_hour: int = 30
     overpass_url: str = "https://overpass-api.de/api/interpreter"
 
     optimizer_time_limit_seconds: float = 10.0

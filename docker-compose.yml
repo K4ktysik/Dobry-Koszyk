@@ -26,6 +26,9 @@ services:
     environment:
       DK_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-dk}:${POSTGRES_PASSWORD:-dk}@db:5432/${POSTGRES_DB:-dobry_koszyk}
       DK_REDIS_URL: redis://redis:6379/0
+      # Trust X-Forwarded-For only from the host/tunnel side of Docker (per-IP flood limits see real clients).
+      # Do not expose port 8000 to the internet directly (router port forwarding): use a tunnel, docs/WINDOWS_SERVER.md §5.
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1,172.16.0.0/12,192.168.65.0/24}
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}

@@ -646,20 +646,11 @@
   "regularPriceOptional": "Cena regularna, jeśli znasz (zł)",
   "withLoyaltyCard": "Z kartą lojalnościową",
   "shareTitle": "Udostępniaj ceny (anonimowo)",
-  "shareHelp": "Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników.",
+  "shareHelp": "Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji, więc cen nie da się powiązać z Tobą. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników. Wyłączenie zatrzymuje dalsze wysyłanie.",
   "shareAskTitle": "Pomóc innym z cenami?",
   "shareAskBody": "Możemy anonimowo wysyłać Twoje ceny na serwer, żeby uściślić ceny dla wszystkich. Wysyłamy tylko produkt, sklep, cenę i datę. Zmienisz to w profilu.",
   "shareYes": "Udostępniaj",
   "shareNo": "Nie teraz",
-  "shareDelete": "Usuń z serwera ceny, które wysłałem",
-  "shareDeleted": "Usunięto z serwera: {count}",
-  "@shareDeleted": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "sharePending": "Czeka na wysłanie: {count}",
   "@sharePending": {
     "placeholders": {

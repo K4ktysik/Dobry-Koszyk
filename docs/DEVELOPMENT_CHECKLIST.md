@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 216 tasks** · BLOCKED: 7 · DONE: 146 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 56
+**Total: 218 tasks** · BLOCKED: 7 · DONE: 148 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 56
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -263,6 +263,8 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S13-07 | Sharing consent + offline outbox + withdraw/delete | P0 | S13-01 | DONE | providers.dart, profile | nothing sent without consent | app_test |
 | S13-08 | Google Drive backup & sync (appDataFolder, merge rules, restore on new phone) | P1 | S11-01 | TESTING | core/google_drive.dart, data/sync.dart | merge unit tests + two-phone fake Drive | sync_test; real Google pending owner setup |
 | S13-09 | Windows server: PowerShell script + guide (Docker Desktop, tunnel options, Google Cloud setup) | P0 | S9-01 | TESTING | scripts/windows/server.ps1, docs/WINDOWS_SERVER.md | compose stack verified in Linux; script not run on Windows | docker E2E |
+| S13-10 | Own stores used by the planner (typed/map stores; lowest known price estimates) | P0 | S13-06 | DONE | local_services.dart withUserData, providers.dart | same id from the name on every phone | engine_planner_test, sync_test |
+| S13-11 | Add-only crowd API + flood protection (IP/device/body limits; IP-keyed global limiter) | P0 | S13-01 | DONE | api/v1/observations.py, core/ratelimit.py | no public delete/update | test_crowd |
 | S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation

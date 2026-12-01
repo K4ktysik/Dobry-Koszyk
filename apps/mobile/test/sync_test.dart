@@ -1,5 +1,6 @@
 import 'package:dobry_koszyk/core/google_drive.dart';
 import 'package:dobry_koszyk/core/storage.dart';
+import 'package:dobry_koszyk/data/local_services.dart' show customStore;
 import 'package:dobry_koszyk/data/local_store.dart';
 import 'package:dobry_koszyk/data/providers.dart';
 import 'package:dobry_koszyk/data/sync.dart';
@@ -61,6 +62,7 @@ Future<ProviderContainer> phone(FakeDrive drive, FakeAccount account, DateTime n
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized(); // the bundled catalog is loaded from assets
   final now = DateTime.utc(2026, 12, 1, 12);
 
   group('merge rules', () {
@@ -119,6 +121,27 @@ void main() {
       expect(keys['receipt_names']['data'], {
         'map': {'mleko uht': 2, 'maslo': 9},
       });
+    });
+
+    test('own stores are united across phones', () {
+      final a = customStore('Bazar na Kole'), b = customStore('Warzywniak u Basi');
+      final r = mergeSnapshots(
+        snap({
+          'custom_stores': e('2026-12-01T09:00:00Z', {
+            'items': [a],
+          }),
+        }),
+        snap({
+          'custom_stores': e('2026-11-01T09:00:00Z', {
+            'items': [b, a],
+          }),
+        }),
+        now,
+      );
+      expect(((r.snapshot['keys'] as Map)['custom_stores']['data']['items'] as List).map((s) => s['name']), [
+        'Bazar na Kole',
+        'Warzywniak u Basi',
+      ]);
     });
 
     test('restore takes the Drive copy as is', () {
@@ -184,5 +207,30 @@ void main() {
     await a2.read(syncProvider.notifier).unlink();
     expect(a2.read(syncProvider), isEmpty);
     expect(account.signedIn, isFalse);
+  });
+
+  test('a price in a store typed by hand creates an own store used by the planner and shared by name', () async {
+    final c = await phone(FakeDrive(), FakeAccount(), now);
+    await c.read(storeProvider).write('profile', LocalStore.defaultProfile('pl')..['stores'] = ['lidl']);
+    await c.read(sharingProvider.notifier).setConsent(true);
+    final butter = (await c.read(catalogProvider.future)).ingredientsByCode['butter']!;
+    await c
+        .read(myPricesProvider.notifier)
+        .addManual(ingredientId: butter.id, packageMilli: 200000, priceGrosze: 450, storeName: 'Bazar na Kole');
+    final store = c.read(customStoresProvider).single;
+    expect(store['name'], 'Bazar na Kole');
+    expect((await c.read(sessionProvider.future))['stores'], unorderedEquals(['lidl', store['code']]));
+    expect(c.read(myPricesProvider).single['store_id'], store['id']);
+    final cat = await c.read(userCatalogProvider.future);
+    expect(cat.storesByCode[store['code']]?.name, 'Bazar na Kole');
+    final queued = c.read(outboxProvider).single;
+    expect(queued['store_name'], 'Bazar na Kole');
+    expect(queued.containsKey('store_code'), isFalse); // the server does not know own stores
+    // the same name again reuses the store
+    await c
+        .read(myPricesProvider.notifier)
+        .addManual(ingredientId: butter.id, packageMilli: 200000, priceGrosze: 470, storeName: 'bazar na kole');
+    expect(c.read(customStoresProvider), hasLength(1));
+    c.dispose();
   });
 }

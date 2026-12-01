@@ -1209,7 +1209,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareHelp =>
-      'Only the product, store, price and date are sent — no account, name or location. Prices confirmed by several people reach all users.';
+      'Only the product, store, price and date are sent — no account, name or location, so the prices cannot be linked to you. Prices confirmed by several people reach all users. Turning this off stops further sending.';
 
   @override
   String get shareAskTitle => 'Help others with prices?';
@@ -1223,14 +1223,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareNo => 'Not now';
-
-  @override
-  String get shareDelete => 'Delete the prices I shared from the server';
-
-  @override
-  String shareDeleted(String count) {
-    return 'Deleted from the server: $count';
-  }
 
   @override
   String sharePending(String count) {

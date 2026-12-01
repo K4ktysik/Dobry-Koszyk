@@ -2334,7 +2334,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareHelp.
   ///
   /// In pl, this message translates to:
-  /// **'Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników.'**
+  /// **'Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji, więc cen nie da się powiązać z Tobą. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników. Wyłączenie zatrzymuje dalsze wysyłanie.'**
   String get shareHelp;
 
   /// No description provided for @shareAskTitle.
@@ -2360,18 +2360,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nie teraz'**
   String get shareNo;
-
-  /// No description provided for @shareDelete.
-  ///
-  /// In pl, this message translates to:
-  /// **'Usuń z serwera ceny, które wysłałem'**
-  String get shareDelete;
-
-  /// No description provided for @shareDeleted.
-  ///
-  /// In pl, this message translates to:
-  /// **'Usunięto z serwera: {count}'**
-  String shareDeleted(String count);
 
   /// No description provided for @sharePending.
   ///
