@@ -565,6 +565,7 @@
   "receiptPasteHint": "Np. e-paragon z aplikacji sklepu",
   "receiptRecognize": "Rozpoznaj",
   "receiptNoOcr": "Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.",
+  "receiptOcrFailed": "Nie udało się rozpoznać zdjęcia na tym telefonie. Możesz wkleić tekst paragonu poniżej.",
   "receiptNothingFound": "Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.",
   "receiptReviewHelp": "Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.",
   "receiptDate": "Data zakupu",

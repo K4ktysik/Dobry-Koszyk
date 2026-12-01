@@ -38,6 +38,7 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   bool busy = false;
   bool pasting = false;
   bool nothingFound = false;
+  bool ocrFailed = false;
   ParsedReceipt? receipt;
   List<_Row> rows = [];
   String? store;
@@ -48,8 +49,10 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     try {
       final lines = await recognizeReceipt(source);
       if (lines != null) await _parse(lines.join('\n'));
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+    } catch (e, st) {
+      // Native OCR failure: keep the details in the log, show a plain message and offer the paste fallback.
+      debugPrint('receipt OCR failed: $e\n$st');
+      if (mounted) setState(() => ocrFailed = pasting = true);
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -144,6 +147,10 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
         const SizedBox(height: 8),
       ] else ...[
         Text(t.receiptNoOcr),
+        const SizedBox(height: 8),
+      ],
+      if (ocrFailed) ...[
+        InfoBanner(text: t.receiptOcrFailed, warning: true, icon: Icons.warning_amber_rounded),
         const SizedBox(height: 8),
       ],
       if (!pasting && ocrAvailable)

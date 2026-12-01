@@ -1104,6 +1104,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptNoOcr => 'Photo recognition works in the Android and iOS app. Here you can paste the receipt text.';
 
   @override
+  String get receiptOcrFailed => 'Could not recognise the photo on this phone. You can paste the receipt text below.';
+
+  @override
   String get receiptNothingFound =>
       'No items found. Take a clearer photo (whole receipt, straight, good light) or paste the text.';
 

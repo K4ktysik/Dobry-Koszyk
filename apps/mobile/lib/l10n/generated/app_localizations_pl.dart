@@ -1107,6 +1107,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.';
 
   @override
+  String get receiptOcrFailed =>
+      'Nie udało się rozpoznać zdjęcia na tym telefonie. Możesz wkleić tekst paragonu poniżej.';
+
+  @override
   String get receiptNothingFound =>
       'Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.';
 

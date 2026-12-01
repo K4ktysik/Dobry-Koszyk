@@ -1104,6 +1104,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Распознавание фото работает в приложении для Android и iOS. Здесь можно вставить текст чека.';
 
   @override
+  String get receiptOcrFailed => 'Не удалось распознать фото на этом телефоне. Можно вставить текст чека ниже.';
+
+  @override
   String get receiptNothingFound =>
       'Позиции не найдены. Сделайте более чёткое фото (весь чек, ровно, хороший свет) или вставьте текст.';
 

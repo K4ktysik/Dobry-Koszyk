@@ -352,6 +352,7 @@ S = {
  "receiptPasteHint": ("Np. e-paragon z aplikacji sklepu", "E.g. an e-receipt from the store app", "Например, электронный чек из приложения магазина"),
  "receiptRecognize": ("Rozpoznaj", "Recognise", "Распознать"),
  "receiptNoOcr": ("Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.", "Photo recognition works in the Android and iOS app. Here you can paste the receipt text.", "Распознавание фото работает в приложении для Android и iOS. Здесь можно вставить текст чека."),
+ "receiptOcrFailed": ("Nie udało się rozpoznać zdjęcia na tym telefonie. Możesz wkleić tekst paragonu poniżej.", "Could not recognise the photo on this phone. You can paste the receipt text below.", "Не удалось распознать фото на этом телефоне. Можно вставить текст чека ниже."),
  "receiptNothingFound": ("Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.", "No items found. Take a clearer photo (whole receipt, straight, good light) or paste the text.", "Позиции не найдены. Сделайте более чёткое фото (весь чек, ровно, хороший свет) или вставьте текст."),
  "receiptReviewHelp": ("Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.", "Recognition can make mistakes. Check products, packages and prices before saving.", "Распознавание может ошибаться. Проверьте продукты, упаковки и цены перед сохранением."),
  "receiptDate": ("Data zakupu", "Purchase date", "Дата покупки"),

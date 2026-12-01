@@ -2151,6 +2151,12 @@ abstract class AppLocalizations {
   /// **'Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst paragonu.'**
   String get receiptNoOcr;
 
+  /// No description provided for @receiptOcrFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się rozpoznać zdjęcia na tym telefonie. Możesz wkleić tekst paragonu poniżej.'**
+  String get receiptOcrFailed;
+
   /// No description provided for @receiptNothingFound.
   ///
   /// In pl, this message translates to:

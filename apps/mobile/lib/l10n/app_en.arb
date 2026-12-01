@@ -343,6 +343,7 @@
   "receiptPasteHint": "E.g. an e-receipt from the store app",
   "receiptRecognize": "Recognise",
   "receiptNoOcr": "Photo recognition works in the Android and iOS app. Here you can paste the receipt text.",
+  "receiptOcrFailed": "Could not recognise the photo on this phone. You can paste the receipt text below.",
   "receiptNothingFound": "No items found. Take a clearer photo (whole receipt, straight, good light) or paste the text.",
   "receiptReviewHelp": "Recognition can make mistakes. Check products, packages and prices before saving.",
   "receiptDate": "Purchase date",

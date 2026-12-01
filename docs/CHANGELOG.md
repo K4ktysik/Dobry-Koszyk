@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1] — 2026-12-01
+### Fixed
+- Receipt scanning crashed in the release APK ("NullPointerException … getClass() on a null object reference"):
+  R8 full mode renamed ML Kit's reflection-discovered components. Keep rules for ML Kit, R8 full mode off, CI now
+  fails if ML Kit registrars are renamed; R8 mapping uploaded as an artifact (`r8-mapping`) for readable stack traces.
+- A native OCR failure now shows a plain message and opens the paste-text field instead of the raw exception.
+
 ## [0.7.0] — 2026-11-30 — receipt scanning
 ### Added
 - Receipt scanning (shopping list → receipt icon, or Profile → "Scan a receipt"): photo or gallery, recognised on

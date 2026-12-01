@@ -1,5 +1,18 @@
-# ML Kit text recognition: only the Latin-script model is bundled. The plugin references the optional
-# Chinese/Devanagari/Japanese/Korean recognisers as compile-only classes; R8 must not fail on them.
+# ML Kit text recognition (on-device receipt OCR).
+# ML Kit finds its components by class name (registrars listed in the merged manifest) and through reflection.
+# R8 full mode renamed/stripped them in the 0.7.0 release APK -> TextRecognition.getClient() got a null component
+# and the app failed with "NullPointerException: ... getClass() on a null object reference" when scanning.
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_text_common.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_common.** { *; }
+-keep class com.google.android.gms.internal.mlkit_common.** { *; }
+-keep class com.google.android.odml.** { *; }
+-keep class com.google.firebase.components.** { *; }
+-keep class * implements com.google.firebase.components.ComponentRegistrar { *; }
+-keep class com.google_mlkit_commons.** { *; }
+-keep class com.google_mlkit_text_recognition.** { *; }
+
+# Only the Latin-script model is bundled; the plugin references the other recognisers as compile-only classes.
 -dontwarn com.google.mlkit.vision.text.chinese.**
 -dontwarn com.google.mlkit.vision.text.devanagari.**
 -dontwarn com.google.mlkit.vision.text.japanese.**
