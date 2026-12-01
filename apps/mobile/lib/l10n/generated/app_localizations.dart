@@ -2247,6 +2247,234 @@ abstract class AppLocalizations {
   /// **'Wybierz sklep'**
   String get receiptStoreUnknown;
 
+  /// No description provided for @addPriceToggle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podaj cenę'**
+  String get addPriceToggle;
+
+  /// No description provided for @priceForQuantity.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cena za tę ilość (zł)'**
+  String get priceForQuantity;
+
+  /// No description provided for @priceNeedsQuantity.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podaj ilość — cena dotyczy tej ilości.'**
+  String get priceNeedsQuantity;
+
+  /// No description provided for @storeOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Inny sklep…'**
+  String get storeOther;
+
+  /// No description provided for @storeOtherName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa sklepu'**
+  String get storeOtherName;
+
+  /// No description provided for @storesNearby.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sklepy w pobliżu'**
+  String get storesNearby;
+
+  /// No description provided for @storesNearbyHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Lokalizacja jest zaokrąglana do ok. 1 km, wysyłana tylko do Twojego serwera i nie jest zapisywana. Dane sklepów: © OpenStreetMap (ODbL).'**
+  String get storesNearbyHelp;
+
+  /// No description provided for @storesNearbyFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się pobrać sklepów w pobliżu (potrzebny internet i serwer).'**
+  String get storesNearbyFailed;
+
+  /// No description provided for @storesNearbyNone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak sklepów w promieniu 1,5 km.'**
+  String get storesNearbyNone;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak dostępu do lokalizacji. Wybierz sklep z listy.'**
+  String get locationDenied;
+
+  /// No description provided for @priceDiscounted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cena promocyjna'**
+  String get priceDiscounted;
+
+  /// No description provided for @regularPriceOptional.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cena regularna, jeśli znasz (zł)'**
+  String get regularPriceOptional;
+
+  /// No description provided for @withLoyaltyCard.
+  ///
+  /// In pl, this message translates to:
+  /// **'Z kartą lojalnościową'**
+  String get withLoyaltyCard;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępniaj ceny (anonimowo)'**
+  String get shareTitle;
+
+  /// No description provided for @shareHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników.'**
+  String get shareHelp;
+
+  /// No description provided for @shareAskTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomóc innym z cenami?'**
+  String get shareAskTitle;
+
+  /// No description provided for @shareAskBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Możemy anonimowo wysyłać Twoje ceny na serwer, żeby uściślić ceny dla wszystkich. Wysyłamy tylko produkt, sklep, cenę i datę. Zmienisz to w profilu.'**
+  String get shareAskBody;
+
+  /// No description provided for @shareYes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępniaj'**
+  String get shareYes;
+
+  /// No description provided for @shareNo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie teraz'**
+  String get shareNo;
+
+  /// No description provided for @shareDelete.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń z serwera ceny, które wysłałem'**
+  String get shareDelete;
+
+  /// No description provided for @shareDeleted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunięto z serwera: {count}'**
+  String shareDeleted(String count);
+
+  /// No description provided for @sharePending.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czeka na wysłanie: {count}'**
+  String sharePending(String count);
+
+  /// No description provided for @priceSavedShort.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano z ceną.'**
+  String get priceSavedShort;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kopia i synchronizacja (Google Drive)'**
+  String get syncTitle;
+
+  /// No description provided for @syncHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje dane (profil — w tym alergie i dieta — plany, listy, zapasy, ceny) są zapisywane w ukrytym folderze aplikacji na Twoim Dysku Google. Ma do nich dostęp tylko ta aplikacja; nasz serwer w tym nie uczestniczy.'**
+  String get syncHelp;
+
+  /// No description provided for @syncUnsupported.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dostępne w aplikacji na Androida/iOS zbudowanej z konfiguracją Google (patrz instrukcja serwera).'**
+  String get syncUnsupported;
+
+  /// No description provided for @syncSignIn.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaloguj przez Google'**
+  String get syncSignIn;
+
+  /// No description provided for @syncConsentTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisywać dane na Twoim Dysku Google?'**
+  String get syncConsentTitle;
+
+  /// No description provided for @syncFoundTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na Dysku jest kopia z {date}'**
+  String syncFoundTitle(String date);
+
+  /// No description provided for @syncFoundBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywrócić ją na tym telefonie (zastąpi dane tutaj) czy połączyć z danymi tego telefonu?'**
+  String get syncFoundBody;
+
+  /// No description provided for @syncRestore.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywróć'**
+  String get syncRestore;
+
+  /// No description provided for @syncMerge.
+  ///
+  /// In pl, this message translates to:
+  /// **'Połącz'**
+  String get syncMerge;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In pl, this message translates to:
+  /// **'Synchronizuj teraz'**
+  String get syncNow;
+
+  /// No description provided for @syncStatus.
+  ///
+  /// In pl, this message translates to:
+  /// **'Konto: {email} · ostatnio: {date}'**
+  String syncStatus(String email, String date);
+
+  /// No description provided for @syncNever.
+  ///
+  /// In pl, this message translates to:
+  /// **'jeszcze nie'**
+  String get syncNever;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zsynchronizowano.'**
+  String get syncDone;
+
+  /// No description provided for @syncUnlink.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odłącz konto Google'**
+  String get syncUnlink;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Synchronizacja nie powiodła się: {error}'**
+  String syncFailed(String error);
+
   /// No description provided for @myPricesTitle.
   ///
   /// In pl, this message translates to:

@@ -10,8 +10,33 @@ class LocalStore {
   final LocalCache cache;
 
   Json? read(String key) => cache.readJson('local:$key');
-  Future<void> write(String key, Json value) => cache.writeJson('local:$key', value);
-  Future<void> remove(String key) => cache.remove('local:$key');
+
+  /// Writes a document and records when it changed (used to merge with the Google Drive copy).
+  Future<void> write(String key, Json value, {DateTime? modifiedAt}) async {
+    await cache.writeJson('local:$key', value);
+    if (key != _meta) await _touch(key, modifiedAt ?? DateTime.now().toUtc());
+  }
+
+  Future<void> remove(String key) async {
+    await cache.remove('local:$key');
+    await _touch(key, DateTime.now().toUtc());
+  }
+
+  static const _meta = 'meta';
+
+  /// Last local change of each document (UTC); null if never changed on this device.
+  DateTime? modifiedAt(String key) {
+    final v = read(_meta)?['mtime']?[key] as String?;
+    return v == null ? null : DateTime.tryParse(v);
+  }
+
+  Future<void> _touch(String key, DateTime at) async {
+    final m = Map<String, dynamic>.from(read(_meta) ?? {});
+    final mt = Map<String, dynamic>.from((m['mtime'] as Map?) ?? {});
+    mt[key] = at.toIso8601String();
+    m['mtime'] = mt;
+    await cache.writeJson('local:$_meta', m);
+  }
 
   int nextId(String counter) {
     final c = read('counters') ?? {};

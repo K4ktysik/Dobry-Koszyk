@@ -11,6 +11,7 @@ from app.api.v1 import (
     catalog,
     households,
     meal_plans,
+    observations,
     optimize,
     pantry,
     prices,
@@ -49,6 +50,7 @@ def create_app() -> FastAPI:
         households,
         admin,
         optimize,
+        observations,
     ):
         app.include_router(r.router, prefix="/api/v1")
 

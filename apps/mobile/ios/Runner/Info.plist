@@ -70,5 +70,7 @@
 	<string>Zdjęcie paragonu jest rozpoznawane tylko na telefonie, aby zapisać zapłacone ceny.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Wybierz zdjęcie paragonu. Jest rozpoznawane tylko na telefonie.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Aby pokazać sklepy w pobliżu przy wpisywaniu ceny. Lokalizacja jest zaokrąglana do ok. 1 km i nie jest zapisywana.</string>
 </dict>
 </plist>

@@ -1166,6 +1166,136 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptStoreUnknown => 'Выберите магазин';
 
   @override
+  String get addPriceToggle => 'Указать цену';
+
+  @override
+  String get priceForQuantity => 'Цена за это количество (зл)';
+
+  @override
+  String get priceNeedsQuantity => 'Укажите количество — цена относится к нему.';
+
+  @override
+  String get storeOther => 'Другой магазин…';
+
+  @override
+  String get storeOtherName => 'Название магазина';
+
+  @override
+  String get storesNearby => 'Магазины рядом';
+
+  @override
+  String get storesNearbyHelp =>
+      'Местоположение округляется до ~1 км, отправляется только на ваш сервер и не сохраняется. Данные магазинов: © OpenStreetMap (ODbL).';
+
+  @override
+  String get storesNearbyFailed => 'Не удалось загрузить магазины рядом (нужны интернет и сервер).';
+
+  @override
+  String get storesNearbyNone => 'Нет магазинов в радиусе 1,5 км.';
+
+  @override
+  String get locationDenied => 'Нет доступа к местоположению. Выберите магазин из списка.';
+
+  @override
+  String get priceDiscounted => 'Цена со скидкой';
+
+  @override
+  String get regularPriceOptional => 'Обычная цена, если знаете (зл)';
+
+  @override
+  String get withLoyaltyCard => 'По карте лояльности';
+
+  @override
+  String get shareTitle => 'Делиться ценами (анонимно)';
+
+  @override
+  String get shareHelp =>
+      'На сервер отправляются только продукт, магазин, цена и дата — без аккаунта, имени и местоположения. Цены, подтверждённые несколькими людьми, получат все пользователи.';
+
+  @override
+  String get shareAskTitle => 'Помочь другим с ценами?';
+
+  @override
+  String get shareAskBody =>
+      'Мы можем анонимно отправлять ваши цены на сервер, чтобы уточнять цены для всех. Отправляются только продукт, магазин, цена и дата. Это можно изменить в профиле.';
+
+  @override
+  String get shareYes => 'Делиться';
+
+  @override
+  String get shareNo => 'Не сейчас';
+
+  @override
+  String get shareDelete => 'Удалить с сервера отправленные мной цены';
+
+  @override
+  String shareDeleted(String count) {
+    return 'Удалено с сервера: $count';
+  }
+
+  @override
+  String sharePending(String count) {
+    return 'Ожидают отправки: $count';
+  }
+
+  @override
+  String get priceSavedShort => 'Сохранено с ценой.';
+
+  @override
+  String get syncTitle => 'Копия и синхронизация (Google Диск)';
+
+  @override
+  String get syncHelp =>
+      'Ваши данные (профиль — включая аллергии и диету — планы, списки, запасы, цены) сохраняются в скрытой папке приложения на вашем Google Диске. Доступ к ней есть только у этого приложения; наш сервер в этом не участвует.';
+
+  @override
+  String get syncUnsupported =>
+      'Доступно в приложении для Android/iOS, собранном с настройкой Google (см. инструкцию по серверу).';
+
+  @override
+  String get syncSignIn => 'Войти через Google';
+
+  @override
+  String get syncConsentTitle => 'Сохранять данные на вашем Google Диске?';
+
+  @override
+  String syncFoundTitle(String date) {
+    return 'На Диске есть копия от $date';
+  }
+
+  @override
+  String get syncFoundBody =>
+      'Восстановить её на этом телефоне (заменит данные здесь) или объединить с данными этого телефона?';
+
+  @override
+  String get syncRestore => 'Восстановить';
+
+  @override
+  String get syncMerge => 'Объединить';
+
+  @override
+  String get syncNow => 'Синхронизировать сейчас';
+
+  @override
+  String syncStatus(String email, String date) {
+    return 'Аккаунт: $email · последняя синхронизация: $date';
+  }
+
+  @override
+  String get syncNever => 'ещё не было';
+
+  @override
+  String get syncDone => 'Синхронизировано.';
+
+  @override
+  String get syncUnlink => 'Отключить аккаунт Google';
+
+  @override
+  String syncFailed(String error) {
+    return 'Синхронизация не удалась: $error';
+  }
+
+  @override
   String myPricesTitle(String count) {
     return 'Мои цены ($count)';
   }

@@ -39,6 +39,17 @@ class Settings(BaseSettings):
     # OFF asks for "AppName/Version (contact)" — set a real contact address in production.
     open_food_facts_user_agent: str = "DobryKoszyk/0.1 (contact: set DK_OPEN_FOOD_FACTS_USER_AGENT)"
 
+    # Crowd prices (shared by users with consent): publish a (store, ingredient) price only when this many
+    # independent devices reported it within the window. Anti-abuse cap per device and day.
+    crowd_min_devices: int = 2
+    crowd_window_days: int = 60
+    crowd_max_per_device_per_day: int = 300
+    crowd_refresh_minutes: int = 30
+
+    # "Stores near me": OpenStreetMap Overpass API, queried by the server with coordinates rounded to ~1 km.
+    nearby_enabled: bool = True
+    overpass_url: str = "https://overpass-api.de/api/interpreter"
+
     optimizer_time_limit_seconds: float = 10.0
     optimizer_workers: int = 8
     seed_demo_data: bool = True

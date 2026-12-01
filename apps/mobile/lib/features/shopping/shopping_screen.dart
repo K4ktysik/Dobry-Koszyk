@@ -11,6 +11,7 @@ import '../../design/buttons.dart';
 import '../../design/cards.dart';
 import '../../design/states.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../shared/price_entry.dart' show ensureSharingAsked;
 
 class ShoppingScreen extends ConsumerStatefulWidget {
   const ShoppingScreen({super.key});
@@ -275,6 +276,9 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
       ),
     );
     if (ok != true || store == null) return;
+    if (!context.mounted) return;
+    await ensureSharingAsked(context, ref);
+    if (!context.mounted) return;
     final value = parsePlnInput(ctrl.text);
     if (value == null || value <= 0) return;
     await ref

@@ -44,7 +44,23 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --release --dart-define=API_BASE_URL=${{ inputs.api_base_url || vars.API_BASE_URL || 'http://192.168.1.10:8000' }}
+      - name: Release signing key (optional; required for Google sign-in)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "no signing secret: debug key (Google sign-in will not work)"; exit 0; fi
+          echo "$KEYSTORE_B64" | base64 -d > android/release.jks
+          printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" > android/key.properties
+      - run: >-
+          flutter build apk --release
+          --dart-define=API_BASE_URL=${{ inputs.api_base_url || vars.API_BASE_URL || 'http://192.168.1.10:8000' }}
+          --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
+      - name: Signing certificate SHA-1 (register it in Google Cloud → OAuth client for Android)
+        run: keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk | grep -E 'SHA1|SHA-1|SHA256' || true
       - name: ML Kit classes survive R8 (receipt OCR needs them by name)
         run: |
           m=build/app/outputs/mapping/release/mapping.txt

@@ -13,6 +13,7 @@ import '../../design/states.dart';
 import '../../engine/catalog.dart';
 import '../../engine/receipt.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../shared/price_entry.dart' show ensureSharingAsked;
 
 /// Receipt → the user's own prices. Photo OCR runs on the device (ML Kit); text can also be pasted.
 /// Every line is reviewed before saving: nothing recognised is stored silently.
@@ -85,6 +86,8 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
         );
 
   Future<void> _save(Catalog cat) async {
+    await ensureSharingAsked(context, ref);
+    if (!mounted) return;
     final t = AppLocalizations.of(context);
     final items = <ReceiptPriceInput>[
       for (final r in rows)

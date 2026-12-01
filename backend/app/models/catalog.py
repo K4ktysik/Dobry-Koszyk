@@ -256,3 +256,33 @@ class PriceHistory(Base):
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     source: Mapped[str] = mapped_column(String(16))  # offer | receipt | manual
     data_source_id: Mapped[int | None] = mapped_column(ForeignKey("data_sources.id"))
+
+
+class PriceObservation(Base):
+    """A price a user actually paid, shared with explicit consent (anonymous: only a salted device hash).
+
+    Accepted observations from enough independent devices are aggregated into 'user_observed' offers
+    (app.services.crowd) that every user receives with the next price update."""
+
+    __tablename__ = "price_observations"
+    __table_args__ = (
+        CheckConstraint("price_grosze > 0", name="ck_observation_price_positive"),
+        CheckConstraint("package_milli > 0", name="ck_observation_package_positive"),
+        Index("ix_observation_store_ingredient", "store_id", "ingredient_id", "observed_at"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    device_hash: Mapped[str] = mapped_column(String(64), index=True)
+    ingredient_id: Mapped[int] = mapped_column(ForeignKey("ingredients.id", ondelete="CASCADE"), index=True)
+    store_id: Mapped[int | None] = mapped_column(ForeignKey("stores.id", ondelete="CASCADE"))
+    store_name: Mapped[str | None] = mapped_column(String(120))  # store typed by the user (not a known chain)
+    store_osm_id: Mapped[str | None] = mapped_column(String(32))
+    package_milli: Mapped[int] = mapped_column(Integer)  # package size in the ingredient's base unit ×1000
+    price_grosze: Mapped[int] = mapped_column(Integer)  # paid per package
+    regular_price_grosze: Mapped[int | None] = mapped_column(Integer)  # undiscounted price, if the user knows it
+    discounted: Mapped[bool] = mapped_column(Boolean, default=False)
+    loyalty_card: Mapped[bool] = mapped_column(Boolean, default=False)
+    source: Mapped[str] = mapped_column(String(16))  # receipt | pantry | list | manual
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(16), default="accepted", index=True)  # accepted | review | rejected
+    status_reason: Mapped[str | None] = mapped_column(String(64))

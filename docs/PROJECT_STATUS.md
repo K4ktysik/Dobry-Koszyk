@@ -1,6 +1,15 @@
 # Project status
 
-_Last updated: 2026-11-30 (iteration 7 — receipt scanning)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-01 (iteration 8 — shared prices, Google Drive, Windows server)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 8 — shared prices, Google Drive, Windows server
+- Price entry when adding products + opt-in sharing with the server (S13-01..07, D-025): `features/shared/price_entry.dart`,
+  `backend/app/services/crowd.py`, `api/v1/observations.py`, migration `0003`. Verified end-to-end on the docker stack
+  (two devices → published median price in `/catalog/prices`).
+- Google Drive backup/sync (S13-08, D-026): `core/google_drive.dart`, `data/sync.dart`; needs the owner's Google Cloud
+  setup + signing key (K-25).
+- Windows server (S13-09, D-027): `scripts/windows/server.ps1`, `docs/WINDOWS_SERVER.md` (K-26).
+- Next: owner sets up the server + Google Cloud (guide §5, §7); then S11-08 (on-device optimiser), S13-04 admin UI.
 
 ## Iteration 7 — receipt scanning
 Receipts → "my prices" in one step (S6-02, D-024): on-device OCR (ML Kit), Polish receipt parser and abbreviation
@@ -65,6 +74,11 @@ cd backend && .venv/bin/alembic upgrade head && .venv/bin/python -m app.seeds.lo
 .venv/bin/python -m app.cli create-admin admin@example.org 'long-password-123'
 cd apps/mobile && flutter test && flutter build web --no-web-resources-cdn --dart-define=API_BASE_URL=http://localhost:8000 --dart-define=E2E=true
 ```
+
+## Test results (2026-12-01, iteration 8)
+- Backend: 88 passed (incl. 5 crowd/nearby tests); migration 0003 up/down + `alembic check` clean; ruff clean.
+- Flutter: 48 passed (incl. pantry price entry, consent/outbox, Google Drive merge + two-phone sync); analyzer clean.
+- Docker compose stack (Linux): build, migrations, seeds, two-device crowd price → published, worker jobs, backup.
 
 ## Test results (2026-11-30, iteration 7)
 - Backend: 83 tests passed on PostgreSQL 16 (no backend changes in iteration 7). Ruff found no issues.

@@ -3,6 +3,7 @@
 /// (2) an optional exact online optimisation that the device double-checks and may ignore.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -12,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import '../core/api.dart';
+import '../core/google_drive.dart';
 import '../core/storage.dart';
 import '../engine/catalog.dart';
 import '../engine/nutrition.dart';
@@ -20,6 +22,7 @@ import '../engine/planner.dart';
 import '../engine/receipt.dart';
 import 'local_services.dart';
 import 'local_store.dart';
+import 'sync.dart';
 
 export 'local_store.dart' show Json;
 
@@ -107,6 +110,7 @@ class CatalogNotifier extends AsyncNotifier<Catalog> {
     await cache.writeJson('catalog:prices', prices);
     ref.invalidateSelf();
     await future;
+    unawaited(ref.read(outboxProvider.notifier).flush()); // online now: send queued shared prices too
     return prices['as_of'] as String?;
   }
 }
@@ -665,8 +669,10 @@ class MyPricesNotifier extends Notifier<List<Json>> {
   @override
   List<Json> build() => ((ref.read(storeProvider).read('my_prices')?['items'] as List?) ?? []).cast<Json>();
 
-  Future<void> _save(List<Json> items) async {
-    await ref.read(storeProvider).write('my_prices', {'items': items});
+  Future<void> _save(List<Json> items, {String? clearedAt}) async {
+    final store = ref.read(storeProvider);
+    final cleared = clearedAt ?? store.read('my_prices')?['cleared_at'];
+    await store.write('my_prices', {'items': items, 'cleared_at': ?cleared});
     state = items;
   }
 
@@ -699,6 +705,7 @@ class MyPricesNotifier extends Notifier<List<Json>> {
       'observed_at': ref.read(clockProvider)().toIso8601String(),
     };
     await _save([...state, obs]);
+    await ref.read(outboxProvider.notifier).enqueueMyPrices([obs], source: 'list');
     // Mark the list item with what was paid (the plan itself is re-optimised on the next generation/replace).
     final list = ref.read(shoppingProvider).value;
     if (list != null) {
@@ -750,12 +757,153 @@ class MyPricesNotifier extends Notifier<List<Json>> {
     if (added.isEmpty) return 0;
     await _save([...state, ...added]);
     await ref.read(receiptNamesProvider.notifier).replace(learned);
+    await ref.read(outboxProvider.notifier).enqueueMyPrices(added, source: 'receipt');
     ref.invalidate(recipeProvider);
     return added.length;
   }
 
-  Future<void> clear() => _save([]);
+  /// A price entered while adding a product (pantry). Known chains become "my prices" used by the planner; a store
+  /// typed by hand is only shared (with consent), because the planner needs a store from the catalog.
+  Future<void> addManual({
+    required int ingredientId,
+    required int packageMilli,
+    required int priceGrosze,
+    String? storeCode,
+    String? storeName,
+    String? storeOsmId,
+    int? regularPriceGrosze,
+    bool discounted = false,
+    bool loyaltyCard = false,
+  }) async {
+    final cat = await ref.read(catalogProvider.future);
+    final ing = cat.ingredients[ingredientId];
+    final store = storeCode == null ? null : cat.storesByCode[storeCode];
+    if (ing == null || priceGrosze <= 0 || packageMilli <= 0 || (store == null && (storeName ?? '').trim().isEmpty)) {
+      throw ApiException('invalid_price', 'Missing price data');
+    }
+    final obs = <String, dynamic>{
+      'id': ref.read(storeProvider).nextId('my_price'),
+      'ingredient_id': ing.id,
+      'store_id': store?.id,
+      'store_code': store?.code,
+      'store_name': store == null ? storeName!.trim() : null,
+      'store_osm_id': storeOsmId,
+      'product_name': ing.name('pl'),
+      'unit': ing.unit,
+      'package_milli': packageMilli,
+      'price': priceGrosze,
+      'regular_price': regularPriceGrosze,
+      'package_count': 1,
+      'total_grosze': priceGrosze,
+      'discounted': discounted,
+      'loyalty_card': loyaltyCard,
+      'observed_at': ref.read(clockProvider)().toIso8601String(),
+      'source': 'pantry',
+    };
+    if (store != null) {
+      await _save([...state, obs]);
+      ref.invalidate(recipeProvider);
+    }
+    await ref.read(outboxProvider.notifier).enqueueMyPrices([obs], source: 'pantry');
+  }
+
+  /// Clearing is remembered (date), so a Google Drive sync does not bring the deleted prices back.
+  Future<void> clear() => _save([], clearedAt: ref.read(clockProvider)().toUtc().toIso8601String());
 }
+
+// ------------------------------------------------------------------ sharing prices with the server (consent)
+
+/// {consent: bool, asked: bool, device_id: random install id}. Nothing is sent without consent.
+class SharingNotifier extends Notifier<Json> {
+  @override
+  Json build() {
+    final s = Map<String, dynamic>.from(ref.read(storeProvider).read('sharing') ?? {});
+    s.putIfAbsent('consent', () => false);
+    s.putIfAbsent('asked', () => false);
+    s.putIfAbsent('device_id', () => const Uuid().v4());
+    return s;
+  }
+
+  bool get consent => state['consent'] == true;
+  String get deviceId => state['device_id'] as String;
+
+  Future<void> _save(Json s) async {
+    await ref.read(storeProvider).write('sharing', s);
+    state = s;
+  }
+
+  Future<void> setConsent(bool v) async {
+    await _save({...state, 'consent': v, 'asked': true});
+    if (v) {
+      await ref.read(outboxProvider.notifier).flush();
+    } else {
+      await ref.read(outboxProvider.notifier).clear();
+    }
+  }
+
+  /// Withdraw: delete everything this install has shared from the server. Returns the number deleted.
+  Future<int> deleteShared() async {
+    final res = await ref.read(apiProvider).post<Json>('/observations/delete', {'device_id': deviceId});
+    return (res['deleted'] as num?)?.toInt() ?? 0;
+  }
+}
+
+final sharingProvider = NotifierProvider<SharingNotifier, Json>(SharingNotifier.new);
+
+/// Prices waiting to be sent (kept across restarts; sent when the server is reachable).
+class OutboxNotifier extends Notifier<List<Json>> {
+  @override
+  List<Json> build() => ((ref.read(storeProvider).read('observation_outbox')?['items'] as List?) ?? []).cast<Json>();
+
+  Future<void> _save(List<Json> items) async {
+    await ref.read(storeProvider).write('observation_outbox', {'items': items});
+    state = items;
+  }
+
+  Future<void> clear() => _save([]);
+
+  Future<void> enqueueMyPrices(List<Json> prices, {required String source}) async {
+    if (!ref.read(sharingProvider.notifier).consent || prices.isEmpty) return;
+    final cat = await ref.read(catalogProvider.future);
+    final items = <Json>[
+      for (final p in prices)
+        if (cat.ingredients[p['ingredient_id']] case final ing?)
+          {
+            'ingredient_code': ing.code,
+            if (p['store_code'] != null) 'store_code': p['store_code'],
+            if (p['store_name'] != null) 'store_name': p['store_name'],
+            if (p['store_osm_id'] != null) 'store_osm_id': p['store_osm_id'],
+            'package_milli': p['package_milli'],
+            'price_grosze': p['price'],
+            if (p['regular_price'] != null) 'regular_price_grosze': p['regular_price'],
+            'discounted': p['discounted'] == true,
+            'loyalty_card': p['loyalty_card'] == true,
+            'observed_at': p['observed_at'],
+            'source': source,
+          },
+    ];
+    await _save([...state, ...items]);
+    unawaited(flush());
+  }
+
+  /// Sends queued prices. Returns how many were sent; offline/server errors keep them queued.
+  Future<int> flush() async {
+    if (state.isEmpty || !ref.read(sharingProvider.notifier).consent) return 0;
+    final batch = state.take(100).toList();
+    try {
+      await ref.read(apiProvider).post<Json>('/observations', {
+        'device_id': ref.read(sharingProvider.notifier).deviceId,
+        'items': batch,
+      });
+    } catch (_) {
+      return 0; // no internet / server down: try again later
+    }
+    await _save(state.skip(batch.length).toList());
+    return batch.length + (state.isEmpty ? 0 : await flush());
+  }
+}
+
+final outboxProvider = NotifierProvider<OutboxNotifier, List<Json>>(OutboxNotifier.new);
 
 /// One reviewed receipt line to be stored as the user's own price.
 class ReceiptPriceInput {
@@ -794,3 +942,97 @@ final myPricesProvider = NotifierProvider<MyPricesNotifier, List<Json>>(MyPrices
 /// Catalog used for any calculation: bundled/downloaded snapshot + the user's own paid prices.
 Future<Catalog> effectiveCatalog(Ref ref) async =>
     withMyPrices(await ref.read(catalogProvider.future), ref.read(myPricesProvider));
+
+// ------------------------------------------------------------------ Google Drive sync (optional, user-initiated)
+
+final accountProvider = Provider<AccountApi>((ref) => GoogleAccount.instance);
+final cloudStoreProvider = Provider<CloudStore>((ref) => DriveAppData(() => GoogleAccount.instance.accessToken()));
+
+/// Whether this build can link a Google account (Android/iOS with an OAuth client id). Overridden in tests.
+final googleSyncSupportedProvider = Provider<bool>((ref) => GoogleAccount.supported);
+
+/// Per-device link state: {email, last_sync_at, last_error}. Not synced itself.
+class SyncNotifier extends Notifier<Json> {
+  bool _running = false;
+
+  @override
+  Json build() => Map<String, dynamic>.from(ref.read(storeProvider).read('google_sync') ?? {});
+
+  bool get linked => state['email'] != null;
+
+  Future<void> _save(Json s) async {
+    await ref.read(storeProvider).write('google_sync', s);
+    state = s;
+  }
+
+  /// Signs in and returns when the Drive copy was last updated (null: no copy yet), so the UI can ask
+  /// whether to restore it or merge it with this phone's data.
+  Future<String?> link() async {
+    final email = await ref.read(accountProvider).signIn();
+    await _save({'email': email});
+    final remote = await ref.read(cloudStoreProvider).download();
+    return remote?['updated_at'] as String?;
+  }
+
+  /// Merge with (or [restore] from) the Drive copy, then upload the merged copy. Returns the changed documents.
+  Future<List<String>> sync({bool restore = false}) async {
+    if (!linked || _running) return const [];
+    _running = true;
+    try {
+      final store = ref.read(storeProvider);
+      final now = ref.read(clockProvider)().toUtc();
+      final cloud = ref.read(cloudStoreProvider);
+      final remote = await cloud.download();
+      if (remote != null && (remote['format'] as num? ?? 0) > syncFormat) {
+        throw ApiException('sync_format', 'Update the app to sync with this Google Drive copy');
+      }
+      final res = mergeSnapshots(buildSnapshot(store, now), remote, now, restore: restore);
+      final keys = (res.snapshot['keys'] as Map).cast<String, dynamic>();
+      for (final e in res.changedLocally.entries) {
+        final mtime = DateTime.tryParse(((keys[e.key] as Map?)?['mtime'] as String?) ?? '') ?? now;
+        await store.write(e.key, e.value, modifiedAt: mtime);
+      }
+      await cloud.upload(res.snapshot);
+      await _save({...state, 'last_sync_at': now.toIso8601String(), 'last_error': null});
+      if (res.changedLocally.isNotEmpty) {
+        ref
+          ..invalidate(sessionProvider)
+          ..invalidate(planProvider)
+          ..invalidate(shoppingProvider)
+          ..invalidate(pantryProvider)
+          ..invalidate(favoritesProvider)
+          ..invalidate(ratingsProvider)
+          ..invalidate(myPricesProvider)
+          ..invalidate(receiptNamesProvider);
+      }
+      return res.changedLocally.keys.toList();
+    } catch (e) {
+      await _save({...state, 'last_error': '$e'});
+      rethrow;
+    } finally {
+      _running = false;
+    }
+  }
+
+  /// Background sync at app start (silent; never shows a sign-in screen).
+  Future<void> syncQuietly() async {
+    if (!linked || !ref.read(googleSyncSupportedProvider)) return;
+    try {
+      if (await ref.read(accountProvider).restore() == null) return;
+      await sync();
+    } catch (_) {
+      // offline or token expired: the next start / manual sync will retry
+    }
+  }
+
+  /// Stops syncing on this phone (the Drive copy stays; the user can delete it in Google Drive settings).
+  Future<void> unlink() async {
+    try {
+      await ref.read(accountProvider).signOut();
+    } finally {
+      await _save({});
+    }
+  }
+}
+
+final syncProvider = NotifierProvider<SyncNotifier, Json>(SyncNotifier.new);

@@ -12,7 +12,7 @@ import 'package:dobry_koszyk/router.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Key, Scrollable, Size;
+import 'package:material_ui/material_ui.dart' show CustomScrollView, Icons, Key, Scrollable, Size, TextField;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -45,6 +45,14 @@ Map<String, dynamic> readyProfile() {
   p['equipment'] = ['electric_stove', 'oven', 'fridge'];
   p['budget'] = {'amount_grosze': 20000, 'period': 'week'};
   return p;
+}
+
+/// Like pumpAndSettle, but lets real async work (storage, providers) finish and tolerates spinners.
+Future<void> settle(WidgetTester tester, {int rounds = 8}) async {
+  for (var i = 0; i < rounds; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    await tester.pump(const Duration(milliseconds: 100));
+  }
 }
 
 void main() {
@@ -189,7 +197,10 @@ void main() {
     );
     expect(find.textContaining('Not recognised'), findsOneWidget); // the paper bag is not food
     await tester.tap(find.byKey(const Key('receipt-save')));
-    for (var i = 0; i < 40 && container.read(myPricesProvider).isEmpty; i++) {
+    await tester.pumpAndSettle();
+    expect(find.text('Help others with prices?'), findsOneWidget); // asked once, before the first shared price
+    await tester.tap(find.text('Share'));
+    for (var i = 0; i < 40 && container.read(outboxProvider).length < 4; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 50));
     }
@@ -201,6 +212,60 @@ void main() {
     final butter = saved.firstWhere((p) => p['product_name'] == 'Masło Ekstra 200g');
     expect((butter['price'], butter['discounted']), (599, true));
     expect(container.read(receiptNamesProvider), hasLength(4));
+    // Consent given → queued for the server (the fake server is unreachable, so they stay queued for later).
+    final queued = container.read(outboxProvider);
+    expect(queued, hasLength(4));
+    expect(queued.first.keys, isNot(contains('device_id'))); // the install id travels once per batch, not per item
+    expect(queued.map((q) => q['ingredient_code']), containsAll(['milk', 'banana', 'butter', 'eggs']));
+    expect(queued.firstWhere((q) => q['ingredient_code'] == 'butter')['discounted'], isTrue);
+  });
+
+  testWidgets('adding a product with its price: store, discount, loyalty card; no sharing without consent', (
+    tester,
+  ) async {
+    await tester.pumpWidget(await scope(local: {'profile': readyProfile()}, lang: 'en'));
+    await settle(tester);
+    final container = ProviderScope.containerOf(tester.element(find.byType(DobryKoszykApp)));
+    await tester.runAsync(() => container.read(catalogProvider.future));
+    container.read(routerProvider).go('/pantry');
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.add).first);
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).first, 'masło');
+    await settle(tester);
+    await tester.tap(find.text('Butter').first);
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Amount'), '200');
+    await tester.tap(find.byKey(const Key('add-price-toggle')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('price-amount')), '5,99');
+    await tester.tap(find.text('Store').last);
+    await settle(tester);
+    await tester.tap(find.text('Lidl').last);
+    await settle(tester);
+    await tester.ensureVisible(find.text('Discounted price'));
+    await tester.tap(find.text('Discounted price'));
+    await settle(tester);
+    await tester.ensureVisible(find.widgetWithText(TextField, 'Regular price, if you know it (PLN)'));
+    await tester.enterText(find.widgetWithText(TextField, 'Regular price, if you know it (PLN)'), '7,99');
+    await tester.ensureVisible(find.text('With a loyalty card'));
+    await tester.tap(find.text('With a loyalty card'));
+    await settle(tester);
+    await tester.ensureVisible(find.byKey(const Key('pantry-save')));
+    await tester.tap(find.byKey(const Key('pantry-save')));
+    await settle(tester);
+    await tester.tap(find.text('Not now'));
+    for (var i = 0; i < 40 && container.read(myPricesProvider).isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final p = container.read(myPricesProvider).single;
+    expect(
+      (p['store_code'], p['package_milli'], p['price'], p['regular_price'], p['discounted'], p['loyalty_card']),
+      ('lidl', 200000, 599, 799, true, true),
+    );
+    expect(container.read(outboxProvider), isEmpty); // no consent → nothing queued for the server
+    expect(container.read(sharingProvider)['asked'], isTrue);
   });
 
   test('all three locales load', () async {

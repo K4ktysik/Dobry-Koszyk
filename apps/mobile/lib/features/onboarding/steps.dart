@@ -7,6 +7,7 @@ import '../../data/providers.dart';
 import '../../design/badges.dart';
 import '../../design/inputs.dart';
 import '../../design/states.dart';
+import '../shared/price_entry.dart';
 import 'onboarding_screen.dart';
 
 Widget buildStep(int step, GlobalKey<OnboardingStepState> key, Json profile) => switch (step) {
@@ -1009,12 +1010,14 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
   bool unknown = false;
   DateTime? expires;
   bool saving = false;
+  bool withPrice = false;
+  final price = PriceEntryValue();
 
   @override
   Widget build(BuildContext context) {
     final t = Labels.of(context).t;
     final results = ref.watch(ingredientSearchProvider(query));
-    return Padding(
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(context).bottom + 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1098,13 +1101,28 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
                 if (d != null) setState(() => expires = d);
               },
             ),
+            CheckboxListTile(
+              key: const Key('add-price-toggle'),
+              contentPadding: EdgeInsets.zero,
+              value: withPrice,
+              title: Text(t.addPriceToggle),
+              onChanged: (v) => setState(() => withPrice = v ?? false),
+            ),
+            if (withPrice) ...[
+              if (unknown)
+                Text(t.priceNeedsQuantity, style: TextStyle(color: Theme.of(context).colorScheme.error))
+              else
+                PriceEntryFields(value: price, onChanged: () => setState(() {})),
+            ],
             const SizedBox(height: 12),
             FilledButton(
-              onPressed: saving
+              key: const Key('pantry-save'),
+              onPressed: saving || (withPrice && (unknown || !price.valid))
                   ? null
                   : () async {
                       final q = num.tryParse(qty.text.replaceAll(',', '.'));
                       if (!unknown && (q == null || q <= 0)) return;
+                      if (withPrice) await ensureSharingAsked(context, ref);
                       setState(() => saving = true);
                       try {
                         await ref.read(pantryProvider.notifier).add({
@@ -1113,6 +1131,25 @@ class _AddPantrySheetState extends ConsumerState<_AddPantrySheet> {
                           'unit': unit,
                           if (expires != null) 'expires_on': expires!.toIso8601String().substring(0, 10),
                         });
+                        if (withPrice && q != null) {
+                          final factor = switch (unit) {
+                            'kg' || 'l' => 1000,
+                            _ => 1,
+                          };
+                          await ref
+                              .read(myPricesProvider.notifier)
+                              .addManual(
+                                ingredientId: picked!['id'] as int,
+                                packageMilli: (q * factor * 1000).round(),
+                                priceGrosze: price.priceGrosze!,
+                                storeCode: price.storeCode,
+                                storeName: price.storeName,
+                                storeOsmId: price.storeOsmId,
+                                regularPriceGrosze: price.regularPriceGrosze,
+                                discounted: price.discounted,
+                                loyaltyCard: price.loyaltyCard,
+                              );
+                        }
                         if (context.mounted) Navigator.pop(context);
                       } finally {
                         if (mounted) setState(() => saving = false);

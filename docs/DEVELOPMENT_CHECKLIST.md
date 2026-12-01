@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 207 tasks** · BLOCKED: 7 · DONE: 140 · IN_PROGRESS: 3 · TESTING: 1 · TODO: 56
+**Total: 216 tasks** · BLOCKED: 7 · DONE: 146 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 56
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -254,6 +254,15 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S12-09 | Source ranking my_price > official > crowd > demo (app + backend) | P0 | S12-07 | DONE | pricing.dart, planner.py | - | test_source_ranking_per_store |
 | S12-10 | Basket freshness indicator (confirmed ≤14 days) | P1 | S12-08 | DONE | mobile plan | - | - |
 | S12-11 | Share own prices to Open Prices (opt-in) | P2 | S12-08 | TODO | mobile+backend | needs OFF account/token | - |
+| S13-01 | Crowd price observations API (consent, anonymous device hash, plausibility, review queue) | P0 | S12-08 | DONE | backend/api/v1/observations.py, services/crowd.py | accepted/review/rejected | test_crowd |
+| S13-02 | Aggregate crowd prices into user_observed offers (≥2 devices, median, worker every 30 min) | P0 | S13-01 | DONE | services/crowd.py, workers | published to all users via /catalog/prices | test_crowd + docker E2E |
+| S13-03 | Admin moderation of crowd prices (API) | P1 | S13-01 | DONE | api/v1/admin.py | accept/reject + audit | test_crowd |
+| S13-04 | Admin panel UI for crowd moderation | P2 | S13-03 | TODO | apps/admin | - | - |
+| S13-05 | Stores near me (OSM Overpass via server, coords rounded ~1 km, cached) | P1 | S13-01 | DONE | services/nearby.py, price_entry.dart | exact distance computed on the phone | test_crowd (fake Overpass) |
+| S13-06 | Price fields when adding a product (store list/typed/nearby, discount, regular price, loyalty card) | P0 | S12-08 | DONE | features/shared/price_entry.dart | my price for chains; shared if consented | app_test |
+| S13-07 | Sharing consent + offline outbox + withdraw/delete | P0 | S13-01 | DONE | providers.dart, profile | nothing sent without consent | app_test |
+| S13-08 | Google Drive backup & sync (appDataFolder, merge rules, restore on new phone) | P1 | S11-01 | TESTING | core/google_drive.dart, data/sync.dart | merge unit tests + two-phone fake Drive | sync_test; real Google pending owner setup |
+| S13-09 | Windows server: PowerShell script + guide (Docker Desktop, tunnel options, Google Cloud setup) | P0 | S9-01 | TESTING | scripts/windows/server.ps1, docs/WINDOWS_SERVER.md | compose stack verified in Linux; script not run on Windows | docker E2E |
 | S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation
@@ -261,7 +270,7 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | ID | Task | Prio | Deps | Status | Components | Done when | Tests |
 |---|---|---|---|---|---|---|---|
 | S9-01 | App icon & splash | P1 | S1-12 | TODO | mobile | - | - |
-| S9-02 | Android release signing config | P0 | S8-07 | TODO | mobile/android | key outside git | - |
+| S9-02 | Android release signing config (key.properties from CI secrets) | P0 | S8-07 | IN_PROGRESS | mobile/android, ci | key outside git; owner must create the keystore + secrets (WINDOWS_SERVER.md §7.1) | - |
 | S9-03 | APK + AAB release builds | P0 | S9-02 | TODO | ci | artifacts | CI |
 | S9-04 | iOS build preparation | P1 | S8-08 | TODO | mobile/ios | - | - |
 | S9-05 | Store screenshots & descriptions PL/EN | P2 | S9-03 | TODO | marketing | - | - |

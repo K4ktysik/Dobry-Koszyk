@@ -50,6 +50,19 @@ def _daily_open_data() -> None:
             log.exception("daily open-data sync failed")
 
 
+def _crowd() -> None:
+    """Publish prices shared by users (with consent) once enough independent devices agree."""
+    from app.services.crowd import run_crowd_aggregation
+
+    with SessionLocal() as db:
+        try:
+            job = run_crowd_aggregation(db)
+            db.commit()
+            log.info("crowd prices: %s", job.stats)
+        except Exception:  # noqa: BLE001 - keep the scheduler alive, record the failure
+            log.exception("crowd aggregation failed")
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO)
     s = get_settings()
@@ -57,6 +70,9 @@ def main() -> None:
     sched.add_job(
         refresh_all, "interval", minutes=s.provider_refresh_minutes, max_instances=1, coalesce=True, next_run_time=None
     )
+    # Open Prices + Open Food Facts + dated snapshot, once a day (off-peak, polite to the open-data servers).
+    sched.add_job(_daily_open_data, "cron", hour=5, minute=37, max_instances=1, coalesce=True)
+    sched.add_job(_crowd, "interval", minutes=s.crowd_refresh_minutes, max_instances=1, coalesce=True)
     log.info("scheduler started, interval=%s min", s.provider_refresh_minutes)
     refresh_all()
     sched.start()

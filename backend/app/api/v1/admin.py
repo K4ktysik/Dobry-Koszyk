@@ -13,7 +13,7 @@ from app.api.deps import admin_user
 from app.core.db import get_db
 from app.core.errors import AppError, NotFound
 from app.core.money import pln_to_grosze
-from app.models import AuditLog, DataSource, ImportJob, Ingredient, Product, ProductOffer, Store, User
+from app.models import AuditLog, DataSource, ImportJob, Ingredient, PriceObservation, Product, ProductOffer, Store, User
 from app.providers.manual_import import ManualImportProvider, OfferIn, PromotionIn, parse_csv, parse_json
 from app.providers.registry import scheduled_providers
 from app.services.accounts import audit
@@ -251,3 +251,74 @@ def stats(db: Session = Depends(get_db), admin: User = Depends(admin_user)):
 
 
 _ = PromotionIn  # re-exported for OpenAPI schema generation
+
+
+# ------------------------------------------------------------------ crowd prices (moderation)
+
+
+@router.get("/observations")
+def list_observations(
+    status: Literal["accepted", "review", "rejected"] = "review",
+    limit: int = 200,
+    db: Session = Depends(get_db),
+    admin: User = Depends(admin_user),
+):
+    rows = db.scalars(
+        select(PriceObservation)
+        .where(PriceObservation.status == status)
+        .order_by(PriceObservation.received_at.desc())
+        .limit(min(limit, 1000))
+    ).all()
+    ings = {i.id: i.code for i in db.scalars(select(Ingredient))}
+    stores = {s.id: s.code for s in db.scalars(select(Store))}
+    return {
+        "items": [
+            {
+                "id": o.id,
+                "ingredient": ings.get(o.ingredient_id),
+                "store": stores.get(o.store_id) if o.store_id else None,
+                "store_name": o.store_name,
+                "package_milli": o.package_milli,
+                "price_grosze": o.price_grosze,
+                "regular_price_grosze": o.regular_price_grosze,
+                "discounted": o.discounted,
+                "loyalty_card": o.loyalty_card,
+                "source": o.source,
+                "observed_at": o.observed_at,
+                "status": o.status,
+                "reason": o.status_reason,
+            }
+            for o in rows
+        ]
+    }
+
+
+class ObservationStatus(BaseModel):
+    status: Literal["accepted", "rejected"]
+
+
+@router.patch("/observations/{obs_id}")
+def moderate_observation(
+    obs_id: int, body: ObservationStatus, db: Session = Depends(get_db), admin: User = Depends(admin_user)
+):
+    o = db.get(PriceObservation, obs_id)
+    if o is None:
+        raise NotFound("Observation not found")
+    if body.status == "accepted" and o.store_id is None:
+        raise AppError("Assign a known store chain first", code="unknown_chain")
+    before = {"status": o.status}
+    o.status, o.status_reason = body.status, "moderated"
+    audit(db, admin.id, "moderate", "price_observations", o.id, before=before, after={"status": o.status})
+    db.commit()
+    return {"id": o.id, "status": o.status}
+
+
+@router.post("/crowd/aggregate")
+def aggregate_crowd(db: Session = Depends(get_db), admin: User = Depends(admin_user)):
+    """Publish crowd prices now (the worker also does this every DK_CROWD_REFRESH_MINUTES)."""
+    from app.services.crowd import run_crowd_aggregation
+
+    job = run_crowd_aggregation(db)
+    audit(db, admin.id, "aggregate", "import_jobs", job.id, after={"stats": job.stats})
+    db.commit()
+    return _job(job)

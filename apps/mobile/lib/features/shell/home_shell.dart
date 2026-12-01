@@ -1,11 +1,32 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-class HomeShell extends StatelessWidget {
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
+
+  @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  StatefulNavigationShell get shell => widget.shell;
+
+  @override
+  void initState() {
+    super.initState();
+    // Background jobs when the app opens: send shared prices queued offline, sync with Google Drive if linked.
+    Future.microtask(() async {
+      if (!mounted) return;
+      await ref.read(outboxProvider.notifier).flush();
+      if (!mounted) return;
+      await ref.read(syncProvider.notifier).syncQuietly();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

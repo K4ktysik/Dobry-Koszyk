@@ -26,3 +26,17 @@ manual items/sync are idempotent via `client_uuid`. Rate limit: `DK_RATE_LIMIT_P
 Planned groups not yet implemented: `/receipts`, `/statistics`, `/notifications`, `/nutrition` (separate), `/budgets` (covered by profiles).
 Access control: every household resource checks the caller's role (`viewer` read, `editor` write, `owner` roles);
 foreign resources return 404.
+
+## Crowd prices and nearby stores (0.8.0)
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/v1/observations` | none (anonymous install id) | `{device_id, items:[{ingredient_code, store_code? \| store_name?, store_osm_id?, package_milli, price_grosze, regular_price_grosze?, discounted, loyalty_card, observed_at, source}]}` → per item `accepted` / `review` (implausible, unknown chain) / `rejected` (reason). Max 100 items per call, 300 per device per day. Sent by the app only with the user's consent. |
+| POST | `/api/v1/observations/delete` | none | `{device_id}` → deletes everything this install shared (consent withdrawal). |
+| GET | `/api/v1/stores/nearby?lat&lon&radius_m` | none | Grocery stores from OpenStreetMap; coordinates rounded to 2 decimals before querying Overpass, never stored; returns `store_code` for known chains and coordinates so the app sorts by exact distance locally. 503 when the map service is unreachable. |
+| GET | `/api/v1/admin/observations?status=review` | admin | Moderation queue. |
+| PATCH | `/api/v1/admin/observations/{id}` | admin | `{status: accepted \| rejected}` (audited). |
+| POST | `/api/v1/admin/crowd/aggregate` | admin | Publish crowd prices now (the worker does it every `DK_CROWD_REFRESH_MINUTES`). |
+
+Published crowd prices appear in `/api/v1/catalog/prices` as offers with `confidence: "user_observed"` (product name
+"… (ceny użytkowników)"), dated with the newest observation.

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.8.0] — 2026-12-01 — shared prices, Google Drive, Windows server
+### Added
+- "Add the price" when adding a product: price, store (list, typed by hand or "stores near me" from OpenStreetMap),
+  discounted price + regular price, loyalty card. Known chains become your own prices for planning.
+- Sharing prices with the server (asked once, opt-in, anonymous; offline queue; delete what you shared). The server
+  publishes a store price to all users when ≥2 devices agree (median), with moderation for implausible prices.
+- Backup & sync in your own Google Drive (hidden app folder): restore on a new phone, merge between phones.
+- Windows server: `scripts/windows/server.ps1` (start/status/logs/update/admin/firewall) and docs/WINDOWS_SERVER.md
+  (Docker Desktop, access from the internet, Google Cloud setup, signing key, backups).
+- CI: release signing from secrets, Google client id from a repository variable, SHA-1 printed in the log.
+### Fixed
+- The daily open-data job was defined but never scheduled in the worker.
+- The add-product sheet did not scroll (fields could fall off small screens).
+- Database port of the compose stack bound to localhost only (configurable `DB_HOST_PORT`); LF line endings enforced
+  for shell scripts so a Windows checkout still runs in Linux containers.
+
 ## [0.7.1] — 2026-12-01
 ### Fixed
 - Receipt scanning crashed in the release APK ("NullPointerException … getClass() on a null object reference"):

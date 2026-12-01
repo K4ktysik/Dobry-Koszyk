@@ -632,6 +632,82 @@
     }
   },
   "receiptStoreUnknown": "Wybierz sklep",
+  "addPriceToggle": "Podaj cenę",
+  "priceForQuantity": "Cena za tę ilość (zł)",
+  "priceNeedsQuantity": "Podaj ilość — cena dotyczy tej ilości.",
+  "storeOther": "Inny sklep…",
+  "storeOtherName": "Nazwa sklepu",
+  "storesNearby": "Sklepy w pobliżu",
+  "storesNearbyHelp": "Lokalizacja jest zaokrąglana do ok. 1 km, wysyłana tylko do Twojego serwera i nie jest zapisywana. Dane sklepów: © OpenStreetMap (ODbL).",
+  "storesNearbyFailed": "Nie udało się pobrać sklepów w pobliżu (potrzebny internet i serwer).",
+  "storesNearbyNone": "Brak sklepów w promieniu 1,5 km.",
+  "locationDenied": "Brak dostępu do lokalizacji. Wybierz sklep z listy.",
+  "priceDiscounted": "Cena promocyjna",
+  "regularPriceOptional": "Cena regularna, jeśli znasz (zł)",
+  "withLoyaltyCard": "Z kartą lojalnościową",
+  "shareTitle": "Udostępniaj ceny (anonimowo)",
+  "shareHelp": "Na serwer trafia tylko produkt, sklep, cena i data — bez konta, imienia i lokalizacji. Ceny potwierdzone przez kilka osób trafią do wszystkich użytkowników.",
+  "shareAskTitle": "Pomóc innym z cenami?",
+  "shareAskBody": "Możemy anonimowo wysyłać Twoje ceny na serwer, żeby uściślić ceny dla wszystkich. Wysyłamy tylko produkt, sklep, cenę i datę. Zmienisz to w profilu.",
+  "shareYes": "Udostępniaj",
+  "shareNo": "Nie teraz",
+  "shareDelete": "Usuń z serwera ceny, które wysłałem",
+  "shareDeleted": "Usunięto z serwera: {count}",
+  "@shareDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePending": "Czeka na wysłanie: {count}",
+  "@sharePending": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "priceSavedShort": "Zapisano z ceną.",
+  "syncTitle": "Kopia i synchronizacja (Google Drive)",
+  "syncHelp": "Twoje dane (profil — w tym alergie i dieta — plany, listy, zapasy, ceny) są zapisywane w ukrytym folderze aplikacji na Twoim Dysku Google. Ma do nich dostęp tylko ta aplikacja; nasz serwer w tym nie uczestniczy.",
+  "syncUnsupported": "Dostępne w aplikacji na Androida/iOS zbudowanej z konfiguracją Google (patrz instrukcja serwera).",
+  "syncSignIn": "Zaloguj przez Google",
+  "syncConsentTitle": "Zapisywać dane na Twoim Dysku Google?",
+  "syncFoundTitle": "Na Dysku jest kopia z {date}",
+  "@syncFoundTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFoundBody": "Przywrócić ją na tym telefonie (zastąpi dane tutaj) czy połączyć z danymi tego telefonu?",
+  "syncRestore": "Przywróć",
+  "syncMerge": "Połącz",
+  "syncNow": "Synchronizuj teraz",
+  "syncStatus": "Konto: {email} · ostatnio: {date}",
+  "@syncStatus": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "jeszcze nie",
+  "syncDone": "Zsynchronizowano.",
+  "syncUnlink": "Odłącz konto Google",
+  "syncFailed": "Synchronizacja nie powiodła się: {error}",
+  "@syncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "myPricesTitle": "Moje ceny ({count})",
   "@myPricesTitle": {
     "placeholders": {

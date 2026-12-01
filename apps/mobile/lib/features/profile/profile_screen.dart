@@ -12,6 +12,7 @@ import '../../data/providers.dart';
 import '../../design/badges.dart';
 import '../../design/states.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'sync_section.dart';
 import 'server_dialog.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -152,12 +153,40 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         child: Text(t.clearMyPrices),
                       ),
               ),
+              SwitchListTile(
+                key: const Key('share-prices'),
+                secondary: const Icon(Icons.groups_outlined),
+                title: Text(t.shareTitle),
+                subtitle: Text(
+                  [
+                    t.shareHelp,
+                    if (ref.watch(outboxProvider).isNotEmpty) t.sharePending('${ref.watch(outboxProvider).length}'),
+                  ].join('\n'),
+                ),
+                isThreeLine: true,
+                value: ref.watch(sharingProvider)['consent'] == true,
+                onChanged: (v) => ref.read(sharingProvider.notifier).setConsent(v),
+              ),
+              ListTile(
+                leading: const Icon(Icons.delete_sweep_outlined),
+                title: Text(t.shareDelete),
+                onTap: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  try {
+                    final n = await ref.read(sharingProvider.notifier).deleteShared();
+                    messenger.showSnackBar(SnackBar(content: Text(t.shareDeleted('$n'))));
+                  } catch (e) {
+                    messenger.showSnackBar(SnackBar(content: Text('$e')));
+                  }
+                },
+              ),
               ListTile(
                 leading: const Icon(Icons.document_scanner_outlined),
                 title: Text(t.receiptScan),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/receipt'),
               ),
+              const GoogleSyncSection(),
               section(t.dataSources),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

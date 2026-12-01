@@ -26,7 +26,13 @@ from app.providers.base import NormalizedOffer, ProviderUnavailable, StoreDataPr
 
 AUTO_MATCH_MIN_CONFIDENCE = 80  # products below this need manual moderation before the planner uses them
 STATUS_RANK = {"none": 0, "demo": 1, "observed": 2, "manual": 3, "live": 4}
-KIND_TO_STORE_STATUS = {"demo": "demo", "open_data": "observed", "manual": "manual", "provider": "live"}
+KIND_TO_STORE_STATUS = {
+    "demo": "demo",
+    "open_data": "observed",
+    "crowd": "observed",
+    "manual": "manual",
+    "provider": "live",
+}
 
 
 def ensure_data_source(db: Session, provider: StoreDataProvider) -> DataSource:
