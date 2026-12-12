@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6–11: automatic backup of the app's data to the phone owner's Google account (no setup needed).
+     All user data lives in SharedPreferences. Excluded: secure storage (its encryption keys never leave the
+     device, so a restored copy could not be decrypted and would crash the app). -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+</full-backup-content>

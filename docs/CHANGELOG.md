@@ -1,5 +1,18 @@
 # Changelog
 
+## [lite 1.0.0] — 2026-12-12 — Dobry Koszyk Lite (offline app, `apps/lite`)
+### Added
+- Separate, fully offline app: pantry (expiry dates, locations, minimum stock → shopping list, expiry reminders),
+  receipt scanning (on-device OCR) → purchase history + pantry, prices you paid per store on the phone,
+  shopping list with "≈ total per store" and "cheapest mix", finish shopping → purchase + pantry,
+  spending per month (stores, categories, wasted food, budget), price history, loyalty cards with barcode,
+  barcode scanner for products, own products (brand, variant, package) and own stores.
+- Backup: file (share / clipboard), Android Auto Backup and optional Google Drive sync (`dobry-koszyk-lite-sync.json`
+  in the app's hidden Drive folder). Internet is used only for Google sync.
+- No server, no recipes, no estimated prices: every price shown is one the user paid.
+- Same applicationId and signing key as the full app: installs over it and takes over its pantry, prices, products,
+  stores and receipt names once.
+
 ## [0.11.1] — 2026-12-12 — backup file
 ### Added
 - Profile → Backup: save a backup file (share sheet: Google Drive, Files, a chat…), copy to clipboard, restore from

@@ -34,3 +34,6 @@
 | K-30 | Per-IP limits treat users behind one NAT/carrier IP as one client (1000 shared prices/day per IP) | Heavy sharing from one network may be throttled | raise DK_CROWD_IP_ITEMS_PER_DAY |
 | K-31 | Prices of generic/own products not linked to an ingredient are stored and shared, but not yet published back to users (only ingredient prices are aggregated) | No crowd "typical price" for e.g. cola yet | aggregate generic products (S13-12) |
 | K-32 | The generic product list (190) is hand-made; OFF brand search needs internet + server | Rare products need "Create product" | grow the list from receipts |
+| K-33 | Lite and full app share one applicationId: only one can be installed; going back from lite to the full app needs uninstall (lower versionCode) and loses lite data unless backed up | Cannot run both side by side | backup file / Google Drive before switching |
+| K-34 | Lite receipt matching uses the bundled product list (308) + names learned from earlier receipts; new receipts need a few manual picks | First receipts take longer to review | learned names are reused |
+| K-35 | Lite expiry dates are defaults per product/category (e.g. frozen +90 days), not read from packaging | Dates may need a tap to correct | "Change expiry" on the item |

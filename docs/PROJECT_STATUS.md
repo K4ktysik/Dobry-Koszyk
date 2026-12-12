@@ -1,6 +1,14 @@
 # Project status
 
-_Last updated: 2026-12-01 (iteration 11 — exclusions after onboarding)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-12 (iteration 12 — Lite app)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 12 — Dobry Koszyk Lite (`apps/lite`)
+- Offline app: pantry, receipts → pantry + own prices, shopping list totals per store, spending, loyalty cards,
+  scanner, reminders, backup file + Auto Backup + Google Drive (D-033, D-034). Same applicationId/signing key as the
+  full app; migrates its data on first start. CI job `lite` → artifact `android-apk-lite`.
+- Sources: `lib/engine/{catalog,ledger,receipt}.dart`, `lib/data/{store,sync,providers}.dart`, `lib/features/*`;
+  strings `scripts/lite_l10n_source.py`, products `scripts/lite_products_source.py`. Tests: lite 14 (8 logic + 6 UI).
+- Next: owner tests the APK with real receipts; grow the product list from receipt names.
 
 ## Iteration 11 — exclude products after onboarding
 - Exclusions from recipes/profile with immediate partial re-plan (`PlanNotifier.applyExclusions`), menu banner.

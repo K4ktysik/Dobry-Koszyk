@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 223 tasks** · BLOCKED: 7 · DONE: 152 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 57
+**Total: 227 tasks** · BLOCKED: 7 · DONE: 155 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 58
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -270,6 +270,10 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S13-14 | Online brand search via server (Open Food Facts, cached, rate-limited) | P1 | S13-13 | DONE | services/off_search.py, online_products.dart | pre-fills editor | test_crowd, app_test |
 | S13-15 | Publish crowd typical prices for generic products | P2 | S13-12 | TODO | backend | - | - |
 | S13-16 | Exclude products after onboarding (recipe action, profile screen) with immediate partial re-plan | P0 | S4-07 | DONE | exclusions.dart, excluded_screen.dart, PlanNotifier.applyExclusions | unaffected meals stay | exclusions_test, app_test |
+| S14-01 | Lite app: pantry, receipts, own prices, list totals, spending, cards, scanner, reminders | P0 | - | DONE | apps/lite | works offline; prices only from own purchases | logic_test, app_test |
+| S14-02 | Lite app: backup file, Auto Backup, Google Drive sync, migration from the full app | P0 | S14-01 | DONE | apps/lite/lib/data | data survives reinstall | logic_test, app_test |
+| S14-03 | Lite APK in CI (same signing key/applicationId) | P0 | S14-01 | DONE | .github/workflows/ci.yml | artifact android-apk-lite | CI |
+| S14-04 | Lite: test with real receipts on a phone | P1 | S14-03 | TODO | apps/lite | owner confirms | manual |
 | S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation

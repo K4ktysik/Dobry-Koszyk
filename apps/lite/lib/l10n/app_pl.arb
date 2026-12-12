@@ -1,0 +1,401 @@
+{
+  "@@locale": "pl",
+  "navPantry": "Zapasy",
+  "navList": "Zakupy",
+  "navReceipts": "Paragony",
+  "navSpending": "Wydatki",
+  "navMore": "Więcej",
+  "add": "Dodaj",
+  "save": "Zapisz",
+  "cancel": "Anuluj",
+  "ok": "OK",
+  "delete": "Usuń",
+  "loading": "Ładowanie…",
+  "retry": "Spróbuj ponownie",
+  "errorGeneric": "Coś poszło nie tak",
+  "copied": "Skopiowano do schowka.",
+  "pcsShort": "szt.",
+  "quantity": "Ilość",
+  "store": "Sklep",
+  "storeOther": "Inny sklep / lokal…",
+  "storeName": "Nazwa sklepu lub lokalu",
+  "noExpiry": "Bez terminu ważności",
+  "expiresOn": "ważne do {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expired": "po terminie",
+  "expiresToday": "termin dziś",
+  "expiresInDays": "zostało dni: {days}",
+  "@expiresInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "Wszystko",
+  "filterSoon": "Kończy się termin",
+  "locFridge": "Lodówka",
+  "locFreezer": "Zamrażarka",
+  "locCupboard": "Szafka",
+  "pantryEmpty": "Pusto",
+  "pantryEmptyHelp": "Dodaj produkty ręcznie albo zeskanuj paragon — trafią tu z terminami ważności.",
+  "usedAll": "Zużyte",
+  "usedPart": "Zużyto część…",
+  "thrownAway": "Wyrzucone…",
+  "changeExpiry": "Zmień termin ważności",
+  "changeQty": "Zmień ilość",
+  "minStock": "Pilnuj zapasu (minimum)",
+  "minStockHelp": "Minimum dla: {name} (0 — nie pilnuj)",
+  "@minStockHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "minStockShort": "min. {qty}",
+  "@minStockShort": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "removeNoLog": "Usuń z listy (pomyłka)",
+  "addPrice": "Podaj cenę",
+  "pricePaid": "Zapłacono",
+  "listEmpty": "Lista jest pusta",
+  "listEmptyHelp": "Dodaj produkty. Gdy zapas spadnie poniżej minimum, produkt sam trafi na listę.",
+  "estimateTitle": "Ile wydasz (według Twoich cen)",
+  "estimateNone": "Brak Twoich cen dla tych produktów — zeskanuj paragon albo podaj cenę.",
+  "estimateNote": "Ostatnie ceny, które zapłaciłeś w danym sklepie; produkty bez ceny nie są liczone.",
+  "pricedOf": "({priced} z {total} z ceną)",
+  "@pricedOf": {
+    "placeholders": {
+      "priced": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "cheapestMix": "Najtaniej w różnych sklepach: {total} ({count} prod.)",
+  "@cheapestMix": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lastPaid": "ostatnio {price} ({store})",
+  "@lastPaid": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "cheapestAt": "najtaniej {store} {price}",
+  "@cheapestAt": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fromMinStock": "z zapasu minimalnego",
+  "finishShopping": "Zakończ zakupy ({count})",
+  "@finishShopping": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "finishTitle": "Kupione",
+  "finishHelp": "Zaznaczone produkty trafią do zapasów. Ceny są opcjonalne — zapiszemy tylko te, które wpiszesz.",
+  "priceOptional": "cena",
+  "finishSave": "Zapisz zakupy",
+  "scanReceipt": "Skanuj paragon",
+  "receiptsEmpty": "Brak paragonów",
+  "receiptsEmptyHelp": "Zeskanuj paragon: produkty trafią do zapasów, a ceny do Twojej bazy cen.",
+  "itemsCount": "pozycji: {count}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteReceipt": "Usuń paragon",
+  "receiptPrivacy": "Zdjęcie jest rozpoznawane tylko na telefonie i nigdzie nie jest wysyłane ani zapisywane.",
+  "takePhoto": "Zrób zdjęcie",
+  "fromGallery": "Wybierz z galerii",
+  "pasteText": "Wklej tekst paragonu",
+  "recognize": "Rozpoznaj",
+  "ocrUnavailable": "Rozpoznawanie zdjęć działa w aplikacji na Androida i iOS. Tutaj możesz wkleić tekst.",
+  "ocrFailed": "Nie udało się rozpoznać zdjęcia. Możesz wkleić tekst poniżej.",
+  "nothingFound": "Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło).",
+  "reviewHelp": "Sprawdź produkty i ceny przed zapisaniem — rozpoznawanie może się mylić.",
+  "purchaseDate": "Data zakupu: {date}",
+  "@purchaseDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "totalOk": "Suma pozycji zgadza się z paragonem ({total})",
+  "@totalOk": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "totalMismatch": "Suma pozycji ({lines}) różni się od paragonu ({total}) — sprawdź",
+  "@totalMismatch": {
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "discount": "rabat {amount}",
+  "@discount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseProduct": "Wybierz produkt",
+  "toPantry": "Do zapasów",
+  "saveReceipt": "Zapisz ({count})",
+  "@saveReceipt": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptSaved": "Zapisano pozycji: {count}.",
+  "@receiptSaved": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchProduct": "Szukaj produktu",
+  "scanBarcode": "Skanuj kod kreskowy",
+  "scanHint": "Skieruj aparat na kod kreskowy",
+  "addBarcode": "Dodaj kod kreskowy",
+  "productCreate": "Utwórz produkt „{name}”",
+  "@productCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productCreateEmpty": "Utwórz własny produkt",
+  "productNew": "Nowy produkt",
+  "productEdit": "Edytuj produkt",
+  "productName": "Nazwa",
+  "productBrand": "Marka / producent",
+  "productVariant": "Wariant (np. 3,2%, light, bez laktozy)",
+  "productPackage": "Opakowanie",
+  "productCategory": "Kategoria",
+  "pcDairy": "Nabiał i jaja",
+  "pcMeat": "Mięso i wędliny",
+  "pcFish": "Ryby",
+  "pcBakery": "Pieczywo",
+  "pcFrozen": "Mrożonki",
+  "pcReadyMeals": "Dania gotowe",
+  "pcDrinks": "Napoje",
+  "pcAlcohol": "Alkohol",
+  "pcSweets": "Słodycze",
+  "pcSnacks": "Przekąski",
+  "pcCereals": "Zboża, makarony, mąka",
+  "pcCanned": "Konserwy i słoiki",
+  "pcCondiments": "Sosy, oleje, dodatki",
+  "pcSpices": "Przyprawy",
+  "pcFruit": "Owoce",
+  "pcVegetables": "Warzywa",
+  "pcEatingOut": "Jedzenie na mieście",
+  "pcHousehold": "Chemia i dom",
+  "pcBaby": "Dla dzieci",
+  "pcOther": "Inne",
+  "receiptsCount": "paragonów: {count}",
+  "@receiptsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLeft": "Zostało {left} z {budget}",
+  "@budgetLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Ponad limit o {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wasted": "Wyrzucone jedzenie: {amount}",
+  "@wasted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "byStore": "Według sklepów",
+  "byCategory": "Według kategorii",
+  "priceHistory": "Historia cen",
+  "noPricesYet": "Jeszcze nie kupowałeś tego produktu z ceną.",
+  "priceStats": "min {min} · średnio {avg} · zakupów {count} · ostatnio {date}",
+  "@priceStats": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "avg": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cardsTitle": "Karty lojalnościowe ({count})",
+  "@cardsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cardsEmpty": "Dodaj kartę: zeskanuj jej kod albo wpisz numer. Przy kasie pokażesz ją na ekranie.",
+  "cardAdd": "Nowa karta",
+  "cardName": "Nazwa (np. Lidl Plus)",
+  "cardNumber": "Numer karty",
+  "myProductsTitle": "Moje produkty ({count})",
+  "@myProductsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "myStoresTitle": "Moje sklepy ({count})",
+  "@myStoresTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "myStoresHelp": "Sklepy i lokale spoza listy sieci — dodają się same, gdy wpiszesz je przy paragonie lub cenie.",
+  "backupTitle": "Kopia zapasowa i synchronizacja",
+  "backupSave": "Zapisz kopię do pliku",
+  "backupHelp": "Np. na Dysk Google lub do Telegrama — przywrócisz ją po reinstalacji.",
+  "backupCopy": "Skopiuj kopię do schowka",
+  "restoreFile": "Przywróć z pliku",
+  "restoreClipboard": "Przywróć ze schowka",
+  "restoreTitle": "Przywrócić dane z kopii?",
+  "restoreBody": "Dane z kopii zastąpią dane na tym telefonie.",
+  "restore": "Przywróć",
+  "restored": "Przywrócono sekcji: {count}.",
+  "@restored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notABackup": "To nie jest kopia tej aplikacji.",
+  "syncTitle": "Synchronizacja (Dysk Google)",
+  "syncHelp": "Dane zapisują się w ukrytym folderze aplikacji na Twoim Dysku Google. Dostęp ma tylko ta aplikacja.",
+  "syncUnavailable": "Dostępne w aplikacji na Androida zbudowanej z konfiguracją Google.",
+  "syncFound": "Na Dysku jest kopia z {date}",
+  "@syncFound": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFoundBody": "Przywrócić ją (zastąpi dane tutaj) czy połączyć z danymi tego telefonu?",
+  "syncMerge": "Połącz",
+  "syncNow": "Synchronizuj teraz",
+  "syncUnlink": "Odłącz konto Google",
+  "syncStatus": "{email} · ostatnio: {date}",
+  "@syncStatus": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFailed": "Synchronizacja nie powiodła się: {error}",
+  "@syncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Ustawienia",
+  "language": "Język",
+  "languageSystem": "Systemowy",
+  "monthlyBudget": "Miesięczny limit wydatków",
+  "notSet": "nie ustawiono",
+  "reminders": "Przypomnienia o terminach",
+  "remindersHelp": "{days} dni przed końcem terminu, o 9:00",
+  "@remindersHelp": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "remindDaysBefore": "Ile dni wcześniej"
+}
