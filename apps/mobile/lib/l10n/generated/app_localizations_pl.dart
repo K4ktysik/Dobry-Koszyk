@@ -1467,6 +1467,40 @@ class AppLocalizationsPl extends AppLocalizations {
   String get planReplaceExcluded => 'Zastąp je';
 
   @override
+  String get backupTitle => 'Kopia zapasowa';
+
+  @override
+  String get backupHelp =>
+      'Zapisz plik z danymi (np. na Dysku Google lub w Telegramie) przed odinstalowaniem aplikacji i przywróć go po instalacji.';
+
+  @override
+  String get backupSave => 'Zapisz kopię do pliku';
+
+  @override
+  String get backupCopy => 'Skopiuj kopię do schowka';
+
+  @override
+  String get backupRestoreFile => 'Przywróć z pliku';
+
+  @override
+  String get backupRestoreClipboard => 'Przywróć ze schowka';
+
+  @override
+  String get backupRestoreTitle => 'Przywrócić dane z kopii?';
+
+  @override
+  String get backupRestoreBody =>
+      'Dane w kopii zastąpią dane na tym telefonie (profil, menu, lista, zapasy, ceny, produkty).';
+
+  @override
+  String backupRestored(String count) {
+    return 'Przywrócono dane: $count sekcji.';
+  }
+
+  @override
+  String get backupInvalid => 'To nie jest kopia Dobry Koszyk.';
+
+  @override
   String myPricesTitle(String count) {
     return 'Moje ceny ($count)';
   }

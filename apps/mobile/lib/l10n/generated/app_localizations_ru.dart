@@ -1465,6 +1465,40 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planReplaceExcluded => 'Заменить их';
 
   @override
+  String get backupTitle => 'Резервная копия';
+
+  @override
+  String get backupHelp =>
+      'Сохраните файл с данными (например, на Google Диск или в Telegram) перед удалением приложения и восстановите его после установки.';
+
+  @override
+  String get backupSave => 'Сохранить копию в файл';
+
+  @override
+  String get backupCopy => 'Скопировать копию в буфер';
+
+  @override
+  String get backupRestoreFile => 'Восстановить из файла';
+
+  @override
+  String get backupRestoreClipboard => 'Восстановить из буфера';
+
+  @override
+  String get backupRestoreTitle => 'Восстановить данные из копии?';
+
+  @override
+  String get backupRestoreBody =>
+      'Данные из копии заменят данные на этом телефоне (профиль, меню, список, запасы, цены, продукты).';
+
+  @override
+  String backupRestored(String count) {
+    return 'Восстановлено разделов: $count.';
+  }
+
+  @override
+  String get backupInvalid => 'Это не копия Dobry Koszyk.';
+
+  @override
   String myPricesTitle(String count) {
     return 'Мои цены ($count)';
   }

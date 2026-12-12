@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.1] — 2026-12-12 — backup file
+### Added
+- Profile → Backup: save a backup file (share sheet: Google Drive, Files, a chat…), copy to clipboard, restore from
+  a file or from the clipboard (replaces this phone's data; id counters kept above restored ids). Lets users keep
+  their data across reinstalls without any account.
+
 ## [0.11.0] — 2026-12-01 — exclude products after onboarding
 ### Added
 - "Exclude from menus" next to every ingredient of a recipe, and Profile → "Excluded products" (search to add, chip

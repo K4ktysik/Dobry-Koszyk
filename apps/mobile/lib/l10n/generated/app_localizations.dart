@@ -2793,6 +2793,66 @@ abstract class AppLocalizations {
   /// **'Zastąp je'**
   String get planReplaceExcluded;
 
+  /// No description provided for @backupTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kopia zapasowa'**
+  String get backupTitle;
+
+  /// No description provided for @backupHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz plik z danymi (np. na Dysku Google lub w Telegramie) przed odinstalowaniem aplikacji i przywróć go po instalacji.'**
+  String get backupHelp;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz kopię do pliku'**
+  String get backupSave;
+
+  /// No description provided for @backupCopy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Skopiuj kopię do schowka'**
+  String get backupCopy;
+
+  /// No description provided for @backupRestoreFile.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywróć z pliku'**
+  String get backupRestoreFile;
+
+  /// No description provided for @backupRestoreClipboard.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywróć ze schowka'**
+  String get backupRestoreClipboard;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywrócić dane z kopii?'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dane w kopii zastąpią dane na tym telefonie (profil, menu, lista, zapasy, ceny, produkty).'**
+  String get backupRestoreBody;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywrócono dane: {count} sekcji.'**
+  String backupRestored(String count);
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In pl, this message translates to:
+  /// **'To nie jest kopia Dobry Koszyk.'**
+  String get backupInvalid;
+
   /// No description provided for @myPricesTitle.
   ///
   /// In pl, this message translates to:

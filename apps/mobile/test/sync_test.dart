@@ -244,4 +244,31 @@ void main() {
     expect(c.read(customStoresProvider), hasLength(1));
     c.dispose();
   });
+
+  test('backup file: export on one phone, import after reinstall restores everything', () async {
+    final a = await phone(FakeDrive(), FakeAccount(), now);
+    final store = a.read(storeProvider);
+    await store.write('profile', LocalStore.defaultProfile('pl')..['stores'] = ['lidl']);
+    await store.write('pantry', {
+      'items': [
+        {'id': 1, 'name': 'Mleko', 'expires_on': '2026-12-20'},
+      ],
+    });
+    await store.write('my_prices', {
+      'items': [price(7, '2026-11-30T10:00:00Z', 349)],
+    });
+    final file = store.exportAll();
+    a.dispose();
+
+    final b = await phone(FakeDrive(), FakeAccount(), now); // fresh install: empty storage
+    final restored = await b.read(storeProvider).importAll(file);
+    expect(restored, 3);
+    expect((await b.read(sessionProvider.future))['stores'], ['lidl']);
+    expect(b.read(storeProvider).read('pantry')!['items'][0]['name'], 'Mleko');
+    expect(b.read(myPricesProvider).single['price'], 349);
+    expect(b.read(storeProvider).nextId('my_price'), 8); // new ids never collide with restored ones
+    expect(() => b.read(storeProvider).importAll('{"hello": 1}'), throwsFormatException);
+    expect(() => b.read(storeProvider).importAll('not json'), throwsFormatException);
+    b.dispose();
+  });
 }

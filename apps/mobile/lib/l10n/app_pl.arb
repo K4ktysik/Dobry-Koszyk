@@ -792,6 +792,23 @@
     }
   },
   "planReplaceExcluded": "Zastąp je",
+  "backupTitle": "Kopia zapasowa",
+  "backupHelp": "Zapisz plik z danymi (np. na Dysku Google lub w Telegramie) przed odinstalowaniem aplikacji i przywróć go po instalacji.",
+  "backupSave": "Zapisz kopię do pliku",
+  "backupCopy": "Skopiuj kopię do schowka",
+  "backupRestoreFile": "Przywróć z pliku",
+  "backupRestoreClipboard": "Przywróć ze schowka",
+  "backupRestoreTitle": "Przywrócić dane z kopii?",
+  "backupRestoreBody": "Dane w kopii zastąpią dane na tym telefonie (profil, menu, lista, zapasy, ceny, produkty).",
+  "backupRestored": "Przywrócono dane: {count} sekcji.",
+  "@backupRestored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupInvalid": "To nie jest kopia Dobry Koszyk.",
   "myPricesTitle": "Moje ceny ({count})",
   "@myPricesTitle": {
     "placeholders": {

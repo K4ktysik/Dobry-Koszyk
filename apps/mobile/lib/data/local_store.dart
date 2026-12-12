@@ -99,23 +99,57 @@ class LocalStore {
     'nutrition_goal': null,
   };
 
+  /// Documents included in an export/backup file (everything the user created; not caches or per-device ids).
+  static const backupKeys = [
+    'profile',
+    'plan',
+    'shopping',
+    'pantry',
+    'favorites',
+    'ratings',
+    'plan_history',
+    'my_prices',
+    'receipt_names',
+    'my_products',
+    'custom_stores',
+    'counters',
+  ];
+
   /// Full local data export (RODO: the data never leaves the device unless the user exports it).
   String exportAll() {
-    final out = <String, dynamic>{};
-    for (final k in [
-      'profile',
-      'plan',
-      'shopping',
-      'pantry',
-      'favorites',
-      'ratings',
-      'plan_history',
-      'my_prices',
-      'receipt_names',
-    ]) {
+    final out = <String, dynamic>{'app': 'dobry_koszyk', 'format': 1};
+    for (final k in backupKeys) {
       out[k] = read(k);
     }
     out['exported_at'] = DateTime.now().toIso8601String();
     return const JsonEncoder.withIndent('  ').convert(out);
+  }
+
+  /// Restores an export file: replaces the documents it contains on this phone. Returns how many were restored.
+  /// Throws [FormatException] when the text is not a Dobry Koszyk export.
+  Future<int> importAll(String text) async {
+    final data = jsonDecode(text.trim());
+    if (data is! Map || !(data.containsKey('profile') || data.containsKey('pantry') || data.containsKey('my_prices'))) {
+      throw const FormatException('not a Dobry Koszyk export');
+    }
+    var n = 0;
+    for (final k in backupKeys) {
+      final v = data[k];
+      if (v is Map) {
+        await write(k, Map<String, dynamic>.from(v));
+        n++;
+      }
+    }
+    // Older exports had no id counters: keep new ids above the restored ones.
+    final maxId = ((read('my_prices')?['items'] as List?) ?? const []).fold<int>(
+      0,
+      (m, p) => ((p as Map)['id'] as num? ?? 0) > m ? (p['id'] as num).toInt() : m,
+    );
+    final c = Map<String, dynamic>.from(read('counters') ?? {});
+    if (((c['my_price'] as num?) ?? 0) < maxId) {
+      c['my_price'] = maxId;
+      await write('counters', c);
+    }
+    return n;
   }
 }

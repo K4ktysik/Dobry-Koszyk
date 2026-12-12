@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -12,6 +11,7 @@ import '../../data/providers.dart';
 import '../../design/badges.dart';
 import '../../design/states.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'backup_section.dart';
 import 'sync_section.dart';
 import 'server_dialog.dart';
 
@@ -267,16 +267,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: InfoBanner(text: t.privacyNote, icon: Icons.shield_outlined),
               ),
-              ListTile(
-                leading: const Icon(Icons.download_outlined),
-                title: Text(t.exportData),
-                onTap: () async {
-                  await Clipboard.setData(ClipboardData(text: ref.read(sessionProvider.notifier).exportData()));
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.copiedToClipboard)));
-                  }
-                },
-              ),
+              const BackupSection(),
               if (user['consent_health_data'] == true)
                 ListTile(
                   leading: const Icon(Icons.healing_outlined),

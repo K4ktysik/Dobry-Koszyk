@@ -1236,3 +1236,19 @@ final excludedMealsProvider = FutureProvider<List<int>>((ref) async {
   ref.watch(sessionProvider);
   return ref.read(planProvider.notifier).itemsWithExcluded();
 });
+
+/// After restoring or syncing user data: every provider reads the local documents again.
+void reloadUserData(WidgetRef ref) {
+  ref
+    ..invalidate(sessionProvider)
+    ..invalidate(planProvider)
+    ..invalidate(shoppingProvider)
+    ..invalidate(pantryProvider)
+    ..invalidate(favoritesProvider)
+    ..invalidate(ratingsProvider)
+    ..invalidate(myPricesProvider)
+    ..invalidate(customStoresProvider)
+    ..invalidate(myProductsProvider)
+    ..invalidate(receiptNamesProvider)
+    ..invalidate(receiptProductNamesProvider);
+}

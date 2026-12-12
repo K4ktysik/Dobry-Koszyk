@@ -1464,6 +1464,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planReplaceExcluded => 'Replace them';
 
   @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupHelp =>
+      'Save a data file (e.g. to Google Drive or a chat) before uninstalling and restore it after reinstalling.';
+
+  @override
+  String get backupSave => 'Save a backup file';
+
+  @override
+  String get backupCopy => 'Copy backup to clipboard';
+
+  @override
+  String get backupRestoreFile => 'Restore from a file';
+
+  @override
+  String get backupRestoreClipboard => 'Restore from clipboard';
+
+  @override
+  String get backupRestoreTitle => 'Restore data from the backup?';
+
+  @override
+  String get backupRestoreBody =>
+      'The backup replaces the data on this phone (profile, menu, list, pantry, prices, products).';
+
+  @override
+  String backupRestored(String count) {
+    return 'Restored $count sections.';
+  }
+
+  @override
+  String get backupInvalid => 'This is not a Dobry Koszyk backup.';
+
+  @override
   String myPricesTitle(String count) {
     return 'My prices ($count)';
   }
