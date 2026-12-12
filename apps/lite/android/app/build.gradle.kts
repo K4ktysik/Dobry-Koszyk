@@ -15,7 +15,7 @@ val keyProps = Properties().apply {
 
 android {
     namespace = "pl.dobrykoszyk.dobry_koszyk_lite"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // flutter_local_notifications 23 and androidx.core 1.19 need 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
