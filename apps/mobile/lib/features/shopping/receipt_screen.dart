@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/money.dart';
 import '../../core/ocr/ocr.dart';
@@ -18,7 +19,10 @@ import '../../engine/products.dart';
 /// Receipt → the user's own prices. Photo OCR runs on the device (ML Kit); text can also be pasted.
 /// Every line is reviewed before saving: nothing recognised is stored silently.
 class ReceiptScreen extends ConsumerStatefulWidget {
-  const ReceiptScreen({super.key});
+  const ReceiptScreen({super.key, this.serverReceiptId});
+
+  /// Telegram: a receipt photo the user sent to the bot, already read by the server.
+  final int? serverReceiptId;
 
   @override
   ConsumerState<ReceiptScreen> createState() => _ReceiptScreenState();
@@ -47,11 +51,53 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   static const _other = '__other';
   DateTime date = DateTime.now();
 
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.serverReceiptId;
+    if (id != null) {
+      busy = true;
+      Future.microtask(() async {
+        try {
+          final raw = await ref.read(tgServerProvider)!.receiptText(id);
+          text.text = raw;
+          await _parse(raw);
+        } catch (e) {
+          debugPrint('receipt $id from the bot: $e');
+          if (mounted) setState(() => pasting = true);
+        } finally {
+          if (mounted) setState(() => busy = false);
+        }
+      });
+    }
+  }
+
+  Future<void> _quotaDialog() async {
+    final t = AppLocalizations.of(context);
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(t.receiptQuotaTitle),
+        content: Text(t.receiptQuotaBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.receiptPasteText)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Premium ⭐')),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    setState(() => pasting = true);
+    if (go == true) await context.push('/premium');
+  }
+
   Future<void> _scan(ReceiptImageSource source) async {
     setState(() => busy = true);
     try {
       final lines = await recognizeReceipt(source);
       if (lines != null) await _parse(lines.join('\n'));
+      ref.invalidate(tgMeProvider);
+    } on ReceiptQuotaException {
+      if (mounted) await _quotaDialog();
     } catch (e, st) {
       // Native OCR failure: keep the details in the log, show a plain message and offer the paste fallback.
       debugPrint('receipt OCR failed: $e\n$st');
@@ -153,7 +199,10 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
   Widget _start(AppLocalizations t) => ListView(
     padding: const EdgeInsets.all(16),
     children: [
-      InfoBanner(text: t.receiptHelp, icon: Icons.lock_outline),
+      InfoBanner(
+        text: remoteOcr != null ? t.receiptHelpServer : t.receiptHelp,
+        icon: remoteOcr != null ? Icons.cloud_outlined : Icons.lock_outline,
+      ),
       const SizedBox(height: 16),
       if (ocrAvailable) ...[
         PrimaryButton(

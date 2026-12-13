@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
+import 'core/ocr/ocr.dart';
 import 'core/storage.dart';
 import 'core/telegram/telegram.dart';
 import 'data/providers.dart';
@@ -26,6 +27,8 @@ Future<void> main() async {
     overrides: [cacheProvider.overrideWithValue(cache)],
   );
   if (tg != null) {
+    // No ML Kit in a browser: receipt photos are read by our server.
+    remoteOcr = (image) => container.read(tgServerProvider)!.ocr(image);
     // Restore the server copy before the app decides about onboarding (new phone, or Telegram wiped its storage).
     await container.read(syncProvider.notifier).syncQuietly().timeout(const Duration(seconds: 10), onTimeout: () {});
   }

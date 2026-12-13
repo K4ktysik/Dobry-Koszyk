@@ -17,6 +17,10 @@ _TEXT = {
             "(art. 9 ust. 2 lit. a RODO).",
             "Nie sprzedajemy danych i nie przekazujemy ich reklamodawcom. "
             "Płatności w Telegram Stars obsługuje Telegram.",
+            "Zdjęcia paragonów rozpoznajemy na naszym serwerze i nie zapisujemy ich; zapisujemy tylko rozpoznany "
+            "tekst, który usuwamy razem z kontem. Zapis płatności (identyfikator, produkt, liczba gwiazdek, data) "
+            "przechowujemy także po usunięciu konta — jest potrzebny do zwrotów i rozliczeń "
+            "(art. 6 ust. 1 lit. c i f RODO).",
             "Ceny, które dobrowolnie udostępniasz innym, są anonimowe i nie są powiązane z Twoim kontem.",
             "Możesz w każdej chwili pobrać lub usunąć swoje dane: Profil → „Usuń moje dane z serwera” albo "
             "komenda /delete w bocie. "
@@ -34,6 +38,9 @@ _TEXT = {
             "Основание: оказание услуги (ст. 6 п. 1 b RODO/GDPR), для аллергий и диеты — ваше согласие "
             "(ст. 9 п. 2 a).",
             "Мы не продаём данные и не передаём их рекламодателям. Платежи в Telegram Stars обрабатывает Telegram.",
+            "Фото чеков распознаются на нашем сервере и не сохраняются; хранится только распознанный текст, он "
+            "удаляется вместе с аккаунтом. Запись о платеже (id, товар, количество звёзд, дата) хранится и после "
+            "удаления аккаунта — она нужна для возвратов и учёта (ст. 6 п. 1 c и f).",
             "Цены, которыми вы добровольно делитесь, анонимны и не связаны с вашим аккаунтом.",
             "Вы можете в любой момент скачать или удалить свои данные: Профиль → «Удалить мои данные с сервера» или "
             "команда /delete в боте. Удаление сразу; резервные копии сервера перезаписываются в течение 14 дней.",
@@ -49,6 +56,9 @@ _TEXT = {
             "Purpose: running the app, backup and sync between devices, reminders from the bot. Legal basis: "
             "providing the service (GDPR Art. 6(1)(b)); for allergies and diet, your consent (Art. 9(2)(a)).",
             "We do not sell data or share it with advertisers. Telegram Stars payments are processed by Telegram.",
+            "Receipt photos are recognised on our server and not stored; only the recognised text is kept, and it is "
+            "deleted with your account. Payment records (id, product, number of Stars, date) are kept after account "
+            "deletion for refunds and bookkeeping (Art. 6(1)(c) and (f)).",
             "Prices you choose to share with others are anonymous and not linked to your account.",
             "You can download or delete your data at any time: Profile → “Delete my data from the server” or the "
             "/delete command in the bot. Deletion is immediate; server backups are overwritten within 14 days.",
@@ -58,14 +68,78 @@ _TEXT = {
 }
 
 
+_TERMS = {
+    "pl": (
+        "Regulamin",
+        [
+            "Usługodawca: {controller}. Usługa: aplikacja Dobry Koszyk w Telegramie (planowanie posiłków, spiżarnia, "
+            "lista zakupów, rozpoznawanie paragonów).",
+            "Aplikacja jest bezpłatna. Płatne (Telegram Stars): Premium na 30 dni (paragony bez limitu, powiadomienia "
+            "o promocjach z Twojej listy) — odnawia się co 30 dni, możesz je anulować w ustawieniach Telegrama; "
+            "pakiet rozpoznań paragonów (nie wygasa).",
+            "Ceny i promocje pochodzą od użytkowników, ze sklepów i z danych przykładowych (oznaczonych DEMO). "
+            "Mogą się różnić od cen w sklepie — sprawdzaj przy kasie.",
+            "Rozpoznawanie paragonów może się mylić — przed zapisaniem sprawdzasz każdą linię.",
+            "Alergie i dieta: aplikacja pomaga, ale zawsze czytaj etykiety produktów.",
+            "Zwroty: napisz /paysupport w bocie w ciągu 14 dni, jeśli płatna funkcja nie działała.",
+            "Usługa może być czasowo niedostępna (prace, awarie). Możemy zmienić ceny — nie dotyczy to już "
+            "opłaconych okresów.",
+        ],
+    ),
+    "ru": (
+        "Условия использования",
+        [
+            "Исполнитель: {controller}. Услуга: приложение Dobry Koszyk в Telegram (меню, запасы, список покупок, "
+            "распознавание чеков).",
+            "Приложение бесплатно. Платно (Telegram Stars): Premium на 30 дней (чеки без лимита, уведомления об "
+            "акциях из вашего списка) — продлевается каждые 30 дней, отменить можно в настройках Telegram; пакет "
+            "распознаваний чеков (не сгорает).",
+            "Цены и акции — от пользователей, магазинов и примерные данные (помечены ДЕМО). Они могут отличаться от "
+            "цен в магазине — проверяйте на кассе.",
+            "Распознавание чеков может ошибаться — перед сохранением вы проверяете каждую строку.",
+            "Аллергии и диета: приложение помогает, но всегда читайте состав на упаковке.",
+            "Возврат: напишите /paysupport в боте в течение 14 дней, если платная функция не работала.",
+            "Сервис может быть временно недоступен (работы, сбои). Цены могут меняться — это не касается уже "
+            "оплаченных периодов.",
+        ],
+    ),
+    "en": (
+        "Terms of use",
+        [
+            "Provider: {controller}. Service: the Dobry Koszyk app in Telegram (meal plans, pantry, shopping list, "
+            "receipt reading).",
+            "The app is free. Paid (Telegram Stars): Premium for 30 days (unlimited receipts, deal alerts for your "
+            "list) — renews every 30 days, cancel any time in Telegram settings; a pack of receipt scans (never "
+            "expires).",
+            "Prices and deals come from users, shops and sample data (marked DEMO). They may differ from the shelf "
+            "price — check at the till.",
+            "Receipt reading can make mistakes — you review every line before saving.",
+            "Allergies and diet: the app helps, but always read the product label.",
+            "Refunds: send /paysupport to the bot within 14 days if a paid feature did not work.",
+            "The service may be temporarily unavailable (maintenance, failures). Prices may change; paid periods are "
+            "not affected.",
+        ],
+    ),
+}
+
+
+def terms_html() -> str:
+    return _page(_TERMS, "terms")
+
+
 def privacy_html() -> str:
+    return _page(_TEXT, "privacy")
+
+
+def _page(texts: dict, kind: str) -> str:
     controller = escape(get_settings().privacy_controller)
     parts = []
-    for lang, (title, paras) in _TEXT.items():
+    for lang, (title, paras) in texts.items():
         body = "".join(f"<p>{escape(p).replace('{controller}', controller)}</p>" for p in paras)
         parts.append(f'<section lang="{lang}"><h2>{escape(title)}</h2>{body}</section>')
     return (
         '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-        "<title>Dobry Koszyk — privacy</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;"
+        f"<title>Dobry Koszyk — {kind}</title>"
+        "<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;"
         "margin:auto;padding:16px}section{margin-bottom:32px}</style></head><body>" + "".join(parts) + "</body></html>"
     )

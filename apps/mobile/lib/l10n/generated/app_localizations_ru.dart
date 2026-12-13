@@ -1103,6 +1103,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Цены из чека сохраняются как ваши цены — самый надёжный источник для планирования. Фото распознаётся только на телефоне, никуда не отправляется и не сохраняется.';
 
   @override
+  String get receiptHelpServer =>
+      'Цены из чека сохраняются как ваши цены. Фото отправляется на сервер Dobry Koszyk только для распознавания текста и не сохраняется; перед сохранением вы проверите каждую строку.';
+
+  @override
   String get receiptTakePhoto => 'Сфотографировать';
 
   @override
@@ -1325,6 +1329,70 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get premiumTitle => 'Premium и уведомления';
+
+  @override
+  String premiumActive(String date) {
+    return 'Premium активен до $date';
+  }
+
+  @override
+  String get premiumNone => 'Premium не подключён';
+
+  @override
+  String get premiumBenefits =>
+      'Premium: чеки без лимита и уведомления об акциях на продукты из вашего списка покупок. Продлевается каждые 30 дней; отменить можно в настройках Telegram.';
+
+  @override
+  String premiumBuy(String stars) {
+    return 'Premium — $stars ⭐ / 30 дней';
+  }
+
+  @override
+  String packBuy(String n, String stars) {
+    return '$n чеков — $stars ⭐';
+  }
+
+  @override
+  String receiptsLeft(String n) {
+    return 'Распознаваний чеков в этом месяце осталось: $n';
+  }
+
+  @override
+  String get receiptsUnlimited => 'Распознавание чеков: без лимита';
+
+  @override
+  String receiptsFree(String n) {
+    return 'Бесплатно: $n чеков в месяц. Пакет не сгорает.';
+  }
+
+  @override
+  String get remindersSwitch => 'Напоминания о сроках от бота';
+
+  @override
+  String get priceAlertsSwitch => 'Акции из моего списка покупок (Premium)';
+
+  @override
+  String get botStartHint =>
+      'Чтобы бот мог писать вам, откройте чат с ботом и нажмите /start.';
+
+  @override
+  String get paymentDone => 'Спасибо! Оплата прошла.';
+
+  @override
+  String get paymentNotDone => 'Оплата не завершена.';
+
+  @override
+  String get receiptQuotaTitle => 'Лимит чеков';
+
+  @override
+  String get receiptQuotaBody =>
+      'Бесплатные распознавания чеков в этом месяце закончились. Возьмите Premium или пакет чеков — или вставьте текст вручную.';
+
+  @override
+  String get receiptFromBot => 'Чек, отправленный боту';
 
   @override
   String syncFailed(String error) {

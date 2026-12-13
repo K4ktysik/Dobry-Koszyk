@@ -1106,6 +1106,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ceny z paragonu zapiszemy jako Twoje ceny — najpewniejsze źródło przy planowaniu. Zdjęcie jest rozpoznawane tylko na telefonie i nie jest nigdzie wysyłane ani zapisywane.';
 
   @override
+  String get receiptHelpServer =>
+      'Ceny z paragonu zapiszemy jako Twoje ceny. Zdjęcie jest wysyłane na serwer Dobry Koszyk tylko do rozpoznania tekstu i nie jest zapisywane; przed zapisaniem sprawdzisz każdą linię.';
+
+  @override
   String get receiptTakePhoto => 'Zrób zdjęcie';
 
   @override
@@ -1326,6 +1330,70 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get premiumTitle => 'Premium i powiadomienia';
+
+  @override
+  String premiumActive(String date) {
+    return 'Premium aktywne do $date';
+  }
+
+  @override
+  String get premiumNone => 'Nie masz Premium';
+
+  @override
+  String get premiumBenefits =>
+      'Premium: paragony bez limitu i powiadomienia o promocjach na produkty z Twojej listy zakupów. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.';
+
+  @override
+  String premiumBuy(String stars) {
+    return 'Premium — $stars ⭐ / 30 dni';
+  }
+
+  @override
+  String packBuy(String n, String stars) {
+    return '$n paragonów — $stars ⭐';
+  }
+
+  @override
+  String receiptsLeft(String n) {
+    return 'Rozpoznania paragonów w tym miesiącu: zostało $n';
+  }
+
+  @override
+  String get receiptsUnlimited => 'Rozpoznania paragonów: bez limitu';
+
+  @override
+  String receiptsFree(String n) {
+    return 'Za darmo: $n paragonów miesięcznie. Pakiet nie wygasa.';
+  }
+
+  @override
+  String get remindersSwitch => 'Przypomnienia o terminach od bota';
+
+  @override
+  String get priceAlertsSwitch => 'Promocje z mojej listy zakupów (Premium)';
+
+  @override
+  String get botStartHint =>
+      'Aby bot mógł pisać, otwórz czat z botem i naciśnij /start.';
+
+  @override
+  String get paymentDone => 'Dziękuję! Płatność przyjęta.';
+
+  @override
+  String get paymentNotDone => 'Płatność nie została zakończona.';
+
+  @override
+  String get receiptQuotaTitle => 'Limit paragonów';
+
+  @override
+  String get receiptQuotaBody =>
+      'Darmowe rozpoznania paragonów w tym miesiącu się skończyły. Weź Premium lub pakiet paragonów — albo wklej tekst ręcznie.';
+
+  @override
+  String get receiptFromBot => 'Paragon wysłany do bota';
 
   @override
   String syncFailed(String error) {

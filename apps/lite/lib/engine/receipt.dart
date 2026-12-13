@@ -148,15 +148,35 @@ final _stopWords = RegExp(
 );
 final _skipWords = RegExp(r'\b(nip|paragon fiskalny|nr wydr|kasjer|kasa|niefiskalny|kaucja|opakowanie zwrotne)\b');
 
-/// Typical OCR slips on receipts: "1szt" read as "iszt"/"lszt"/"|szt"; "x" read as "×".
-String _fixOcr(String line) => line.replaceAllMapped(RegExp(r'(^|\s)[iIl|!]\s*(szt|SZT)'), (m) => '${m[1]}1${m[2]}');
+// Weaker fallback when the line total is unreadable: "<name> 1szt*15,99= 4: A" (unit unit "szt/kg/op" required).
+final _itemQtyLoose = RegExp(
+  '^(.*?)\\s*(\\d{1,4}(?:[,.]\\d{1,3})?)\\s*(?:szt|kg|op)\\.?\\s*[x×*]\\s*$_price(?!\\d)',
+  caseSensitive: false,
+);
+
+/// Typical OCR slips on receipts (ML Kit and Tesseract): "1szt" read as "iszt"/"lszt"/"|szt"/"fszt"/"Iszts",
+/// "*" read as "+", "zł" glued to a price ("13,59z"), PTU letter with diacritics ("7,49Ą") and stray
+/// punctuation at the end of the line.
+String _fixOcr(String line) => line
+    .replaceAllMapped(RegExp(r'(^|\s|\d)[iIl|!fFtT]\s*(szt|SZT)(?:s(?=\s|$))?'), (m) {
+      final pre = m[1]!;
+      return '${pre.isEmpty || pre.trim().isEmpty ? pre : '$pre '}1${m[2]}';
+    })
+    .replaceAllMapped(RegExp(r'(szt|kg)\.?\s*\+', caseSensitive: false), (m) => '${m[1]}*')
+    .replaceAllMapped(RegExp(r'(\d[,.]\d{2})\s?z[łl]?(?=\s|$)'), (m) => m[1]!)
+    .replaceAllMapped(RegExp(r'(\d[,.]\d{2}\s?)([ĄąĘęĆć])(?=\s|$)'), (m) {
+      const plain = {'Ą': 'A', 'ą': 'A', 'Ę': 'E', 'ę': 'E', 'Ć': 'C', 'ć': 'C'};
+      return '${m[1]}${plain[m[2]]}';
+    })
+    .replaceFirst(RegExp(r'[\s,;:_\-|]+$'), '');
 
 /// Carrefour (and some other printers) put the PTU group before the name: "C_PIELMIENI JANO 45".
 /// Others print it as a lone letter ("A Kubek SUP") or number lines ("a. Średnia Tortilla.").
 String _cleanName(String name) => name
     .trim()
     .replaceFirst(RegExp(r'^[A-Ga-g](?:_|\.\s+|\s+)(?=\S{2})'), '')
-    .replaceFirst(RegExp(r'[.\s]+$'), '')
+    .replaceFirst(RegExp(r'\s+1?\s*szt\b.*$', caseSensitive: false), '')
+    .replaceFirst(RegExp(r'[.\s,_\-]+$'), '')
     .trim();
 
 ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
@@ -218,6 +238,21 @@ ParsedReceipt parseReceipt(String text, {Set<String>? storeCodes}) {
       if (tot != null && tot > 0) {
         lines.add(
           ReceiptLine(raw: raw, name: _cleanName(m[1]!), qtyMilli: 1000, unitPriceGrosze: tot, totalGrosze: tot),
+        );
+        pendingName = null;
+        continue;
+      }
+    }
+    m = _itemQtyLoose.firstMatch(line);
+    if (m != null) {
+      final qty = parseMilli(m[2]!);
+      final unit = parseGrosze(m[3]!);
+      var name = m[1]!.trim();
+      if (name.isEmpty && pendingName != null) name = pendingName;
+      if (qty != null && qty > 0 && unit != null && unit > 0 && name.isNotEmpty) {
+        final tot = (qty * unit / 1000).round();
+        lines.add(
+          ReceiptLine(raw: raw, name: _cleanName(name), qtyMilli: qty, unitPriceGrosze: unit, totalGrosze: tot),
         );
         pendingName = null;
         continue;

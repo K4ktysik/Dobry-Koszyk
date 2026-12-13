@@ -174,4 +174,24 @@ void main() {
     ]);
     expect(r.totalMatches, isTrue);
   });
+
+  test('Tesseract slips: "fszt", "+" as multiplier, glued "zł", unreadable total, trailing junk', () {
+    final r = parseReceipt('''
+PARAGON FISKALNY
+C_FASOLA HEINZ 4156 fszt*8,35= 8,35 d
+B.BIO HERB.DN_25X2, -_ 1szt+13,59z 13,59 B ,
+AAC ŻWIR SILIKONOW 1szt*15,99= 4: A
+C_LUNCHEON HEAT KRA ć. fsztx6,55= 6,55
+6_NAPÓJ COCA COLA 1 Iszts 1 AE 7,49Ą
+SUMA PLN 51,97
+''');
+    expect(r.lines.map((l) => (l.name, l.qtyMilli, l.paidGrosze)), [
+      ('FASOLA HEINZ 4156', 1000, 835),
+      ('B.BIO HERB.DN_25X2', 1000, 1359),
+      ('AAC ŻWIR SILIKONOW', 1000, 1599),
+      ('LUNCHEON HEAT KRA ć', 1000, 655),
+      ('6_NAPÓJ COCA COLA 1', 1000, 749),
+    ]);
+    expect(r.totalMatches, isTrue);
+  });
 }

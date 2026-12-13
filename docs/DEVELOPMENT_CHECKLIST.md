@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 235 tasks** · BLOCKED: 7 · DONE: 159 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 62
+**Total: 237 tasks** · BLOCKED: 7 · DONE: 163 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 60
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -279,9 +279,11 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S15-03 | Mini App: web build served at /app/, server sync, restore before onboarding | P0 | S15-01 | DONE | core/telegram, main.dart | verified in Chromium with signed initData | telegram_test, manual E2E |
 | S15-04 | Docker: web build + tunnel + bot; server.ps1 telegram; guide incl. VPS move | P0 | S15-02 | DONE | Dockerfile, compose, docs/TELEGRAM.md | CI docker job green | CI |
 | S15-05 | Owner creates the bot and starts it at home | P0 | S15-04 | TODO | owner | bot answers /start | manual |
-| S15-06 | Receipts via the bot: photo -> server OCR -> pantry/prices | P1 | S15-03 | TODO | backend | - | - |
-| S15-07 | Bot reminders: expiry, price alerts | P1 | S15-02 | TODO | backend | - | - |
-| S15-08 | Telegram Stars: subscription + one-off purchases, server-side checks | P1 | S15-02 | TODO | backend, mobile | - | - |
+| S15-06 | Receipts via the bot: photo -> server OCR -> review in the Mini App | P1 | S15-03 | DONE | services/ocr.py, bot, receipt_screen | real photo E2E; quota | test_telegram, receipt_test |
+| S15-07 | Bot reminders: expiry, price alerts | P1 | S15-02 | DONE | services/reminders.py, bot | once a day; alerts Premium only, no demo | test_telegram |
+| S15-08 | Telegram Stars: subscription + one-off purchases, server-side checks | P1 | S15-02 | DONE | services/premium.py, premium_screen.dart | idempotent, refunds; live payment not tested | test_telegram, telegram_test |
+| S15-09 | Launch kit: /start sources, owner /stats, ad texts (docs/LAUNCH.md) | P1 | S15-08 | DONE | bot, docs/LAUNCH.md | - | test_owner_stats_by_ad_source |
+| S15-10 | Owner: test purchase + /refund with the live bot, then first paid post | P1 | S15-09 | TODO | owner | payment arrives, /stats shows the source | manual |
 | S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation

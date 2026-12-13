@@ -1135,6 +1135,15 @@ final customStoresProvider = NotifierProvider<CustomStoresNotifier, List<Json>>(
 /// Telegram Mini App launch data (null outside Telegram). Overridden in tests.
 final telegramProvider = Provider<TelegramWebApp?>((ref) => telegramWebApp());
 
+/// Our server's Telegram endpoints (null outside Telegram).
+final tgServerProvider = Provider<TelegramServer?>((ref) {
+  final tg = ref.watch(telegramProvider);
+  return tg == null ? null : TelegramServer(ref.read(apiProvider).dio, tg.initData);
+});
+
+/// Telegram account on our server: Premium, receipts left, bot message settings, prices in Stars.
+final tgMeProvider = FutureProvider<Json?>((ref) async => ref.watch(tgServerProvider)?.me());
+
 final accountProvider = Provider<AccountApi>((ref) {
   final tg = ref.watch(telegramProvider);
   return tg != null ? TelegramAccountApi(tg) : GoogleAccount.instance;

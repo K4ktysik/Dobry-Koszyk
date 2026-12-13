@@ -2122,6 +2122,12 @@ abstract class AppLocalizations {
   /// **'Ceny z paragonu zapiszemy jako Twoje ceny — najpewniejsze źródło przy planowaniu. Zdjęcie jest rozpoznawane tylko na telefonie i nie jest nigdzie wysyłane ani zapisywane.'**
   String get receiptHelp;
 
+  /// No description provided for @receiptHelpServer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ceny z paragonu zapiszemy jako Twoje ceny. Zdjęcie jest wysyłane na serwer Dobry Koszyk tylko do rozpoznania tekstu i nie jest zapisywane; przed zapisaniem sprawdzisz każdą linię.'**
+  String get receiptHelpServer;
+
   /// No description provided for @receiptTakePhoto.
   ///
   /// In pl, this message translates to:
@@ -2499,6 +2505,108 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Polityka prywatności'**
   String get privacyPolicy;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Premium i powiadomienia'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumActive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Premium aktywne do {date}'**
+  String premiumActive(String date);
+
+  /// No description provided for @premiumNone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz Premium'**
+  String get premiumNone;
+
+  /// No description provided for @premiumBenefits.
+  ///
+  /// In pl, this message translates to:
+  /// **'Premium: paragony bez limitu i powiadomienia o promocjach na produkty z Twojej listy zakupów. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.'**
+  String get premiumBenefits;
+
+  /// No description provided for @premiumBuy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Premium — {stars} ⭐ / 30 dni'**
+  String premiumBuy(String stars);
+
+  /// No description provided for @packBuy.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n} paragonów — {stars} ⭐'**
+  String packBuy(String n, String stars);
+
+  /// No description provided for @receiptsLeft.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoznania paragonów w tym miesiącu: zostało {n}'**
+  String receiptsLeft(String n);
+
+  /// No description provided for @receiptsUnlimited.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoznania paragonów: bez limitu'**
+  String get receiptsUnlimited;
+
+  /// No description provided for @receiptsFree.
+  ///
+  /// In pl, this message translates to:
+  /// **'Za darmo: {n} paragonów miesięcznie. Pakiet nie wygasa.'**
+  String receiptsFree(String n);
+
+  /// No description provided for @remindersSwitch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przypomnienia o terminach od bota'**
+  String get remindersSwitch;
+
+  /// No description provided for @priceAlertsSwitch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Promocje z mojej listy zakupów (Premium)'**
+  String get priceAlertsSwitch;
+
+  /// No description provided for @botStartHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aby bot mógł pisać, otwórz czat z botem i naciśnij /start.'**
+  String get botStartHint;
+
+  /// No description provided for @paymentDone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziękuję! Płatność przyjęta.'**
+  String get paymentDone;
+
+  /// No description provided for @paymentNotDone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Płatność nie została zakończona.'**
+  String get paymentNotDone;
+
+  /// No description provided for @receiptQuotaTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Limit paragonów'**
+  String get receiptQuotaTitle;
+
+  /// No description provided for @receiptQuotaBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Darmowe rozpoznania paragonów w tym miesiącu się skończyły. Weź Premium lub pakiet paragonów — albo wklej tekst ręcznie.'**
+  String get receiptQuotaBody;
+
+  /// No description provided for @receiptFromBot.
+  ///
+  /// In pl, this message translates to:
+  /// **'Paragon wysłany do bota'**
+  String get receiptFromBot;
 
   /// No description provided for @syncFailed.
   ///

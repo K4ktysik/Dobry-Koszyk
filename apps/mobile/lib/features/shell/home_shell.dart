@@ -18,6 +18,7 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
   StatefulNavigationShell get shell => widget.shell;
   Timer? _autoSync;
+  static bool _openedReceipt = false;
 
   /// Telegram Mini App: the WebView's storage can be wiped by Telegram, so changes go to the server soon after
   /// they are made (every 30 s when something changed) and when the app is hidden or closed.
@@ -48,6 +49,12 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
       if (!mounted) return;
       await ref.read(syncProvider.notifier).syncQuietly();
       if (!mounted || ref.read(telegramProvider) == null) return;
+      // Opened from the bot's "Check the receipt" button: .../app/?receipt=<id>
+      final receipt = int.tryParse(Uri.base.queryParameters['receipt'] ?? '');
+      if (receipt != null && !_openedReceipt) {
+        _openedReceipt = true;
+        context.push('/receipt?tg=$receipt');
+      }
       WidgetsBinding.instance.addObserver(this);
       _autoSync = Timer.periodic(const Duration(seconds: 30), (_) => _pushChanges());
     });

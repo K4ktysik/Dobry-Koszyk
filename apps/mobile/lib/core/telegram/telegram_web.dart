@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:js_interop';
 
 import 'telegram.dart';
@@ -11,6 +12,7 @@ extension type _WebApp(JSObject _) implements JSObject {
   external String? get colorScheme;
   external void ready();
   external void expand();
+  external void openInvoice(String url, JSFunction callback);
 }
 
 extension type _InitUnsafe(JSObject _) implements JSObject {
@@ -35,6 +37,18 @@ class _Impl implements TelegramWebApp {
   String? get firstName => _app.initDataUnsafe?.user?.firstName;
   @override
   bool get isDark => _app.colorScheme == 'dark';
+  @override
+  Future<String> openInvoice(String url) {
+    final done = Completer<String>();
+    _app.openInvoice(
+      url,
+      ((JSString status) {
+        if (!done.isCompleted) done.complete(status.toDart);
+      }).toJS,
+    );
+    return done.future;
+  }
+
   @override
   void ready() {
     _app.ready();

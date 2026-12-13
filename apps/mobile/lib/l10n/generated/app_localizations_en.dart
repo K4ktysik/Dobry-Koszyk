@@ -1101,6 +1101,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Prices from the receipt are saved as your prices — the most reliable source for planning. The photo is recognised on the phone only; it is never uploaded or stored.';
 
   @override
+  String get receiptHelpServer =>
+      'Prices from the receipt are saved as your prices. The photo is sent to the Dobry Koszyk server only to read the text and is not stored; you check every line before saving.';
+
+  @override
   String get receiptTakePhoto => 'Take a photo';
 
   @override
@@ -1322,6 +1326,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get premiumTitle => 'Premium & notifications';
+
+  @override
+  String premiumActive(String date) {
+    return 'Premium active until $date';
+  }
+
+  @override
+  String get premiumNone => 'No Premium';
+
+  @override
+  String get premiumBenefits =>
+      'Premium: unlimited receipts and alerts about deals on products from your shopping list. Renews every 30 days; cancel in Telegram settings.';
+
+  @override
+  String premiumBuy(String stars) {
+    return 'Premium — $stars ⭐ / 30 days';
+  }
+
+  @override
+  String packBuy(String n, String stars) {
+    return '$n receipts — $stars ⭐';
+  }
+
+  @override
+  String receiptsLeft(String n) {
+    return 'Receipt scans left this month: $n';
+  }
+
+  @override
+  String get receiptsUnlimited => 'Receipt scans: unlimited';
+
+  @override
+  String receiptsFree(String n) {
+    return 'Free: $n receipts a month. Packs never expire.';
+  }
+
+  @override
+  String get remindersSwitch => 'Expiry reminders from the bot';
+
+  @override
+  String get priceAlertsSwitch => 'Deals on my shopping list (Premium)';
+
+  @override
+  String get botStartHint =>
+      'To get messages, open the chat with the bot and press /start.';
+
+  @override
+  String get paymentDone => 'Thank you! Payment received.';
+
+  @override
+  String get paymentNotDone => 'The payment was not completed.';
+
+  @override
+  String get receiptQuotaTitle => 'Receipt limit';
+
+  @override
+  String get receiptQuotaBody =>
+      'This month\'s free receipt scans are used up. Get Premium or a receipt pack — or paste the text by hand.';
+
+  @override
+  String get receiptFromBot => 'Receipt sent to the bot';
 
   @override
   String syncFailed(String error) {

@@ -38,6 +38,10 @@
 | K-34 | Lite receipt matching uses the bundled product list (308) + names learned from earlier receipts; new receipts need a few manual picks | First receipts take longer to review | learned names are reused |
 | K-35 | Lite expiry dates are defaults per product/category (e.g. frozen +90 days), not read from packaging | Dates may need a tap to correct | "Change expiry" on the item |
 | K-36 | Quick tunnel address changes on every restart; `/start` buttons in old messages stop working (menu button is updated) | Users may need to press `/start` again | own domain + named tunnel, or VPS (docs/TELEGRAM.md) |
-| K-37 | Mini App has no receipt OCR (ML Kit is mobile-only) | Receipts only in the Android app for now | stage 2: photo to the bot, server OCR |
+| K-37 | Server OCR (Tesseract) is less accurate than ML Kit on photos: e.g. 7 of 9 lines on a real Carrefour photo, some totals unreadable | User must check lines before saving | better preprocessing; optional paid OCR only with owner's consent |
 | K-38 | Sync is whole-document with per-document "newer wins"; two devices editing the same document within 30 s keep the later one | Rare lost edit | finer merge if needed |
 | K-39 | Privacy policy is a template; the owner must set DK_PRIVACY_CONTROLLER and review it | Required before public launch | — |
+| K-40 | Bot handles updates one by one; while a receipt is recognised (2–6 s) other messages wait | Slower replies at peak | worker thread / queue if users grow |
+| K-41 | Deal alerts need real promotions in the server database; without them Premium gives only unlimited receipts | Premium value depends on data | import promotions (store integrations) |
+| K-42 | Stars → money: Telegram's withdrawal rules/delays apply; refunds only by the owner via `/refund` | — | — |
+| K-43 | Daily messages are checked every 10 min in one process; no retry queue if Telegram is down at that moment | A reminder can be skipped that day | — |

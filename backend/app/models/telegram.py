@@ -1,6 +1,6 @@
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import JSON, BigInteger, DateTime, Integer, String
+from sqlalchemy import JSON, BigInteger, Boolean, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -9,7 +9,8 @@ from app.models.base import TimestampMixin
 
 class TelegramAccount(TimestampMixin, Base):
     """A Telegram user of the Mini App. `snapshot` is the app's own sync document (the same JSON the Android app
-    keeps on Google Drive); the server stores it and never interprets it. Deleting the row deletes everything."""
+    keeps on Google Drive). The bot reads its pantry/shopping parts for reminders. Deleting the row deletes
+    everything about the user except payment records (kept for accounting and refunds)."""
 
     __tablename__ = "tg_accounts"
     tg_user_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=False)
@@ -22,3 +23,45 @@ class TelegramAccount(TimestampMixin, Base):
     snapshot_bytes: Mapped[int] = mapped_column(Integer, default=0)
     snapshot_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Where the user came from: the /start payload (t.me/<bot>?start=<source>), for measuring ads.
+    source: Mapped[str | None] = mapped_column(String(64))
+    # Premium (Telegram Stars) and receipt quota.
+    premium_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    receipt_credits: Mapped[int] = mapped_column(Integer, default=0)
+    receipts_month: Mapped[str | None] = mapped_column(String(7))  # YYYY-MM of `receipts_used`
+    receipts_used: Mapped[int] = mapped_column(Integer, default=0)
+    # Bot messages.
+    reminders: Mapped[bool] = mapped_column(Boolean, default=True)
+    price_alerts: Mapped[bool] = mapped_column(Boolean, default=True)
+    last_reminder_on: Mapped[date | None] = mapped_column(Date)
+    last_alert_on: Mapped[date | None] = mapped_column(Date)
+    alerted: Mapped[dict | None] = mapped_column(JSON)  # promotion ids already announced {id: valid_to}
+    blocked: Mapped[bool] = mapped_column(Boolean, default=False)  # user blocked the bot (403)
+
+
+class TelegramReceipt(Base):
+    """Text recognised from a receipt photo, waiting to be reviewed in the Mini App."""
+
+    __tablename__ = "tg_receipts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tg_user_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("tg_accounts.tg_user_id", ondelete="CASCADE"), index=True
+    )
+    text: Mapped[str] = mapped_column(Text)
+    via: Mapped[str] = mapped_column(String(8))  # bot | app
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class TelegramPayment(Base):
+    """A Telegram Stars payment. Not linked by a foreign key: kept after the user deletes their data."""
+
+    __tablename__ = "tg_payments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tg_user_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    product: Mapped[str] = mapped_column(String(32))
+    stars: Mapped[int] = mapped_column(Integer)
+    charge_id: Mapped[str] = mapped_column(String(128), unique=True)
+    recurring: Mapped[bool] = mapped_column(Boolean, default=False)
+    source: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    refunded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

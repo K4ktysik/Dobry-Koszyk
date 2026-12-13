@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.13.0] — 2026-12-13 — Telegram stages 2–5: receipts, reminders, Stars, launch kit
+### Added
+- Receipts in Telegram: send a receipt photo to the bot (or scan in the Mini App) → OCR on the server (Tesseract,
+  Polish) → the bot's button opens the receipt review screen in the Mini App. 5 free receipts per month; failed
+  photos (under 3 lines) are not counted.
+- Bot reminders: daily expiry reminder from the pantry (from 9:00, `/reminders` on/off); Premium: alerts about
+  promotions for items on the shopping list, once per promotion, never from demo data unless explicitly enabled.
+- Telegram Stars: Premium 30 days (auto-renewing subscription, 99 ⭐) and a 20-receipt pack (49 ⭐); payments
+  checked on the server (payload, price), idempotent by charge id; `/premium`, `/paysupport`, `/terms` (+ `/terms`
+  page); owner `/refund <charge_id>`. Premium screen in the Mini App profile.
+- Launch kit: `/start <source>` attribution, owner `/stats` (users / payments / Stars per source, last payments),
+  docs/LAUNCH.md (ad texts PL/RU, $10 plan, how to pick channels).
+### Changed
+- Receipt parser (full + Lite) tolerates Tesseract slips: `fszt`/`Iszts` → `1szt`, `+` as multiplier, glued `zł`,
+  `Ą` as PTU letter, unreadable line total (qty × unit price), trailing junk. Real Carrefour photo: 7 of 9 lines
+  (was 3).
+- Privacy policy: receipt text and payment records.
+
 ## [0.12.0] — 2026-12-13 — Telegram bot + Mini App (stage 1)
 ### Added
 - The full app runs as a Telegram Mini App: the web build is served by the server at `/app/`; inside Telegram the

@@ -14,6 +14,9 @@ abstract class TelegramWebApp {
 
   /// Tells Telegram the app is ready (hides its loading placeholder) and opens it full height.
   void ready();
+
+  /// Opens a Telegram Stars invoice link; completes with paid | cancelled | failed | pending.
+  Future<String> openInvoice(String url);
 }
 
 /// pl / ru / en from a Telegram `language_code` (Ukrainian and Belarusian users get Russian, others English).

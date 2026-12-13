@@ -185,6 +185,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/excluded'),
               ),
+              if (ref.watch(telegramProvider) != null)
+                ListTile(
+                  key: const Key('open-premium'),
+                  leading: Icon(Icons.star, color: Colors.amber.shade700),
+                  title: Text(t.premiumTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/premium'),
+                ),
               const GoogleSyncSection(),
               section(t.dataSources),
               Padding(

@@ -69,6 +69,20 @@ class Settings(BaseSettings):
     telegram_init_max_age_seconds: int = 7 * 24 * 3600
     telegram_snapshot_max_bytes: int = 2 * 1024 * 1024
     telegram_snapshot_writes_per_hour: int = 240
+    # Receipts (photo -> server OCR): free per month; Premium = unlimited. Tesseract must be installed (Docker image).
+    telegram_free_receipts_per_month: int = 5
+    telegram_receipt_max_bytes: int = 10 * 1024 * 1024
+    # Telegram Stars prices (XTR). Premium is a 30-day subscription; the pack adds receipt credits.
+    telegram_premium_stars: int = 99
+    telegram_pack_stars: int = 49
+    telegram_pack_receipts: int = 20
+    # Owner's Telegram user id: /stats and /refund in the bot.
+    telegram_admin_id: int | None = None
+    # Bot messages (local time, DK_TIMEZONE): expiry reminders every day, Premium price alerts.
+    telegram_reminder_hour: int = 9
+    telegram_reminder_days: int = 2
+    # Promotions marked as demo are never announced as real ones unless this is on (tests, demo servers).
+    telegram_alerts_include_demo: bool = False
     # Built Flutter web app served at /app/ (the Mini App). Defaults to apps/mobile/build/web when present.
     web_app_dir: str | None = None
 

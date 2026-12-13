@@ -14,6 +14,9 @@ RUN flutter pub get && flutter build web --release --no-web-resources-cdn --base
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /srv
+# Receipt photos from Telegram are read on the server (Polish Tesseract model).
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-pol \
+    && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 10001 app
 COPY backend backend
 COPY data data

@@ -1,6 +1,17 @@
 # Project status
 
-_Last updated: 2026-12-13 (iteration 13 — Telegram stage 1)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-13 (iteration 14 — Telegram stages 2–5)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 14 — Telegram stages 2–5 (docs/TELEGRAM.md, docs/LAUNCH.md)
+- Server: `services/ocr.py` (Tesseract), `services/premium.py` (quota, Stars products, payments), `services/reminders.py`
+  (expiry, promotions), migration 0006 (`tg_receipts`, `tg_payments`, premium/reminder columns), bot rewritten
+  (`bot/__init__.py` handlers + `daily_messages`, `bot/texts.py`), endpoints `/tg/settings`, `/tg/receipts/ocr`,
+  `/tg/receipts/{id}`, `/tg/invoice`, page `/terms`. Docker image installs tesseract-ocr-pol.
+- Mobile: `remoteOcr` hook (server OCR in the Mini App), `?receipt=<id>` opens the review screen, Premium screen
+  (`features/profile/premium_screen.dart`), parser tolerant of Tesseract slips (also in Lite).
+- Verified: backend 107 tests (real Tesseract on a rendered receipt), Flutter 75 + Lite 14; E2E in Chromium: real
+  receipt photo → bot handler → button → Mini App review screen. Not verified: real payments (need a live bot).
+- Owner: set `DK_TELEGRAM_ADMIN_ID`, test a purchase + `/refund` yourself before launch (LAUNCH.md).
 
 ## Iteration 13 — Telegram bot + Mini App, stage 1 (docs/TELEGRAM.md)
 - Server: `api/v1/telegram.py`, `services/telegram.py` (initData), `models/telegram.py` + migration 0005, `bot/`,

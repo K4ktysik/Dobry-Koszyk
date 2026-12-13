@@ -559,6 +559,7 @@
   "receiptScan": "Skanuj paragon",
   "receiptTitle": "Paragon",
   "receiptHelp": "Ceny z paragonu zapiszemy jako Twoje ceny — najpewniejsze źródło przy planowaniu. Zdjęcie jest rozpoznawane tylko na telefonie i nie jest nigdzie wysyłane ani zapisywane.",
+  "receiptHelpServer": "Ceny z paragonu zapiszemy jako Twoje ceny. Zdjęcie jest wysyłane na serwer Dobry Koszyk tylko do rozpoznania tekstu i nie jest zapisywane; przed zapisaniem sprawdzisz każdą linię.",
   "receiptTakePhoto": "Zrób zdjęcie",
   "receiptFromGallery": "Wybierz z galerii",
   "receiptPasteText": "Wklej tekst paragonu",
@@ -697,6 +698,61 @@
   "tgDeleteConfirm": "Usunąć z serwera wszystkie Twoje dane (spiżarnia, listy, ceny, ustawienia)? Dane na tym urządzeniu zostaną.",
   "tgDeleted": "Dane usunięte z serwera",
   "privacyPolicy": "Polityka prywatności",
+  "premiumTitle": "Premium i powiadomienia",
+  "premiumActive": "Premium aktywne do {date}",
+  "@premiumActive": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumNone": "Nie masz Premium",
+  "premiumBenefits": "Premium: paragony bez limitu i powiadomienia o promocjach na produkty z Twojej listy zakupów. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.",
+  "premiumBuy": "Premium — {stars} ⭐ / 30 dni",
+  "@premiumBuy": {
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      }
+    }
+  },
+  "packBuy": "{n} paragonów — {stars} ⭐",
+  "@packBuy": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "stars": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptsLeft": "Rozpoznania paragonów w tym miesiącu: zostało {n}",
+  "@receiptsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptsUnlimited": "Rozpoznania paragonów: bez limitu",
+  "receiptsFree": "Za darmo: {n} paragonów miesięcznie. Pakiet nie wygasa.",
+  "@receiptsFree": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersSwitch": "Przypomnienia o terminach od bota",
+  "priceAlertsSwitch": "Promocje z mojej listy zakupów (Premium)",
+  "botStartHint": "Aby bot mógł pisać, otwórz czat z botem i naciśnij /start.",
+  "paymentDone": "Dziękuję! Płatność przyjęta.",
+  "paymentNotDone": "Płatność nie została zakończona.",
+  "receiptQuotaTitle": "Limit paragonów",
+  "receiptQuotaBody": "Darmowe rozpoznania paragonów w tym miesiącu się skończyły. Weź Premium lub pakiet paragonów — albo wklej tekst ręcznie.",
+  "receiptFromBot": "Paragon wysłany do bota",
   "syncFailed": "Synchronizacja nie powiodła się: {error}",
   "@syncFailed": {
     "placeholders": {

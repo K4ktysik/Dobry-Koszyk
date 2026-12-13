@@ -23,7 +23,7 @@ from app.api.v1 import (
 )
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
-from app.core.privacy import privacy_html
+from app.core.privacy import privacy_html, terms_html
 from app.core.ratelimit import RateLimitMiddleware
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -73,6 +73,10 @@ def create_app() -> FastAPI:
     @app.get("/privacy", tags=["meta"], response_class=HTMLResponse)
     def privacy():
         return privacy_html()
+
+    @app.get("/terms", tags=["meta"], response_class=HTMLResponse)
+    def terms():
+        return terms_html()
 
     @app.get("/health", tags=["meta"])
     def health():

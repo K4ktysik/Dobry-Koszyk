@@ -2,9 +2,12 @@
 /// Google Drive copy the Android app uses). Same document, same merge rules (data/sync.dart).
 library;
 
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 
 import '../google_drive.dart';
+import '../ocr/ocr.dart';
 import 'telegram.dart';
 
 /// "Signed in" = opened from Telegram; nothing to ask the user.
@@ -38,4 +41,52 @@ class ServerSnapshotStore implements CloudStore {
 
   /// RODO: deletes everything the server keeps about this Telegram user.
   Future<void> deleteAll() => dio.delete<Object?>('/tg/me', options: _auth);
+}
+
+/// Everything else the Mini App asks our server: account/Premium status, settings for bot messages, receipt OCR,
+/// receipts sent to the bot, Stars invoices.
+class TelegramServer {
+  TelegramServer(this.dio, this.initData);
+  final Dio dio;
+  final String initData;
+
+  Options _auth([String? contentType]) =>
+      Options(headers: {'Authorization': 'tma $initData'}, contentType: contentType);
+
+  Future<Map<String, dynamic>> me() async =>
+      ((await dio.get<Object?>('/tg/me', options: _auth())).data as Map).cast<String, dynamic>();
+
+  Future<Map<String, dynamic>> settings({bool? reminders, bool? priceAlerts}) async =>
+      ((await dio.patch<Object?>(
+                '/tg/settings',
+                data: {'reminders': ?reminders, 'price_alerts': ?priceAlerts},
+                options: _auth(),
+              )).data
+              as Map)
+          .cast<String, dynamic>();
+
+  /// Receipt photo -> text (server OCR). Throws [ReceiptQuotaException] when no scans are left.
+  Future<String> ocr(Uint8List image) async {
+    try {
+      final r = await dio.post<Object?>(
+        '/tg/receipts/ocr',
+        data: Stream.fromIterable([image]),
+        options: _auth('image/jpeg').copyWith(
+          headers: {'Authorization': 'tma $initData', Headers.contentLengthHeader: image.length},
+          receiveTimeout: const Duration(seconds: 120),
+        ),
+      );
+      return ((r.data as Map)['text'] as String?) ?? '';
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 402) throw const ReceiptQuotaException();
+      rethrow;
+    }
+  }
+
+  Future<String> receiptText(int id) async =>
+      ((await dio.get<Object?>('/tg/receipts/$id', options: _auth())).data as Map)['text'] as String;
+
+  Future<String> invoiceLink(String product) async =>
+      ((await dio.post<Object?>('/tg/invoice', data: {'product': product}, options: _auth())).data as Map)['link']
+          as String;
 }
