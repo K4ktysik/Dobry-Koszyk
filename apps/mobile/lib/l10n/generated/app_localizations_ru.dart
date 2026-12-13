@@ -57,7 +57,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get demoBadge => 'ДЕМО';
 
   @override
-  String get demoPricesBanner => 'Демонстрационные цены — это не актуальные цены магазинов.';
+  String get demoPricesBanner =>
+      'Демонстрационные цены — это не актуальные цены магазинов.';
 
   @override
   String get priceUnknown => 'цена неизвестна';
@@ -99,7 +100,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obLangTitle => 'Язык и местоположение';
 
   @override
-  String get obLangDesc => 'Местоположение помогает подобрать региональные акции. GPS не обязателен.';
+  String get obLangDesc =>
+      'Местоположение помогает подобрать региональные акции. GPS не обязателен.';
 
   @override
   String get cityLabel => 'Город';
@@ -147,7 +149,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get portionSize => 'Порция';
 
   @override
-  String get portionHint => '100% = стандартная порция рецепта. Настройте по аппетиту — это не медицинская норма.';
+  String get portionHint =>
+      '100% = стандартная порция рецепта. Настройте по аппетиту — это не медицинская норма.';
 
   @override
   String get memberName => 'Имя';
@@ -189,7 +192,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obDaysTitle => 'На какие дни?';
 
   @override
-  String get obDaysDesc => 'Можно готовить впрок — например, в воскресенье на несколько дней.';
+  String get obDaysDesc =>
+      'Можно готовить впрок — например, в воскресенье на несколько дней.';
 
   @override
   String get eatDaysLabel => 'Дни с меню';
@@ -222,13 +226,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obKitchenTitle => 'Ваша кухня';
 
   @override
-  String get obKitchenDesc => 'Покажем только рецепты, которые можно приготовить.';
+  String get obKitchenDesc =>
+      'Покажем только рецепты, которые можно приготовить.';
 
   @override
   String get obDietTitle => 'Тип питания';
 
   @override
-  String get obDietDesc => 'Строгая диета — жёсткое ограничение. Предпочтения только влияют на выбор.';
+  String get obDietDesc =>
+      'Строгая диета — жёсткое ограничение. Предпочтения только влияют на выбор.';
 
   @override
   String get strictLabel => 'строгая';
@@ -276,7 +282,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obStyleTitle => 'Стиль приготовления';
 
   @override
-  String get obStyleDesc => 'Ограничения по времени исключают более долгие рецепты.';
+  String get obStyleDesc =>
+      'Ограничения по времени исключают более долгие рецепты.';
 
   @override
   String get styleQuick => 'Быстро и просто';
@@ -324,7 +331,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obCaloriesTitle => 'Калории и БЖУ';
 
   @override
-  String get obCaloriesDesc => 'Расчёты приблизительны и не заменяют консультацию диетолога.';
+  String get obCaloriesDesc =>
+      'Расчёты приблизительны и не заменяют консультацию диетолога.';
 
   @override
   String get calNone => 'Без подсчёта калорий';
@@ -443,7 +451,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obLoyaltyTitle => 'Карты лояльности';
 
   @override
-  String get obLoyaltyDesc => 'Мы не запрашиваем пароли. Просто отметьте программы, которыми пользуетесь.';
+  String get obLoyaltyDesc =>
+      'Мы не запрашиваем пароли. Просто отметьте программы, которыми пользуетесь.';
 
   @override
   String get activatesCoupons => 'Активирую купоны в приложении';
@@ -476,7 +485,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get obGenerateTitle => 'Всё готово!';
 
   @override
-  String get obGenerateDesc => 'Составим меню и список покупок по вашим настройкам.';
+  String get obGenerateDesc =>
+      'Составим меню и список покупок по вашим настройкам.';
 
   @override
   String get generatePlan => 'Составить меню';
@@ -500,7 +510,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stage_filter_recipes => 'Фильтрация рецептов';
 
   @override
-  String get stage_optimize_menu_and_basket => 'Составление меню и оптимизация корзины';
+  String get stage_optimize_menu_and_basket =>
+      'Составление меню и оптимизация корзины';
 
   @override
   String get stage_calculate_packages => 'Расчёт стоимости упаковок';
@@ -619,16 +630,19 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get errNoRecipes => 'Ни один рецепт не подходит под ваши ограничения для некоторых приёмов пищи.';
+  String get errNoRecipes =>
+      'Ни один рецепт не подходит под ваши ограничения для некоторых приёмов пищи.';
 
   @override
   String get errNoPriceData => 'У выбранных магазинов пока нет данных о ценах.';
 
   @override
-  String get errStoreLimit => 'Не все продукты доступны в пределах выбранного числа магазинов.';
+  String get errStoreLimit =>
+      'Не все продукты доступны в пределах выбранного числа магазинов.';
 
   @override
-  String get allergenNeverRelaxed => 'Ограничения по аллергенам никогда не ослабляются.';
+  String get allergenNeverRelaxed =>
+      'Ограничения по аллергенам никогда не ослабляются.';
 
   @override
   String get modeLabel => 'Режим планирования';
@@ -795,7 +809,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get pantryUnknownNote => 'Это есть дома (количество неизвестно) — проверьте';
+  String get pantryUnknownNote =>
+      'Это есть дома (количество неизвестно) — проверьте';
 
   @override
   String get emptyShopping => 'Список пуст. Составьте меню, чтобы его создать.';
@@ -961,7 +976,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteAccount => 'Удалить аккаунт';
 
   @override
-  String get deleteConfirm => 'Вы уверены? Аккаунт и все данные будут удалены навсегда. Это действие нельзя отменить.';
+  String get deleteConfirm =>
+      'Вы уверены? Аккаунт и все данные будут удалены навсегда. Это действие нельзя отменить.';
 
   @override
   String get guestMode => 'Гостевой режим';
@@ -1008,7 +1024,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get withdrawConsent => 'Отозвать согласие на данные об аллергиях';
 
   @override
-  String get privacyNote => 'Ваши данные обрабатываются по GDPR. Мы не передаём данные о здоровье внешним ИИ-сервисам.';
+  String get privacyNote =>
+      'Ваши данные обрабатываются по GDPR. Мы не передаём данные о здоровье внешним ИИ-сервисам.';
 
   @override
   String quietHours(String from, String to) {
@@ -1057,7 +1074,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get storeLabel => 'Магазин';
 
   @override
-  String get myPriceSaved => 'Ваша цена сохранена — она будет учтена в следующих планах.';
+  String get myPriceSaved =>
+      'Ваша цена сохранена — она будет учтена в следующих планах.';
 
   @override
   String paidLabel(String price) {
@@ -1094,7 +1112,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptPasteText => 'Вставить текст чека';
 
   @override
-  String get receiptPasteHint => 'Например, электронный чек из приложения магазина';
+  String get receiptPasteHint =>
+      'Например, электронный чек из приложения магазина';
 
   @override
   String get receiptRecognize => 'Распознать';
@@ -1104,7 +1123,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Распознавание фото работает в приложении для Android и iOS. Здесь можно вставить текст чека.';
 
   @override
-  String get receiptOcrFailed => 'Не удалось распознать фото на этом телефоне. Можно вставить текст чека ниже.';
+  String get receiptOcrFailed =>
+      'Не удалось распознать фото на этом телефоне. Можно вставить текст чека ниже.';
 
   @override
   String get receiptNothingFound =>
@@ -1137,7 +1157,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptSuggested => 'предложение — проверьте';
 
   @override
-  String get receiptSizeGuessed => 'Размер упаковки (или цена за штуку по весу) оценены — проверьте';
+  String get receiptSizeGuessed =>
+      'Размер упаковки (или цена за штуку по весу) оценены — проверьте';
 
   @override
   String get receiptPackageSize => 'Размер упаковки';
@@ -1172,7 +1193,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get priceForQuantity => 'Цена за это количество (зл)';
 
   @override
-  String get priceNeedsQuantity => 'Укажите количество — цена относится к нему.';
+  String get priceNeedsQuantity =>
+      'Укажите количество — цена относится к нему.';
 
   @override
   String get storeOther => 'Другой магазин…';
@@ -1188,13 +1210,15 @@ class AppLocalizationsRu extends AppLocalizations {
       'Местоположение округляется до ~1 км, отправляется только на ваш сервер и не сохраняется. Данные магазинов: © OpenStreetMap (ODbL).';
 
   @override
-  String get storesNearbyFailed => 'Не удалось загрузить магазины рядом (нужны интернет и сервер).';
+  String get storesNearbyFailed =>
+      'Не удалось загрузить магазины рядом (нужны интернет и сервер).';
 
   @override
   String get storesNearbyNone => 'Нет магазинов в радиусе 1,5 км.';
 
   @override
-  String get locationDenied => 'Нет доступа к местоположению. Выберите магазин из списка.';
+  String get locationDenied =>
+      'Нет доступа к местоположению. Выберите магазин из списка.';
 
   @override
   String get priceDiscounted => 'Цена со скидкой';
@@ -1281,6 +1305,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get syncUnlink => 'Отключить аккаунт Google';
+
+  @override
+  String get tgSyncTitle => 'Ваши данные в Telegram';
+
+  @override
+  String get tgSyncHelp =>
+      'Хранятся на сервере Dobry Koszyk и привязаны к вашему аккаунту Telegram — откроются на любом устройстве.';
+
+  @override
+  String get tgDelete => 'Удалить мои данные с сервера';
+
+  @override
+  String get tgDeleteConfirm =>
+      'Удалить с сервера все ваши данные (запасы, списки, цены, настройки)? Данные на этом устройстве останутся.';
+
+  @override
+  String get tgDeleted => 'Данные удалены с сервера';
+
+  @override
+  String get privacyPolicy => 'Политика конфиденциальности';
 
   @override
   String syncFailed(String error) {
@@ -1402,7 +1446,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onlineSearch => 'Искать марки онлайн';
 
   @override
-  String get onlineSearchHelp => 'Open Food Facts: марки, вес, жирность. Нужны интернет и сервер.';
+  String get onlineSearchHelp =>
+      'Open Food Facts: марки, вес, жирность. Нужны интернет и сервер.';
 
   @override
   String get onlineNone => 'Онлайн ничего не найдено.';
@@ -1442,7 +1487,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get excludedHelp => 'Эти продукты не попадут в меню. После исключения блюда с ними сразу заменяются.';
+  String get excludedHelp =>
+      'Эти продукты не попадут в меню. После исключения блюда с ними сразу заменяются.';
 
   @override
   String get excludedNone => 'Ничего не исключено.';
@@ -1541,10 +1587,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get computedOffline => 'Рассчитано на телефоне';
 
   @override
-  String get computedExact => 'План от точного онлайн-солвера, проверен на телефоне';
+  String get computedExact =>
+      'План от точного онлайн-солвера, проверен на телефоне';
 
   @override
-  String get localDataNote => 'Все ваши данные хранятся только на этом телефоне. Аккаунт не нужен.';
+  String get localDataNote =>
+      'Все ваши данные хранятся только на этом телефоне. Аккаунт не нужен.';
 
   @override
   String get deleteLocalData => 'Удалить все данные с телефона';

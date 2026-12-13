@@ -237,6 +237,15 @@ TASKS = [
 ("S14-02", "Lite app: backup file, Auto Backup, Google Drive sync, migration from the full app", "P0", "S14-01", D, "apps/lite/lib/data", "data survives reinstall", "logic_test, app_test"),
 ("S14-03", "Lite APK in CI (same signing key/applicationId)", "P0", "S14-01", D, ".github/workflows/ci.yml", "artifact android-apk-lite", "CI"),
 ("S14-04", "Lite: test with real receipts on a phone", "P1", "S14-03", T, "apps/lite", "owner confirms", "manual"),
+# ---------------- Stage 15 — Telegram
+("S15-01", "Telegram auth (initData) + per-user data on the server + delete my data", "P0", "-", D, "api/v1/telegram.py, services/telegram.py", "signature checked, per-user, RODO delete", "test_telegram"),
+("S15-02", "Telegram bot: /start with Mini App button, menu button, /privacy, /delete", "P0", "S15-01", D, "app/bot", "long polling, tunnel address auto", "test_telegram"),
+("S15-03", "Mini App: web build served at /app/, server sync, restore before onboarding", "P0", "S15-01", D, "core/telegram, main.dart", "verified in Chromium with signed initData", "telegram_test, manual E2E"),
+("S15-04", "Docker: web build + tunnel + bot; server.ps1 telegram; guide incl. VPS move", "P0", "S15-02", D, "Dockerfile, compose, docs/TELEGRAM.md", "CI docker job green", "CI"),
+("S15-05", "Owner creates the bot and starts it at home", "P0", "S15-04", T, "owner", "bot answers /start", "manual"),
+("S15-06", "Receipts via the bot: photo -> server OCR -> pantry/prices", "P1", "S15-03", T, "backend", "-", "-"),
+("S15-07", "Bot reminders: expiry, price alerts", "P1", "S15-02", T, "backend", "-", "-"),
+("S15-08", "Telegram Stars: subscription + one-off purchases, server-side checks", "P1", "S15-02", T, "backend, mobile", "-", "-"),
 ("S12-07", "Real prices preferred over demo (backend + app)", "P0", "S12-01", D, "planner.py, pricing.dart", "-", "test_real_price_beats_demo_for_same_store"),
 # ---------------- Stage 9 — release
 ("S9-01", "App icon & splash", "P1", "S1-12", T, "mobile", "-", "-"),

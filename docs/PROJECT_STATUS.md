@@ -1,6 +1,16 @@
 # Project status
 
-_Last updated: 2026-12-12 (iteration 12 — Lite app)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-13 (iteration 13 — Telegram stage 1)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 13 — Telegram bot + Mini App, stage 1 (docs/TELEGRAM.md)
+- Server: `api/v1/telegram.py`, `services/telegram.py` (initData), `models/telegram.py` + migration 0005, `bot/`,
+  `core/privacy.py`; web app served at `/app/`. Mobile: `core/telegram/*`, Telegram sync in `SyncNotifier`, restore
+  before onboarding in `main.dart`. Docker: web build stage, `tunnel` + `bot` (profile `telegram`).
+- Verified locally: Mini App in Chromium with signed initData → restored from the server before onboarding, plan
+  pushed back within 30 s. Tests: backend 99, Flutter 72 (+lite 14). Docker image is checked in CI (`docker` job).
+- Owner: create the bot (@BotFather) and run `server.ps1 telegram -Token …`; set DK_PRIVACY_CONTROLLER.
+- Next stages: 2) receipts via the bot (server OCR), 3) expiry reminders/price alerts from the bot,
+  4) Telegram Stars (subscription + one-off), 5) launch texts and channels.
 
 ## Iteration 12 — Dobry Koszyk Lite (`apps/lite`)
 - Offline app: pantry, receipts → pantry + own prices, shopping list totals per store, spending, loyalty cards,

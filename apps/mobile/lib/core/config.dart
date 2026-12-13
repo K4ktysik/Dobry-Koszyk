@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'telegram/telegram.dart';
+
 /// Build-time configuration. Override with --dart-define, e.g.
 /// flutter run --dart-define=API_BASE_URL=https://api.example.com --dart-define=APP_NAME="Dobry Koszyk"
 class AppConfig {
@@ -11,6 +13,8 @@ class AppConfig {
   /// Android emulator reaches the host machine via 10.0.2.2.
   static String get apiBaseUrl {
     if (_apiOverride.isNotEmpty) return _apiOverride;
+    // Telegram Mini App: the web app is served by our server (/app/), so the API is on the same origin.
+    if (kIsWeb && telegramWebApp() != null) return Uri.base.origin;
     if (kIsWeb) return 'http://localhost:8000';
     if (defaultTargetPlatform == TargetPlatform.android) return 'http://10.0.2.2:8000';
     return 'http://localhost:8000';

@@ -75,12 +75,90 @@ class _GoogleSyncSectionState extends ConsumerState<GoogleSyncSection> {
     });
   }
 
+  /// Mini App: always synced with our server; the user can delete the server copy (RODO).
+  Widget _telegram(BuildContext context, Json state) {
+    final t = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListTile(
+          leading: const Icon(Icons.cloud_done_outlined),
+          title: Text(t.tgSyncTitle),
+          subtitle: Text(
+            '${t.tgSyncHelp}\n${t.syncStatus(state['email'] as String? ?? 'Telegram', _date(state['last_sync_at'] as String?))}',
+          ),
+          isThreeLine: true,
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                key: const Key('sync-now'),
+                onPressed: busy
+                    ? null
+                    : () => _run(() async {
+                        final n = ref.read(syncProvider.notifier);
+                        if (!n.linked) await n.link();
+                        await n.sync();
+                        messenger.showSnackBar(SnackBar(content: Text(t.syncDone)));
+                      }),
+                icon: const Icon(Icons.sync),
+                label: Text(t.syncNow),
+              ),
+              TextButton(
+                key: const Key('tg-delete'),
+                onPressed: busy ? null : _deleteServerData,
+                child: Text(t.tgDelete),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: SelectableText(
+            '${t.privacyPolicy}: ${ref.read(apiProvider).baseUrl}/privacy',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _deleteServerData() async {
+    final t = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(t.tgDelete),
+        content: Text(t.tgDeleteConfirm),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
+          FilledButton(
+            key: const Key('tg-delete-confirm'),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(t.tgDelete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    await _run(() async {
+      await ref.read(syncProvider.notifier).deleteServerCopy();
+      messenger.showSnackBar(SnackBar(content: Text(t.tgDeleted)));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final state = ref.watch(syncProvider);
     final supported = ref.watch(googleSyncSupportedProvider);
     final linked = state['email'] != null;
+    if (ref.watch(telegramProvider) != null) return _telegram(context, state);
     if (!supported) {
       return ListTile(
         leading: const Icon(Icons.cloud_off_outlined),

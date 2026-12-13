@@ -33,6 +33,7 @@ services:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
     ports: ["8000:8000"]
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 15s
@@ -46,6 +47,30 @@ services:
     volumes: [./data/snapshots:/srv/data/snapshots]  # daily open-data snapshots (prices.json, products.json, manifest.json)
     depends_on:
       api: {condition: service_healthy}
+
+  # ---- Telegram (docs/TELEGRAM.md): started with `docker compose --profile telegram up -d` (server.ps1 does it when
+  # DK_TELEGRAM_BOT_TOKEN is set in .env). Same files work on a home PC and on a VPS.
+  tunnel:
+    profiles: [telegram]
+    image: cloudflare/cloudflared:2026.12.0
+    # Default: a free "quick tunnel" (random https://xxx.trycloudflare.com address, changes on restart; the bot
+    # picks it up automatically). Own domain: TUNNEL_ARGS="run --token <token from the Cloudflare panel>".
+    command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 ${TUNNEL_ARGS:---url http://api:8000}
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+
+  bot:
+    profiles: [telegram]
+    build: {context: ., dockerfile: infrastructure/docker/backend.Dockerfile}
+    env_file: .env
+    environment:
+      DK_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-dk}:${POSTGRES_PASSWORD:-dk}@db:5432/${POSTGRES_DB:-dobry_koszyk}
+      DK_TELEGRAM_TUNNEL_METRICS_URL: http://tunnel:2000
+    command: ["python", "-m", "app.bot"]
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
 
   backup:
     image: postgres:16-alpine

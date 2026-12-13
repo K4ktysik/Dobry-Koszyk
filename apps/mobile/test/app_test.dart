@@ -12,7 +12,8 @@ import 'package:dobry_koszyk/router.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show CustomScrollView, Icons, Key, Scrollable, Size, TextField;
+import 'package:material_ui/material_ui.dart'
+    show CustomScrollView, Icons, Key, Locale, Scrollable, SegmentedButton, Size, TextField;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -20,11 +21,11 @@ import 'helpers.dart';
 /// No network anywhere in these tests: the app must work fully offline.
 Future<ProviderScope> scope({
   Map<String, Object> local = const {},
-  String lang = 'pl',
+  String? lang = 'pl',
   Map<String, Handler> routes = const {},
 }) async {
   SharedPreferences.setMockInitialValues({
-    'settings:lang': lang,
+    'settings:lang': ?lang,
     for (final e in local.entries) 'cache:local:${e.key}': jsonEncode(e.value),
   });
   final cache = await LocalCache.open();
@@ -69,6 +70,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Krok 1 z 15'), findsOneWidget);
     expect(find.text('Język i lokalizacja'), findsOneWidget);
+  });
+
+  testWidgets('first launch on a Russian phone: the language step shows Russian selected, not Polish', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('ru')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(await scope(lang: null));
+    await tester.pumpAndSettle();
+    expect(find.text('Шаг 1 из 15'), findsOneWidget);
+    expect(tester.widget<SegmentedButton<String>>(find.byType(SegmentedButton<String>)).selected, {'ru'});
+    await tester.tap(find.text('Polski'));
+    await tester.pumpAndSettle();
+    expect(find.text('Krok 1 z 15'), findsOneWidget); // switches at once
   });
 
   testWidgets('onboarding resumes at the saved step', (tester) async {

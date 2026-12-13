@@ -57,7 +57,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get demoBadge => 'DEMO';
 
   @override
-  String get demoPricesBanner => 'Ceny demonstracyjne — to nie są aktualne ceny sklepów.';
+  String get demoPricesBanner =>
+      'Ceny demonstracyjne — to nie są aktualne ceny sklepów.';
 
   @override
   String get priceUnknown => 'cena nieznana';
@@ -99,7 +100,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obLangTitle => 'Język i lokalizacja';
 
   @override
-  String get obLangDesc => 'Lokalizacja pomaga dobrać regionalne promocje. GPS nie jest wymagany.';
+  String get obLangDesc =>
+      'Lokalizacja pomaga dobrać regionalne promocje. GPS nie jest wymagany.';
 
   @override
   String get cityLabel => 'Miasto';
@@ -190,7 +192,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obDaysTitle => 'W które dni?';
 
   @override
-  String get obDaysDesc => 'Możesz gotować na zapas — np. w niedzielę na kilka dni.';
+  String get obDaysDesc =>
+      'Możesz gotować na zapas — np. w niedzielę na kilka dni.';
 
   @override
   String get eatDaysLabel => 'Dni z menu';
@@ -223,13 +226,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obKitchenTitle => 'Twoja kuchnia';
 
   @override
-  String get obKitchenDesc => 'Pokażemy tylko przepisy, które da się przygotować.';
+  String get obKitchenDesc =>
+      'Pokażemy tylko przepisy, które da się przygotować.';
 
   @override
   String get obDietTitle => 'Sposób odżywiania';
 
   @override
-  String get obDietDesc => 'Dieta ścisła to twarde ograniczenie. Preferencje wpływają tylko na wybór.';
+  String get obDietDesc =>
+      'Dieta ścisła to twarde ograniczenie. Preferencje wpływają tylko na wybór.';
 
   @override
   String get strictLabel => 'ścisła';
@@ -325,7 +330,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obCaloriesTitle => 'Kalorie i makroskładniki';
 
   @override
-  String get obCaloriesDesc => 'Obliczenia są przybliżone i nie zastępują porady dietetyka.';
+  String get obCaloriesDesc =>
+      'Obliczenia są przybliżone i nie zastępują porady dietetyka.';
 
   @override
   String get calNone => 'Bez liczenia kalorii';
@@ -432,7 +438,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obPantryTitle => 'Co masz już w domu?';
 
   @override
-  String get obPantryDesc => 'Wykorzystamy zapasy, zwłaszcza te z krótkim terminem.';
+  String get obPantryDesc =>
+      'Wykorzystamy zapasy, zwłaszcza te z krótkim terminem.';
 
   @override
   String get quantityUnknown => 'Ilość nieznana';
@@ -444,7 +451,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obLoyaltyTitle => 'Karty lojalnościowe';
 
   @override
-  String get obLoyaltyDesc => 'Nie pytamy o hasła. Zaznacz tylko, z których programów korzystasz.';
+  String get obLoyaltyDesc =>
+      'Nie pytamy o hasła. Zaznacz tylko, z których programów korzystasz.';
 
   @override
   String get activatesCoupons => 'Aktywuję kupony w aplikacji';
@@ -477,7 +485,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get obGenerateTitle => 'Wszystko gotowe!';
 
   @override
-  String get obGenerateDesc => 'Ułożymy menu i listę zakupów na podstawie Twoich ustawień.';
+  String get obGenerateDesc =>
+      'Ułożymy menu i listę zakupów na podstawie Twoich ustawień.';
 
   @override
   String get generatePlan => 'Ułóż menu';
@@ -486,7 +495,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get generatingTitle => 'Układamy Twój plan';
 
   @override
-  String get generatingInProgress => 'Trwa obliczanie — to zwykle kilka sekund.';
+  String get generatingInProgress =>
+      'Trwa obliczanie — to zwykle kilka sekund.';
 
   @override
   String get generationDone => 'Gotowe. Tak przebiegło układanie planu:';
@@ -501,7 +511,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get stage_filter_recipes => 'Filtrowanie przepisów';
 
   @override
-  String get stage_optimize_menu_and_basket => 'Układanie menu i optymalizacja koszyka';
+  String get stage_optimize_menu_and_basket =>
+      'Układanie menu i optymalizacja koszyka';
 
   @override
   String get stage_calculate_packages => 'Wyliczenie kosztu opakowań';
@@ -620,16 +631,20 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get errNoRecipes => 'Żaden przepis nie spełnia Twoich ograniczeń dla niektórych posiłków.';
+  String get errNoRecipes =>
+      'Żaden przepis nie spełnia Twoich ograniczeń dla niektórych posiłków.';
 
   @override
-  String get errNoPriceData => 'Wybrane sklepy nie mają jeszcze danych o cenach.';
+  String get errNoPriceData =>
+      'Wybrane sklepy nie mają jeszcze danych o cenach.';
 
   @override
-  String get errStoreLimit => 'Nie wszystkie produkty są dostępne w wybranej liczbie sklepów.';
+  String get errStoreLimit =>
+      'Nie wszystkie produkty są dostępne w wybranej liczbie sklepów.';
 
   @override
-  String get allergenNeverRelaxed => 'Ograniczeń alergenowych nigdy nie łagodzimy.';
+  String get allergenNeverRelaxed =>
+      'Ograniczeń alergenowych nigdy nie łagodzimy.';
 
   @override
   String get modeLabel => 'Tryb planowania';
@@ -796,7 +811,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get pantryUnknownNote => 'Masz to w domu (ilość nieznana) — sprawdź przed zakupem';
+  String get pantryUnknownNote =>
+      'Masz to w domu (ilość nieznana) — sprawdź przed zakupem';
 
   @override
   String get emptyShopping => 'Lista jest pusta. Ułóż menu, aby ją utworzyć.';
@@ -918,7 +934,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get emptyPromotions => 'Brak aktualnych promocji w wybranych sklepach.';
+  String get emptyPromotions =>
+      'Brak aktualnych promocji w wybranych sklepach.';
 
   @override
   String regularPrice(String price) {
@@ -1060,7 +1077,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get storeLabel => 'Sklep';
 
   @override
-  String get myPriceSaved => 'Zapisano Twoją cenę — uwzględnimy ją w kolejnych planach.';
+  String get myPriceSaved =>
+      'Zapisano Twoją cenę — uwzględnimy ją w kolejnych planach.';
 
   @override
   String paidLabel(String price) {
@@ -1115,7 +1133,8 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie znaleziono pozycji. Zrób wyraźniejsze zdjęcie (cały paragon, prosto, dobre światło) albo wklej tekst.';
 
   @override
-  String get receiptReviewHelp => 'Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.';
+  String get receiptReviewHelp =>
+      'Rozpoznawanie może się mylić. Sprawdź produkty, opakowania i ceny przed zapisaniem.';
 
   @override
   String get receiptDate => 'Data zakupu';
@@ -1140,7 +1159,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get receiptSuggested => 'propozycja — sprawdź';
 
   @override
-  String get receiptSizeGuessed => 'Wielkość opakowania (lub cena za sztukę z wagi) oszacowana — sprawdź';
+  String get receiptSizeGuessed =>
+      'Wielkość opakowania (lub cena za sztukę z wagi) oszacowana — sprawdź';
 
   @override
   String get receiptPackageSize => 'Wielkość opakowania';
@@ -1191,13 +1211,15 @@ class AppLocalizationsPl extends AppLocalizations {
       'Lokalizacja jest zaokrąglana do ok. 1 km, wysyłana tylko do Twojego serwera i nie jest zapisywana. Dane sklepów: © OpenStreetMap (ODbL).';
 
   @override
-  String get storesNearbyFailed => 'Nie udało się pobrać sklepów w pobliżu (potrzebny internet i serwer).';
+  String get storesNearbyFailed =>
+      'Nie udało się pobrać sklepów w pobliżu (potrzebny internet i serwer).';
 
   @override
   String get storesNearbyNone => 'Brak sklepów w promieniu 1,5 km.';
 
   @override
-  String get locationDenied => 'Brak dostępu do lokalizacji. Wybierz sklep z listy.';
+  String get locationDenied =>
+      'Brak dostępu do lokalizacji. Wybierz sklep z listy.';
 
   @override
   String get priceDiscounted => 'Cena promocyjna';
@@ -1284,6 +1306,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get syncUnlink => 'Odłącz konto Google';
+
+  @override
+  String get tgSyncTitle => 'Twoje dane w Telegramie';
+
+  @override
+  String get tgSyncHelp =>
+      'Zapisywane na serwerze Dobry Koszyk i powiązane z Twoim kontem Telegram — otworzysz je na każdym urządzeniu.';
+
+  @override
+  String get tgDelete => 'Usuń moje dane z serwera';
+
+  @override
+  String get tgDeleteConfirm =>
+      'Usunąć z serwera wszystkie Twoje dane (spiżarnia, listy, ceny, ustawienia)? Dane na tym urządzeniu zostaną.';
+
+  @override
+  String get tgDeleted => 'Dane usunięte z serwera';
+
+  @override
+  String get privacyPolicy => 'Polityka prywatności';
 
   @override
   String syncFailed(String error) {
@@ -1395,7 +1437,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get productLinkNone => 'nie dotyczy przepisów';
 
   @override
-  String get productLinkHelp => 'Jeśli to odmiana składnika (np. mleko 3,2% → mleko), jego ceny pomogą planować menu.';
+  String get productLinkHelp =>
+      'Jeśli to odmiana składnika (np. mleko 3,2% → mleko), jego ceny pomogą planować menu.';
 
   @override
   String get productSaved => 'Zapisano produkt.';
@@ -1404,13 +1447,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onlineSearch => 'Szukaj marek online';
 
   @override
-  String get onlineSearchHelp => 'Open Food Facts: marki, gramatura, tłuszcz. Wymaga internetu i serwera.';
+  String get onlineSearchHelp =>
+      'Open Food Facts: marki, gramatura, tłuszcz. Wymaga internetu i serwera.';
 
   @override
   String get onlineNone => 'Nic nie znaleziono online.';
 
   @override
-  String get onlineFailed => 'Wyszukiwanie online niedostępne (internet lub serwer).';
+  String get onlineFailed =>
+      'Wyszukiwanie online niedostępne (internet lub serwer).';
 
   @override
   String get receiptStoreOther => 'Inny sklep / lokal…';
@@ -1444,7 +1489,8 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get excludedHelp => 'Te produkty nie trafią do menu. Po wykluczeniu dania z nimi są od razu zastępowane.';
+  String get excludedHelp =>
+      'Te produkty nie trafią do menu. Po wykluczeniu dania z nimi są od razu zastępowane.';
 
   @override
   String get excludedNone => 'Nic nie jest wykluczone.';
@@ -1543,10 +1589,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get computedOffline => 'Obliczono na telefonie';
 
   @override
-  String get computedExact => 'Plan z dokładnego solvera online, sprawdzony na telefonie';
+  String get computedExact =>
+      'Plan z dokładnego solvera online, sprawdzony na telefonie';
 
   @override
-  String get localDataNote => 'Wszystkie Twoje dane są zapisane tylko na tym telefonie. Konto nie jest potrzebne.';
+  String get localDataNote =>
+      'Wszystkie Twoje dane są zapisane tylko na tym telefonie. Konto nie jest potrzebne.';
 
   @override
   String get deleteLocalData => 'Usuń wszystkie dane z telefonu';

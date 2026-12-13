@@ -63,7 +63,8 @@ import 'app_localizations_ru.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,7 +72,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,15 +85,20 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('pl'), Locale('ru')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('pl'),
+    Locale('ru'),
+  ];
 
   /// No description provided for @continueLabel.
   ///
@@ -2457,6 +2464,42 @@ abstract class AppLocalizations {
   /// **'Odłącz konto Google'**
   String get syncUnlink;
 
+  /// No description provided for @tgSyncTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje dane w Telegramie'**
+  String get tgSyncTitle;
+
+  /// No description provided for @tgSyncHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisywane na serwerze Dobry Koszyk i powiązane z Twoim kontem Telegram — otworzysz je na każdym urządzeniu.'**
+  String get tgSyncHelp;
+
+  /// No description provided for @tgDelete.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń moje dane z serwera'**
+  String get tgDelete;
+
+  /// No description provided for @tgDeleteConfirm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć z serwera wszystkie Twoje dane (spiżarnia, listy, ceny, ustawienia)? Dane na tym urządzeniu zostaną.'**
+  String get tgDeleteConfirm;
+
+  /// No description provided for @tgDeleted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dane usunięte z serwera'**
+  String get tgDeleted;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Polityka prywatności'**
+  String get privacyPolicy;
+
   /// No description provided for @syncFailed.
   ///
   /// In pl, this message translates to:
@@ -2956,7 +2999,8 @@ abstract class AppLocalizations {
   String get serverAddressHelp;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2965,7 +3009,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'pl', 'ru'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'pl', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

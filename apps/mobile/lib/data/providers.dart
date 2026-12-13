@@ -24,6 +24,8 @@ import '../engine/receipt.dart';
 import 'local_services.dart';
 import 'local_store.dart';
 import 'sync.dart';
+import '../core/telegram/server_sync.dart';
+import '../core/telegram/telegram.dart';
 
 export 'local_store.dart' show Json;
 
@@ -33,7 +35,7 @@ final storeProvider = Provider<LocalStore>((ref) => LocalStore(ref.read(cachePro
 
 /// Optional online server (price updates, exact online planning). Address editable in the app.
 final apiProvider = Provider<ApiClient>((ref) {
-  final saved = ref.read(cacheProvider).getString('settings:api_url');
+  final saved = telegramWebApp() != null ? null : ref.read(cacheProvider).getString('settings:api_url');
   return ApiClient(TokenStorage(), baseUrl: saved == null ? null : normalizeServerUrl(saved));
 });
 
@@ -1130,11 +1132,23 @@ final customStoresProvider = NotifierProvider<CustomStoresNotifier, List<Json>>(
 
 // ------------------------------------------------------------------ Google Drive sync (optional, user-initiated)
 
-final accountProvider = Provider<AccountApi>((ref) => GoogleAccount.instance);
-final cloudStoreProvider = Provider<CloudStore>((ref) => DriveAppData(() => GoogleAccount.instance.accessToken()));
+/// Telegram Mini App launch data (null outside Telegram). Overridden in tests.
+final telegramProvider = Provider<TelegramWebApp?>((ref) => telegramWebApp());
 
-/// Whether this build can link a Google account (Android/iOS with an OAuth client id). Overridden in tests.
-final googleSyncSupportedProvider = Provider<bool>((ref) => GoogleAccount.supported);
+final accountProvider = Provider<AccountApi>((ref) {
+  final tg = ref.watch(telegramProvider);
+  return tg != null ? TelegramAccountApi(tg) : GoogleAccount.instance;
+});
+final cloudStoreProvider = Provider<CloudStore>((ref) {
+  final tg = ref.watch(telegramProvider);
+  if (tg != null) return ServerSnapshotStore(ref.read(apiProvider).dio, tg.initData);
+  return DriveAppData(() => GoogleAccount.instance.accessToken());
+});
+
+/// Whether this build can sync: Android/iOS with a Google OAuth client id, or the Telegram Mini App (our server).
+final googleSyncSupportedProvider = Provider<bool>(
+  (ref) => ref.watch(telegramProvider) != null || GoogleAccount.supported,
+);
 
 /// Per-device link state: {email, last_sync_at, last_error}. Not synced itself.
 class SyncNotifier extends Notifier<Json> {
@@ -1200,8 +1214,16 @@ class SyncNotifier extends Notifier<Json> {
     }
   }
 
-  /// Background sync at app start (silent; never shows a sign-in screen).
+  /// Background sync at app start (silent; never shows a sign-in screen). In Telegram the account is always
+  /// linked: the first start merges this device's data with the server copy.
   Future<void> syncQuietly() async {
+    if (!linked && ref.read(telegramProvider) != null && state['off'] != true) {
+      try {
+        await link();
+      } catch (_) {
+        return;
+      }
+    }
     if (!linked || !ref.read(googleSyncSupportedProvider)) return;
     try {
       if (await ref.read(accountProvider).restore() == null) return;
@@ -1209,6 +1231,22 @@ class SyncNotifier extends Notifier<Json> {
     } catch (_) {
       // offline or token expired: the next start / manual sync will retry
     }
+  }
+
+  /// Something changed on this device since the last successful sync.
+  bool get dirty {
+    final last = DateTime.tryParse(state['last_sync_at'] as String? ?? '');
+    if (last == null) return true;
+    final store = ref.read(storeProvider);
+    return syncedKeys.any((k) => store.modifiedAt(k)?.isAfter(last) ?? false);
+  }
+
+  /// Telegram: deletes the server copy and stops the automatic sync until the app is opened again
+  /// (local data on this device stays).
+  Future<void> deleteServerCopy() async {
+    final cloud = ref.read(cloudStoreProvider);
+    if (cloud is ServerSnapshotStore) await cloud.deleteAll();
+    await _save({'off': true}); // not re-uploaded on the next start; "Sync now" turns it back on
   }
 
   /// Stops syncing on this phone (the Drive copy stays; the user can delete it in Google Drive settings).

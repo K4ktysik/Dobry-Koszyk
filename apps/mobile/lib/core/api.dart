@@ -53,7 +53,9 @@ class ApiClient {
         onRequest: (options, handler) async {
           final token = _token ?? await _tokens.read();
           _token = token;
-          if (token != null) options.headers['Authorization'] = 'Bearer $token';
+          if (token != null && !options.headers.containsKey('Authorization')) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
           options.headers['Accept-Language'] = language;
           handler.next(options);
         },

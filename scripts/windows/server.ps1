@@ -9,11 +9,13 @@
     .\scripts\windows\server.ps1 stop       # остановить
     .\scripts\windows\server.ps1 admin -Email you@example.com -Password 'длинный-пароль'
     .\scripts\windows\server.ps1 firewall   # (от администратора) открыть порт 8000 в домашней сети
+    .\scripts\windows\server.ps1 telegram -Token 123456:ABC...   # подключить Telegram-бота (docs/TELEGRAM.md)
   Подробности: docs/WINDOWS_SERVER.md
 #>
 param(
-    [ValidateSet('start', 'stop', 'restart', 'status', 'logs', 'update', 'admin', 'firewall')]
+    [ValidateSet('start', 'stop', 'restart', 'status', 'logs', 'update', 'admin', 'firewall', 'telegram')]
     [string]$Command = 'start',
+    [string]$Token,
     [string]$Email,
     [string]$Password,
     [int]$Port = 8000
@@ -52,6 +54,43 @@ function Initialize-Env {
     [IO.File]::WriteAllText($envFile, $t, (New-Object Text.UTF8Encoding $false))
 }
 
+function Get-EnvValue([string]$name) {
+    $envFile = Join-Path $Root '.env'
+    if (-not (Test-Path $envFile)) { return '' }
+    $line = Select-String -Path $envFile -Pattern "^$name=(.*)$" | Select-Object -First 1
+    if ($line) { return $line.Matches[0].Groups[1].Value.Trim().Trim('"') } else { return '' }
+}
+
+function Set-EnvValue([string]$name, [string]$value) {
+    $envFile = Join-Path $Root '.env'
+    $t = Get-Content $envFile -Raw -Encoding UTF8
+    if ($t -match "(?m)^$name=") { $t = $t -replace "(?m)^$name=.*$", "$name=$value" }
+    else { $t = $t.TrimEnd() + "`n$name=$value`n" }
+    [IO.File]::WriteAllText($envFile, $t, (New-Object Text.UTF8Encoding $false))
+}
+
+# Telegram-бот и туннель запускаются, только когда в .env есть токен бота.
+function Invoke-Compose {
+    $profileArgs = @()
+    if (Get-EnvValue 'DK_TELEGRAM_BOT_TOKEN') { $profileArgs = @('--profile', 'telegram') }
+    docker compose @profileArgs @args
+}
+
+function Show-Telegram {
+    if (-not (Get-EnvValue 'DK_TELEGRAM_BOT_TOKEN')) { return }
+    Write-Step 'Жду адрес мини-приложения от туннеля (до минуты)'
+    for ($i = 0; $i -lt 20; $i++) {
+        $line = docker compose --profile telegram logs bot 2>$null | Select-String 'Mini App address: (\S+)' | Select-Object -Last 1
+        if ($line) {
+            Write-Host "  Telegram: мини-приложение работает по адресу $($line.Matches[0].Groups[1].Value)" -ForegroundColor Green
+            Write-Host '  Откройте своего бота в Telegram и нажмите /start.'
+            return
+        }
+        Start-Sleep -Seconds 3
+    }
+    Write-Warning 'Бот ещё не получил адрес. Журнал: .\scripts\windows\server.ps1 logs'
+}
+
 function Wait-Healthy {
     Write-Step "Жду, пока сервер ответит на http://localhost:$Port/health (первый запуск: до нескольких минут)"
     for ($i = 0; $i -lt 90; $i++) {
@@ -81,24 +120,30 @@ switch ($Command) {
         Assert-Docker
         Initialize-Env
         Write-Step 'Собираю и запускаю контейнеры (PostgreSQL, API, фоновые задачи, резервные копии)'
-        docker compose up -d --build
+        Invoke-Compose up -d --build
         if ($LASTEXITCODE -ne 0) { throw 'docker compose завершился с ошибкой — смотрите сообщения выше.' }
-        if (Wait-Healthy) { Show-Addresses } else {
+        if (Wait-Healthy) { Show-Addresses; Show-Telegram } else {
             Write-Warning 'Сервер не ответил вовремя. Журнал: .\scripts\windows\server.ps1 logs'
             exit 1
         }
     }
-    'restart' { Assert-Docker; docker compose restart; if (Wait-Healthy) { Show-Addresses } }
-    'stop' { Assert-Docker; docker compose stop; Write-Host 'Остановлено. Данные сохранены.' }
+    'restart' { Assert-Docker; Invoke-Compose restart; if (Wait-Healthy) { Show-Addresses; Show-Telegram } }
+    'stop' { Assert-Docker; Invoke-Compose stop; Write-Host 'Остановлено. Данные сохранены.' }
     'status' {
         Assert-Docker
-        docker compose ps
+        Invoke-Compose ps
         try {
             Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 "http://localhost:$Port/health" | Out-Null
             Show-Addresses
+            Show-Telegram
         } catch { Write-Warning 'API не отвечает.' }
     }
-    'logs' { Assert-Docker; docker compose logs -f --tail 200 api worker }
+    'logs' {
+        Assert-Docker
+        $services = @('api', 'worker')
+        if (Get-EnvValue 'DK_TELEGRAM_BOT_TOKEN') { $services += @('bot', 'tunnel') }
+        Invoke-Compose logs -f --tail 200 @services
+    }
     'update' {
         Assert-Docker
         if (Get-Command git -ErrorAction SilentlyContinue) {
@@ -107,8 +152,18 @@ switch ($Command) {
             if ($LASTEXITCODE -ne 0) { throw 'git pull не удался (есть локальные изменения?).' }
         } else { Write-Warning 'git не найден — обновите файлы проекта вручную.' }
         Initialize-Env
-        docker compose up -d --build
-        if (Wait-Healthy) { Show-Addresses }
+        Invoke-Compose up -d --build
+        if (Wait-Healthy) { Show-Addresses; Show-Telegram }
+    }
+    'telegram' {
+        Assert-Docker
+        if ($Token -notmatch '^\d+:[A-Za-z0-9_-]{30,}$') { throw 'Укажите токен от @BotFather: -Token 123456789:AA... (docs/TELEGRAM.md, шаг 1).' }
+        Initialize-Env
+        Set-EnvValue 'DK_TELEGRAM_BOT_TOKEN' $Token
+        Write-Step 'Токен сохранён в .env. Запускаю сервер, бота и туннель'
+        Invoke-Compose up -d --build
+        if ($LASTEXITCODE -ne 0) { throw 'docker compose завершился с ошибкой — смотрите сообщения выше.' }
+        if (Wait-Healthy) { Show-Addresses; Show-Telegram }
     }
     'admin' {
         Assert-Docker

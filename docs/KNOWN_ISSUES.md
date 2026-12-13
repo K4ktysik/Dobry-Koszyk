@@ -37,3 +37,7 @@
 | K-33 | Lite and full app share one applicationId: only one can be installed; going back from lite to the full app needs uninstall (lower versionCode) and loses lite data unless backed up | Cannot run both side by side | backup file / Google Drive before switching |
 | K-34 | Lite receipt matching uses the bundled product list (308) + names learned from earlier receipts; new receipts need a few manual picks | First receipts take longer to review | learned names are reused |
 | K-35 | Lite expiry dates are defaults per product/category (e.g. frozen +90 days), not read from packaging | Dates may need a tap to correct | "Change expiry" on the item |
+| K-36 | Quick tunnel address changes on every restart; `/start` buttons in old messages stop working (menu button is updated) | Users may need to press `/start` again | own domain + named tunnel, or VPS (docs/TELEGRAM.md) |
+| K-37 | Mini App has no receipt OCR (ML Kit is mobile-only) | Receipts only in the Android app for now | stage 2: photo to the bot, server OCR |
+| K-38 | Sync is whole-document with per-document "newer wins"; two devices editing the same document within 30 s keep the later one | Rare lost edit | finer merge if needed |
+| K-39 | Privacy policy is a template; the owner must set DK_PRIVACY_CONTROLLER and review it | Required before public launch | — |

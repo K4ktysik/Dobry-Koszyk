@@ -58,6 +58,20 @@ class Settings(BaseSettings):
     off_search_per_hour_per_ip: int = 60
     overpass_url: str = "https://overpass-api.de/api/interpreter"
 
+    # Telegram bot + Mini App (docs/TELEGRAM.md). Without a token the /tg endpoints answer 503.
+    telegram_bot_token: str | None = None
+    # Public HTTPS address of the Mini App (e.g. https://koszyk.example.com/app/). Empty: the bot asks cloudflared
+    # (quick tunnel) for its current address at `telegram_tunnel_metrics_url`.
+    telegram_webapp_url: str | None = None
+    telegram_tunnel_metrics_url: str | None = None
+    # Who runs the service (shown in the privacy policy): name + contact, e.g. "Jan Kowalski, @koszyk_support".
+    privacy_controller: str = "(set DK_PRIVACY_CONTROLLER)"
+    telegram_init_max_age_seconds: int = 7 * 24 * 3600
+    telegram_snapshot_max_bytes: int = 2 * 1024 * 1024
+    telegram_snapshot_writes_per_hour: int = 240
+    # Built Flutter web app served at /app/ (the Mini App). Defaults to apps/mobile/build/web when present.
+    web_app_dir: str | None = None
+
     optimizer_time_limit_seconds: float = 10.0
     optimizer_workers: int = 8
     seed_demo_data: bool = True

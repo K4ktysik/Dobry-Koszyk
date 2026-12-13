@@ -46,7 +46,9 @@ class LanguageStep extends ConsumerStatefulWidget {
 }
 
 class _LanguageStepState extends OnboardingStepState<LanguageStep> {
-  late String lang = (widget.profile['user']['language'] as String?) ?? 'pl';
+  // The selected button must match the language the screen is shown in: the saved choice, else the one the app
+  // resolved from the system (the profile's default 'pl' used to be shown while the UI stayed Russian).
+  late String lang = ref.read(settingsProvider).locale?.languageCode ?? Localizations.localeOf(context).languageCode;
   late final city = TextEditingController(text: widget.profile['user']['city'] as String? ?? '');
   late final postal = TextEditingController(text: widget.profile['user']['postal_code'] as String? ?? '');
 

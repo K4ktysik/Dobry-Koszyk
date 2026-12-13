@@ -7,3 +7,6 @@ apps/mobile/.dart_tool
 .git
 backups
 .env
+apps/lite
+**/.dart_tool
+**/build

@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.12.0] — 2026-12-13 — Telegram bot + Mini App (stage 1)
+### Added
+- The full app runs as a Telegram Mini App: the web build is served by the server at `/app/`; inside Telegram the
+  user's data is kept on our server per Telegram account (`/api/v1/tg/snapshot`, signed `initData`), restored
+  before onboarding on a new device, pushed every 30 s when changed and when the app is hidden.
+- Telegram bot (`python -m app.bot`, long polling): `/start` with the app button, menu button, `/privacy`, `/delete`
+  (with confirmation). Picks up the quick-tunnel address automatically.
+- Privacy policy page `/privacy` (PL/RU/EN); "Delete my data from the server" in the profile.
+- Docker: the image builds the Flutter web app; `tunnel` (Cloudflare) and `bot` services (profile `telegram`);
+  `server.ps1 telegram -Token …`. Guide: docs/TELEGRAM.md (BotFather, Windows, own domain, moving to a VPS).
+### Fixed
+- Onboarding language step showed Polish selected while the screen was in the phone's language (e.g. Russian).
+- Lite: finishing shopping had no store preselected (save stayed disabled); FAB hero tag clash between tabs.
+
 ## [lite 1.0.0] — 2026-12-12 — Dobry Koszyk Lite (offline app, `apps/lite`)
 ### Added
 - Separate, fully offline app: pantry (expiry dates, locations, minimum stock → shopping list, expiry reminders),

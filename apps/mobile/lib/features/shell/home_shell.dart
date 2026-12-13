@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -13,8 +15,28 @@ class HomeShell extends ConsumerStatefulWidget {
   ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends ConsumerState<HomeShell> {
+class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
   StatefulNavigationShell get shell => widget.shell;
+  Timer? _autoSync;
+
+  /// Telegram Mini App: the WebView's storage can be wiped by Telegram, so changes go to the server soon after
+  /// they are made (every 30 s when something changed) and when the app is hidden or closed.
+  void _pushChanges() {
+    final sync = ref.read(syncProvider.notifier);
+    if (sync.linked && sync.dirty) sync.syncQuietly();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) _pushChanges();
+  }
+
+  @override
+  void dispose() {
+    _autoSync?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -25,6 +47,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       await ref.read(outboxProvider.notifier).flush();
       if (!mounted) return;
       await ref.read(syncProvider.notifier).syncQuietly();
+      if (!mounted || ref.read(telegramProvider) == null) return;
+      WidgetsBinding.instance.addObserver(this);
+      _autoSync = Timer.periodic(const Duration(seconds: 30), (_) => _pushChanges());
     });
   }
 

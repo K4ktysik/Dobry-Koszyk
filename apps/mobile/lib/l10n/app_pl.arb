@@ -691,6 +691,12 @@
   "syncNever": "jeszcze nie",
   "syncDone": "Zsynchronizowano.",
   "syncUnlink": "Odłącz konto Google",
+  "tgSyncTitle": "Twoje dane w Telegramie",
+  "tgSyncHelp": "Zapisywane na serwerze Dobry Koszyk i powiązane z Twoim kontem Telegram — otworzysz je na każdym urządzeniu.",
+  "tgDelete": "Usuń moje dane z serwera",
+  "tgDeleteConfirm": "Usunąć z serwera wszystkie Twoje dane (spiżarnia, listy, ceny, ustawienia)? Dane na tym urządzeniu zostaną.",
+  "tgDeleted": "Dane usunięte z serwera",
+  "privacyPolicy": "Polityka prywatności",
   "syncFailed": "Synchronizacja nie powiodła się: {error}",
   "@syncFailed": {
     "placeholders": {

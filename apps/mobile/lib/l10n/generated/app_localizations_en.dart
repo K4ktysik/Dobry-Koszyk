@@ -57,7 +57,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoBadge => 'DEMO';
 
   @override
-  String get demoPricesBanner => 'Demo prices — these are not current store prices.';
+  String get demoPricesBanner =>
+      'Demo prices — these are not current store prices.';
 
   @override
   String get priceUnknown => 'price unknown';
@@ -99,7 +100,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obLangTitle => 'Language and location';
 
   @override
-  String get obLangDesc => 'Location helps match regional deals. GPS is not required.';
+  String get obLangDesc =>
+      'Location helps match regional deals. GPS is not required.';
 
   @override
   String get cityLabel => 'City';
@@ -147,7 +149,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portionSize => 'Portion';
 
   @override
-  String get portionHint => '100% = a standard recipe serving. Adjust to appetite — this is not a medical norm.';
+  String get portionHint =>
+      '100% = a standard recipe serving. Adjust to appetite — this is not a medical norm.';
 
   @override
   String get memberName => 'Name';
@@ -189,7 +192,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obDaysTitle => 'Which days?';
 
   @override
-  String get obDaysDesc => 'You can cook ahead — e.g. on Sunday for several days.';
+  String get obDaysDesc =>
+      'You can cook ahead — e.g. on Sunday for several days.';
 
   @override
   String get eatDaysLabel => 'Days with meals';
@@ -222,13 +226,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obKitchenTitle => 'Your kitchen';
 
   @override
-  String get obKitchenDesc => 'We\'ll only suggest recipes you can actually make.';
+  String get obKitchenDesc =>
+      'We\'ll only suggest recipes you can actually make.';
 
   @override
   String get obDietTitle => 'Diet';
 
   @override
-  String get obDietDesc => 'A strict diet is a hard constraint. Preferences only influence choices.';
+  String get obDietDesc =>
+      'A strict diet is a hard constraint. Preferences only influence choices.';
 
   @override
   String get strictLabel => 'strict';
@@ -324,7 +330,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obCaloriesTitle => 'Calories and macros';
 
   @override
-  String get obCaloriesDesc => 'Calculations are approximate and not a substitute for a dietitian.';
+  String get obCaloriesDesc =>
+      'Calculations are approximate and not a substitute for a dietitian.';
 
   @override
   String get calNone => 'Don\'t count calories';
@@ -431,7 +438,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obPantryTitle => 'What do you already have?';
 
   @override
-  String get obPantryDesc => 'We\'ll use your stock, especially items expiring soon.';
+  String get obPantryDesc =>
+      'We\'ll use your stock, especially items expiring soon.';
 
   @override
   String get quantityUnknown => 'Amount unknown';
@@ -443,7 +451,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obLoyaltyTitle => 'Loyalty cards';
 
   @override
-  String get obLoyaltyDesc => 'We never ask for passwords. Just tick the programmes you use.';
+  String get obLoyaltyDesc =>
+      'We never ask for passwords. Just tick the programmes you use.';
 
   @override
   String get activatesCoupons => 'I activate coupons in the app';
@@ -476,7 +485,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get obGenerateTitle => 'All set!';
 
   @override
-  String get obGenerateDesc => 'We\'ll build your menu and shopping list from your settings.';
+  String get obGenerateDesc =>
+      'We\'ll build your menu and shopping list from your settings.';
 
   @override
   String get generatePlan => 'Build my menu';
@@ -500,7 +510,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stage_filter_recipes => 'Filtering recipes';
 
   @override
-  String get stage_optimize_menu_and_basket => 'Composing the menu and optimising the basket';
+  String get stage_optimize_menu_and_basket =>
+      'Composing the menu and optimising the basket';
 
   @override
   String get stage_calculate_packages => 'Calculating package costs';
@@ -625,7 +636,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errNoPriceData => 'The selected stores have no price data yet.';
 
   @override
-  String get errStoreLimit => 'Not all items are available within your store limit.';
+  String get errStoreLimit =>
+      'Not all items are available within your store limit.';
 
   @override
   String get allergenNeverRelaxed => 'Allergen restrictions are never relaxed.';
@@ -795,7 +807,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pantryUnknownNote => 'You have this at home (amount unknown) — check first';
+  String get pantryUnknownNote =>
+      'You have this at home (amount unknown) — check first';
 
   @override
   String get emptyShopping => 'The list is empty. Build a menu to create it.';
@@ -1009,7 +1022,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get withdrawConsent => 'Withdraw allergy-data consent';
 
   @override
-  String get privacyNote => 'Your data is processed under GDPR. We never send health data to external AI services.';
+  String get privacyNote =>
+      'Your data is processed under GDPR. We never send health data to external AI services.';
 
   @override
   String quietHours(String from, String to) {
@@ -1058,7 +1072,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storeLabel => 'Store';
 
   @override
-  String get myPriceSaved => 'Your price was saved — it will be used in your next plans.';
+  String get myPriceSaved =>
+      'Your price was saved — it will be used in your next plans.';
 
   @override
   String paidLabel(String price) {
@@ -1101,17 +1116,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptRecognize => 'Recognise';
 
   @override
-  String get receiptNoOcr => 'Photo recognition works in the Android and iOS app. Here you can paste the receipt text.';
+  String get receiptNoOcr =>
+      'Photo recognition works in the Android and iOS app. Here you can paste the receipt text.';
 
   @override
-  String get receiptOcrFailed => 'Could not recognise the photo on this phone. You can paste the receipt text below.';
+  String get receiptOcrFailed =>
+      'Could not recognise the photo on this phone. You can paste the receipt text below.';
 
   @override
   String get receiptNothingFound =>
       'No items found. Take a clearer photo (whole receipt, straight, good light) or paste the text.';
 
   @override
-  String get receiptReviewHelp => 'Recognition can make mistakes. Check products, packages and prices before saving.';
+  String get receiptReviewHelp =>
+      'Recognition can make mistakes. Check products, packages and prices before saving.';
 
   @override
   String get receiptDate => 'Purchase date';
@@ -1136,7 +1154,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiptSuggested => 'suggestion — please check';
 
   @override
-  String get receiptSizeGuessed => 'Package size (or per-piece price from weight) estimated — please check';
+  String get receiptSizeGuessed =>
+      'Package size (or per-piece price from weight) estimated — please check';
 
   @override
   String get receiptPackageSize => 'Package size';
@@ -1171,7 +1190,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get priceForQuantity => 'Price for this quantity (PLN)';
 
   @override
-  String get priceNeedsQuantity => 'Enter the quantity — the price refers to it.';
+  String get priceNeedsQuantity =>
+      'Enter the quantity — the price refers to it.';
 
   @override
   String get storeOther => 'Other store…';
@@ -1187,13 +1207,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your location is rounded to ~1 km, sent only to your server and never stored. Store data: © OpenStreetMap (ODbL).';
 
   @override
-  String get storesNearbyFailed => 'Could not load nearby stores (internet and server needed).';
+  String get storesNearbyFailed =>
+      'Could not load nearby stores (internet and server needed).';
 
   @override
   String get storesNearbyNone => 'No stores within 1.5 km.';
 
   @override
-  String get locationDenied => 'No access to location. Choose the store from the list.';
+  String get locationDenied =>
+      'No access to location. Choose the store from the list.';
 
   @override
   String get priceDiscounted => 'Discounted price';
@@ -1255,7 +1277,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncFoundBody => 'Restore it on this phone (replaces the data here) or merge it with this phone\'s data?';
+  String get syncFoundBody =>
+      'Restore it on this phone (replaces the data here) or merge it with this phone\'s data?';
 
   @override
   String get syncRestore => 'Restore';
@@ -1279,6 +1302,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncUnlink => 'Disconnect Google account';
+
+  @override
+  String get tgSyncTitle => 'Your data in Telegram';
+
+  @override
+  String get tgSyncHelp =>
+      'Saved on the Dobry Koszyk server and tied to your Telegram account, so you can open them on any device.';
+
+  @override
+  String get tgDelete => 'Delete my data from the server';
+
+  @override
+  String get tgDeleteConfirm =>
+      'Delete all your data from the server (pantry, lists, prices, settings)? The data on this device stays.';
+
+  @override
+  String get tgDeleted => 'Data deleted from the server';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
 
   @override
   String syncFailed(String error) {
@@ -1400,7 +1443,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onlineSearch => 'Search brands online';
 
   @override
-  String get onlineSearchHelp => 'Open Food Facts: brands, sizes, fat. Needs internet and the server.';
+  String get onlineSearchHelp =>
+      'Open Food Facts: brands, sizes, fat. Needs internet and the server.';
 
   @override
   String get onlineNone => 'Nothing found online.';
@@ -1540,10 +1584,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get computedOffline => 'Computed on the phone';
 
   @override
-  String get computedExact => 'Plan from the exact online solver, verified on the phone';
+  String get computedExact =>
+      'Plan from the exact online solver, verified on the phone';
 
   @override
-  String get localDataNote => 'All your data is stored only on this phone. No account needed.';
+  String get localDataNote =>
+      'All your data is stored only on this phone. No account needed.';
 
   @override
   String get deleteLocalData => 'Delete all data from this phone';

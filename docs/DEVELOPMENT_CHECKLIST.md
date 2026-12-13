@@ -2,7 +2,7 @@
 
 Generated from `scripts/checklist_source.py` — edit that file and re-run it.
 
-**Total: 227 tasks** · BLOCKED: 7 · DONE: 155 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 58
+**Total: 235 tasks** · BLOCKED: 7 · DONE: 159 · IN_PROGRESS: 4 · TESTING: 3 · TODO: 62
 
 Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critical) … P3.
 
@@ -274,6 +274,14 @@ Statuses: TODO, IN_PROGRESS, BLOCKED, TESTING, DONE. Priorities: P0 (MVP-critica
 | S14-02 | Lite app: backup file, Auto Backup, Google Drive sync, migration from the full app | P0 | S14-01 | DONE | apps/lite/lib/data | data survives reinstall | logic_test, app_test |
 | S14-03 | Lite APK in CI (same signing key/applicationId) | P0 | S14-01 | DONE | .github/workflows/ci.yml | artifact android-apk-lite | CI |
 | S14-04 | Lite: test with real receipts on a phone | P1 | S14-03 | TODO | apps/lite | owner confirms | manual |
+| S15-01 | Telegram auth (initData) + per-user data on the server + delete my data | P0 | - | DONE | api/v1/telegram.py, services/telegram.py | signature checked, per-user, RODO delete | test_telegram |
+| S15-02 | Telegram bot: /start with Mini App button, menu button, /privacy, /delete | P0 | S15-01 | DONE | app/bot | long polling, tunnel address auto | test_telegram |
+| S15-03 | Mini App: web build served at /app/, server sync, restore before onboarding | P0 | S15-01 | DONE | core/telegram, main.dart | verified in Chromium with signed initData | telegram_test, manual E2E |
+| S15-04 | Docker: web build + tunnel + bot; server.ps1 telegram; guide incl. VPS move | P0 | S15-02 | DONE | Dockerfile, compose, docs/TELEGRAM.md | CI docker job green | CI |
+| S15-05 | Owner creates the bot and starts it at home | P0 | S15-04 | TODO | owner | bot answers /start | manual |
+| S15-06 | Receipts via the bot: photo -> server OCR -> pantry/prices | P1 | S15-03 | TODO | backend | - | - |
+| S15-07 | Bot reminders: expiry, price alerts | P1 | S15-02 | TODO | backend | - | - |
+| S15-08 | Telegram Stars: subscription + one-off purchases, server-side checks | P1 | S15-02 | TODO | backend, mobile | - | - |
 | S12-07 | Real prices preferred over demo (backend + app) | P0 | S12-01 | DONE | planner.py, pricing.dart | - | test_real_price_beats_demo_for_same_store |
 
 ## Stage 9 — Release preparation
