@@ -431,76 +431,76 @@ def test_premium_family_shares_shopping_list_and_pantry(client, monkeypatch):
     s = get_settings()
     api = FakeApi()
     monkeypatch.setattr("app.api.v1.telegram.bot_api", lambda: api)
-    mom, dad, kid = auth(user_id=1, first_name="Mama"), auth(user_id=2, first_name="Tata"), auth(user_id=3)
-    client.put("/api/v1/tg/snapshot", headers=mom, content=doc("2026-12-07T08:00:00+00:00", ["mleko"], ["ser"]))
-    client.put("/api/v1/tg/snapshot", headers=dad, content=doc("2026-12-07T09:00:00+00:00", ["piwo"]))
+    owner, member, other = auth(user_id=1, first_name="Anna"), auth(user_id=2, first_name="Piotr"), auth(user_id=3)
+    client.put("/api/v1/tg/snapshot", headers=owner, content=doc("2026-12-07T08:00:00+00:00", ["mleko"], ["ser"]))
+    client.put("/api/v1/tg/snapshot", headers=member, content=doc("2026-12-07T09:00:00+00:00", ["piwo"]))
 
-    r = client.post("/api/v1/tg/family", headers=mom)  # needs Premium
+    r = client.post("/api/v1/tg/family", headers=owner)  # needs Premium
     assert (r.status_code, r.json()["error"]["code"]) == (402, "premium_required")
     with SessionLocal() as db:
         premium.apply_payment(db, 1, "premium:1", s.telegram_premium_stars, "fam-1", FROZEN)
         db.commit()
-    fam = client.post("/api/v1/tg/family", headers=mom).json()["family"]
+    fam = client.post("/api/v1/tg/family", headers=owner).json()["family"]
     assert (
         fam["owner"]
         and fam["active"]
         and fam["invite_link"] == f"https://t.me/dk_test_bot?start=fam_{fam['invite_code']}"
     )
 
-    with SessionLocal() as db:  # dad joins through the bot link
+    with SessionLocal() as db:  # the member joins through the bot link
         [(_, p)] = handle_update(msg(f"/start fam_{fam['invite_code']}", uid=2, lang="pl"), db, ctx())
         assert p["text"].startswith("Dołączyłeś") and db.get(TelegramAccount, 2).source == "family"
         [(_, p)] = handle_update(msg("/start fam_nope", uid=3), db, ctx())
         assert "устарело" in p["text"]
 
-    # dad now sees the family list (it replaces his own), and his other documents stay his
-    got = client.get("/api/v1/tg/snapshot", headers=dad).json()["keys"]
+    # member now sees the family list (it replaces their own), and their other documents stay theirs
+    got = client.get("/api/v1/tg/snapshot", headers=member).json()["keys"]
     assert got["shopping"]["data"]["items"] == ["mleko"] and got["pantry"]["data"]["items"] == ["ser"]
     assert "plan" in got
-    me = client.get("/api/v1/tg/me", headers=dad).json()
+    me = client.get("/api/v1/tg/me", headers=member).json()
     assert (me["premium"], me["premium_own"], me["in_family"], me["family_owner"]) == (True, False, True, False)
 
-    # dad ticks something: newer -> the family's; mom sees it; an older save does not overwrite it
-    client.put("/api/v1/tg/snapshot", headers=dad, content=doc("2026-12-14T10:00:00+00:00", ["mleko", "chleb"]))
-    assert client.get("/api/v1/tg/snapshot", headers=mom).json()["keys"]["shopping"]["data"]["items"] == [
+    # member ticks something: newer -> the family's; owner sees it; an older save does not overwrite it
+    client.put("/api/v1/tg/snapshot", headers=member, content=doc("2026-12-14T10:00:00+00:00", ["mleko", "chleb"]))
+    assert client.get("/api/v1/tg/snapshot", headers=owner).json()["keys"]["shopping"]["data"]["items"] == [
         "mleko",
         "chleb",
     ]
-    client.put("/api/v1/tg/snapshot", headers=mom, content=doc("2026-12-01T00:00:00+00:00", ["stare"]))
-    assert client.get("/api/v1/tg/snapshot", headers=dad).json()["keys"]["shopping"]["data"]["items"] == [
+    client.put("/api/v1/tg/snapshot", headers=owner, content=doc("2026-12-01T00:00:00+00:00", ["stare"]))
+    assert client.get("/api/v1/tg/snapshot", headers=member).json()["keys"]["shopping"]["data"]["items"] == [
         "mleko",
         "chleb",
     ]
-    assert client.get("/api/v1/tg/snapshot", headers=kid).status_code == 204  # outsiders see nothing
+    assert client.get("/api/v1/tg/snapshot", headers=other).status_code == 204  # outsiders see nothing
 
-    info = client.get("/api/v1/tg/family", headers=dad).json()["family"]
-    assert [m["name"] for m in info["members"]] == ["Mama", "Tata"] and info["invite_code"] is None
-    assert client.delete("/api/v1/tg/family/members/1", headers=dad).status_code == 403  # only the owner removes
+    info = client.get("/api/v1/tg/family", headers=member).json()["family"]
+    assert [m["name"] for m in info["members"]] == ["Anna", "Piotr"] and info["invite_code"] is None
+    assert client.delete("/api/v1/tg/family/members/1", headers=member).status_code == 403  # only the owner removes
 
-    # Premium ends: everyone falls back to their own copy (dad keeps the last family list)
+    # Premium ends: everyone falls back to their own copy (the member keeps the last family list)
     with SessionLocal() as db:
         db.get(TelegramAccount, 1).premium_until = FROZEN
         db.commit()
-    assert client.get("/api/v1/tg/me", headers=dad).json()["premium"] is False
-    assert client.get("/api/v1/tg/snapshot", headers=dad).json()["keys"]["shopping"]["data"]["items"] == [
+    assert client.get("/api/v1/tg/me", headers=member).json()["premium"] is False
+    assert client.get("/api/v1/tg/snapshot", headers=member).json()["keys"]["shopping"]["data"]["items"] == [
         "mleko",
         "chleb",
     ]
-    r = client.post("/api/v1/tg/family/join", headers=kid, json={"code": fam["invite_code"]})
+    r = client.post("/api/v1/tg/family/join", headers=other, json={"code": fam["invite_code"]})
     assert (r.status_code, r.json()["error"]["code"]) == (409, "inactive")
 
     with SessionLocal() as db:
         db.get(TelegramAccount, 1).premium_until = FROZEN + timedelta(days=5)
         db.commit()
-    r = client.post("/api/v1/tg/family/join", headers=kid, json={"code": "fam_" + fam["invite_code"]})
+    r = client.post("/api/v1/tg/family/join", headers=other, json={"code": "fam_" + fam["invite_code"]})
     assert len(r.json()["family"]["members"]) == 3
-    r = client.delete("/api/v1/tg/family/members/3", headers=mom)  # owner removes the kid
+    r = client.delete("/api/v1/tg/family/members/3", headers=owner)  # the owner removes the other one
     assert len(r.json()["family"]["members"]) == 2
-    assert client.delete("/api/v1/tg/family/members/2", headers=dad).json()["family"] is None  # dad leaves
+    assert client.delete("/api/v1/tg/family/members/2", headers=member).json()["family"] is None  # the member leaves
 
     # the owner deleting their data ends the family
-    client.post("/api/v1/tg/family/join", headers=dad, json={"code": fam["invite_code"]})
-    client.delete("/api/v1/tg/me", headers=mom)
+    client.post("/api/v1/tg/family/join", headers=member, json={"code": fam["invite_code"]})
+    client.delete("/api/v1/tg/me", headers=owner)
     with SessionLocal() as db:
         assert db.query(TelegramFamily).count() == 0 and db.get(TelegramAccount, 2).family_id is None
 
