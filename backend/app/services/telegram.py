@@ -7,6 +7,7 @@ signature proves Telegram issued the data for this user."""
 import hashlib
 import hmac
 import json
+import logging
 from datetime import datetime
 from urllib.parse import parse_qsl
 
@@ -78,7 +79,12 @@ class BotApi:
         self.http = client or httpx.Client(timeout=70)
 
     def __call__(self, method: str, params: dict):
-        data = self.http.post(self.base + method, json=params).json()
+        import httpx
+
+        try:
+            data = self.http.post(self.base + method, json=params).json()
+        except (httpx.HTTPError, ValueError) as e:  # network down, proxy refused, not JSON
+            raise BotError(method, 0, f"Telegram unreachable: {e}") from e
         if not data.get("ok"):
             raise BotError(method, int(data.get("error_code") or 0), str(data.get("description") or ""))
         return data["result"]
@@ -108,15 +114,30 @@ def bot_api() -> BotApi:
     return _api
 
 
+_username: dict[str, str] = {}
+
+
+def bot_username(api) -> str | None:
+    """The bot's @username (for invite links), asked once per token; None when Telegram is unreachable."""
+    key = getattr(api, "token", "")
+    if key not in _username:
+        try:
+            _username[key] = api("getMe", {})["username"]
+        except (BotError, KeyError, TypeError):  # no link this time; the invite code still works
+            logging.getLogger("telegram").warning("getMe failed; invite link without the bot name", exc_info=True)
+            return None
+    return _username[key]
+
+
 def invoice_link(api, code: str, user_id: int, lang: str) -> str:
-    """A Telegram Stars invoice link (opens the payment sheet in Telegram) for `premium` or `receipts`."""
+    """A Telegram Stars invoice link (opens the payment sheet in Telegram) for `premium` or a tip."""
     from app.services.premium import SUBSCRIPTION_SECONDS, products
 
     p = products()[code]
-    title, description = INVOICE_TEXT[lang][code]
+    title, description = INVOICE_TEXT[lang]["tip" if code.startswith("tip") else code]
     params = {
         "title": title,
-        "description": description.format(n=p.credits),
+        "description": description,
         "payload": f"{code}:{user_id}",
         "currency": "XTR",
         "prices": [{"label": title, "amount": p.stars}],
@@ -128,15 +149,24 @@ def invoice_link(api, code: str, user_id: int, lang: str) -> str:
 
 INVOICE_TEXT = {
     "pl": {
-        "premium": ("Dobry Koszyk Premium", "30 dni: paragony bez limitu i powiadomienia o promocjach z Twojej listy."),
-        "receipts": ("Pakiet paragonów", "{n} rozpoznań paragonów ponad darmowy limit. Nie wygasa."),
+        "premium": (
+            "Dobry Koszyk Premium (Rodzina)",
+            "30 dni: wspólna lista zakupów i spiżarnia dla rodziny, raport wydatków, powiadomienia o promocjach.",
+        ),
+        "tip": ("Wsparcie Dobrego Koszyka", "Dobrowolne wsparcie projektu. Dziękujemy! Niczego nie odblokowuje."),
     },
     "ru": {
-        "premium": ("Dobry Koszyk Premium", "30 дней: чеки без лимита и уведомления об акциях из вашего списка."),
-        "receipts": ("Пакет чеков", "{n} распознаваний чеков сверх бесплатного лимита. Не сгорает."),
+        "premium": (
+            "Dobry Koszyk Premium (Семья)",
+            "30 дней: общий список покупок и запасы для семьи, отчёт о тратах, уведомления об акциях.",
+        ),
+        "tip": ("Поддержать Dobry Koszyk", "Добровольная поддержка проекта. Спасибо! Ничего не открывает."),
     },
     "en": {
-        "premium": ("Dobry Koszyk Premium", "30 days: unlimited receipts and alerts about deals on your list."),
-        "receipts": ("Receipt pack", "{n} receipt scans beyond the free limit. Never expires."),
+        "premium": (
+            "Dobry Koszyk Premium (Family)",
+            "30 days: shared shopping list and pantry for your family, spending report, deal alerts.",
+        ),
+        "tip": ("Support Dobry Koszyk", "Voluntary support for the project. Thank you! Unlocks nothing."),
     },
 }

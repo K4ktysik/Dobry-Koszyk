@@ -1130,6 +1130,25 @@ class CustomStoresNotifier extends Notifier<List<Json>> {
 
 final customStoresProvider = NotifierProvider<CustomStoresNotifier, List<Json>>(CustomStoresNotifier.new);
 
+/// Purchase history from saved receipts (spending report). Deleted ones stay as tombstones for sync.
+class PurchasesNotifier extends Notifier<List<Json>> {
+  @override
+  List<Json> build() => ((ref.read(storeProvider).read('purchases')?['items'] as List?) ?? []).cast<Json>();
+
+  Future<void> _write(List<Json> items) async {
+    await ref.read(storeProvider).write('purchases', {'items': items});
+    state = items;
+  }
+
+  Future<void> add(Json purchase) => _write([purchase, ...state.where((p) => p['id'] != purchase['id'])]);
+
+  Future<void> delete(String id) => _write([
+    for (final p in state) p['id'] == id ? {'id': id, 'date': p['date'], 'deleted': true} : p,
+  ]);
+}
+
+final purchasesProvider = NotifierProvider<PurchasesNotifier, List<Json>>(PurchasesNotifier.new);
+
 // ------------------------------------------------------------------ Google Drive sync (optional, user-initiated)
 
 /// Telegram Mini App launch data (null outside Telegram). Overridden in tests.
@@ -1143,6 +1162,9 @@ final tgServerProvider = Provider<TelegramServer?>((ref) {
 
 /// Telegram account on our server: Premium, receipts left, bot message settings, prices in Stars.
 final tgMeProvider = FutureProvider<Json?>((ref) async => ref.watch(tgServerProvider)?.me());
+
+/// Premium family (Telegram): null outside Telegram or when the user is in no family.
+final tgFamilyProvider = FutureProvider<Json?>((ref) async => ref.watch(tgServerProvider)?.family());
 
 final accountProvider = Provider<AccountApi>((ref) {
   final tg = ref.watch(telegramProvider);
@@ -1212,6 +1234,7 @@ class SyncNotifier extends Notifier<Json> {
           ..invalidate(ratingsProvider)
           ..invalidate(myPricesProvider)
           ..invalidate(customStoresProvider)
+          ..invalidate(purchasesProvider)
           ..invalidate(receiptNamesProvider);
       }
       return res.changedLocally.keys.toList();

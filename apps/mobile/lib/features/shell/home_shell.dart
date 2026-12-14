@@ -21,10 +21,12 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   static bool _openedReceipt = false;
 
   /// Telegram Mini App: the WebView's storage can be wiped by Telegram, so changes go to the server soon after
-  /// they are made (every 30 s when something changed) and when the app is hidden or closed.
+  /// they are made (every 30 s when something changed) and when the app is hidden or closed. In a Premium family
+  /// the app also pulls every 30 s, so everyone sees the shared list and pantry change.
   void _pushChanges() {
     final sync = ref.read(syncProvider.notifier);
-    if (sync.linked && sync.dirty) sync.syncQuietly();
+    final inFamily = ref.read(tgMeProvider).value?['in_family'] == true;
+    if (sync.linked && (sync.dirty || inFamily)) sync.syncQuietly();
   }
 
   @override
@@ -49,6 +51,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
       if (!mounted) return;
       await ref.read(syncProvider.notifier).syncQuietly();
       if (!mounted || ref.read(telegramProvider) == null) return;
+      unawaited(ref.read(tgMeProvider.future).catchError((_) => null)); // "in a family?" known before the first tick
       // Opened from the bot's "Check the receipt" button: .../app/?receipt=<id>
       final receipt = int.tryParse(Uri.base.queryParameters['receipt'] ?? '');
       if (receipt != null && !_openedReceipt) {

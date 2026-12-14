@@ -13,6 +13,7 @@ extension type _WebApp(JSObject _) implements JSObject {
   external void ready();
   external void expand();
   external void openInvoice(String url, JSFunction callback);
+  external void openTelegramLink(String url);
 }
 
 extension type _InitUnsafe(JSObject _) implements JSObject {
@@ -48,6 +49,9 @@ class _Impl implements TelegramWebApp {
     );
     return done.future;
   }
+
+  @override
+  void openTelegramLink(String url) => _app.openTelegramLink(url);
 
   @override
   void ready() {

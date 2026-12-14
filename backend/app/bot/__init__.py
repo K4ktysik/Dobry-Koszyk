@@ -14,8 +14,8 @@ from sqlalchemy.orm import Session
 
 from app.bot.texts import COMMANDS, T
 from app.core.config import get_settings
-from app.models.telegram import TelegramAccount, TelegramPayment, TelegramReceipt
-from app.services import ocr, premium, reminders
+from app.models.telegram import TelegramAccount, TelegramFamily, TelegramPayment, TelegramReceipt
+from app.services import family, ocr, premium, reminders
 from app.services.telegram import BotError, invoice_link
 
 log = logging.getLogger("bot")
@@ -60,7 +60,7 @@ def _open_button(t: dict, url: str, label: str | None = None) -> dict:
 def _account(db: Session, user: dict, chat_id: int | None = None) -> TelegramAccount:
     acc = db.get(TelegramAccount, user["id"])
     if acc is None:
-        acc = TelegramAccount(tg_user_id=user["id"], receipt_credits=0, receipts_used=0)
+        acc = TelegramAccount(tg_user_id=user["id"], receipts_used=0)
         db.add(acc)
     if chat_id is not None:
         acc.chat_id = chat_id
@@ -112,15 +112,23 @@ def handle_update(update: dict, db: Session, ctx: Ctx) -> list[Call]:
     s = get_settings()
     if cmd == "/start":
         acc = _account(db, user, chat)
-        if arg.strip() and not acc.source:  # first touch wins: t.me/<bot>?start=<source>
-            acc.source = "".join(ch for ch in arg.strip() if ch.isalnum() or ch in "_-")[:64] or None
+        payload = arg.strip()
+        joined: str | None = None
+        if payload.startswith("fam_"):  # family invite: t.me/<bot>?start=fam_<code>
+            try:
+                family.join(db, acc, payload[4:], ctx.now())
+                joined = "family_joined"
+            except family.FamilyError as e:
+                joined = f"family_{e.code}"
+            payload = "family"
+        if payload and not acc.source:  # first touch wins: t.me/<bot>?start=<source>
+            acc.source = "".join(ch for ch in payload if ch.isalnum() or ch in "_-")[:64] or None
         db.commit()
         if not ctx.webapp_url:
             return [_send(chat, t["no_url"])]
         name = user.get("first_name") or ""
-        return [
-            _send(chat, t["start"].format(name=name).replace(", !", "!"), reply_markup=_open_button(t, ctx.webapp_url))
-        ]
+        text = t[joined] if joined else t["start"].format(name=name).replace(", !", "!")
+        return [_send(chat, text, reply_markup=_open_button(t, ctx.webapp_url))]
     if cmd == "/privacy":
         return [_send(chat, t["privacy"].format(url=f"{ctx.base_url or ''}/privacy"))]
     if cmd == "/terms":
@@ -142,11 +150,25 @@ def handle_update(update: dict, db: Session, ctx: Ctx) -> list[Call]:
         return [_send(chat, t["reminders_on" if acc.reminders else "reminders_off"])]
     if cmd == "/premium":
         return _premium(db, user, chat, ctx, lang)
+    if cmd in ("/donate", "/support"):
+        return _tips(user, chat, ctx, lang)
     if cmd == "/stats" and s.telegram_admin_id and user["id"] == s.telegram_admin_id:
         return [_send(chat, stats_text(db, ctx.now()))]
     if cmd == "/refund" and s.telegram_admin_id and user["id"] == s.telegram_admin_id:
         return _refund(db, chat, arg, ctx)
     return [_send(chat, t["help"])]
+
+
+def _invoice_button(ctx: Ctx, code: str, user_id: int, lang: str, text: str) -> dict:
+    return {"text": text, "url": invoice_link(ctx.api, code, user_id, lang)}
+
+
+def _tip_row(ctx: Ctx, user_id: int, lang: str) -> list[dict]:
+    return [
+        _invoice_button(ctx, code, user_id, lang, f"{p.stars} ⭐")
+        for code, p in premium.products().items()
+        if code.startswith("tip")
+    ]
 
 
 def _premium(db: Session, user: dict, chat: int, ctx: Ctx, lang: str) -> list[Call]:
@@ -155,39 +177,39 @@ def _premium(db: Session, user: dict, chat: int, ctx: Ctx, lang: str) -> list[Ca
     acc = _account(db, user, chat)
     db.commit()
     now = ctx.now()
-    status = (
-        t["premium_active"].format(date=_fmt_date(acc.premium_until))
-        if premium.is_premium(acc, now)
-        else t["premium_none"]
-    )
+    if premium.is_premium(acc, now):
+        status = t["premium_active"].format(date=_fmt_date(acc.premium_until))
+    elif premium.has_premium(db, acc, now):
+        status = t["premium_family"]
+    else:
+        status = t["premium_none"]
     p = premium.products()
-    text = t["premium_info"].format(
-        stars=p["premium"].stars,
-        n=p["receipts"].credits,
-        pack=p["receipts"].stars,
-        free=s.telegram_free_receipts_per_month,
-        status=status,
-    )
+    text = t["premium_info"].format(stars=p["premium"].stars, members=s.telegram_family_max_members, status=status)
     buttons = []
     try:
         buttons = [
             [
-                {
-                    "text": t["buy_premium"].format(stars=f"{p['premium'].stars} ⭐"),
-                    "url": invoice_link(ctx.api, "premium", user["id"], lang),
-                }
+                _invoice_button(
+                    ctx, "premium", user["id"], lang, t["buy_premium"].format(stars=f"{p['premium'].stars} ⭐")
+                )
             ],
-            [
-                {
-                    "text": t["buy_pack"].format(n=p["receipts"].credits, pack=f"{p['receipts'].stars} ⭐"),
-                    "url": invoice_link(ctx.api, "receipts", user["id"], lang),
-                }
-            ],
+            _tip_row(ctx, user["id"], lang),
         ]
     except (BotError, TypeError, KeyError):
         log.exception("invoice link failed")
     extra = {"reply_markup": {"inline_keyboard": buttons}} if buttons else {}
     return [_send(chat, text, **extra)]
+
+
+def _tips(user: dict, chat: int, ctx: Ctx, lang: str) -> list[Call]:
+    t = T[lang]
+    try:
+        row = _tip_row(ctx, user["id"], lang)
+    except (BotError, TypeError, KeyError):
+        log.exception("invoice link failed")
+        row = []
+    extra = {"reply_markup": {"inline_keyboard": [row]}} if row else {}
+    return [_send(chat, t["tips"], **extra)]
 
 
 def _paid(db: Session, user: dict, chat: int, pay: dict, ctx: Ctx, t: dict) -> list[Call]:
@@ -207,7 +229,7 @@ def _paid(db: Session, user: dict, chat: int, pay: dict, ctx: Ctx, t: dict) -> l
     db.commit()
     if pay.get("invoice_payload", "").startswith("premium") and acc.premium_until:
         return [_send(chat, t["paid_premium"].format(date=_fmt_date(acc.premium_until)))]
-    return [_send(chat, t["paid_pack"].format(n=premium.products()["receipts"].credits, credits=acc.receipt_credits))]
+    return [_send(chat, t["paid_tip"])]
 
 
 def _receipt_photo(db: Session, user: dict, chat: int, msg: dict, ctx: Ctx, t: dict) -> list[Call]:
@@ -215,10 +237,10 @@ def _receipt_photo(db: Session, user: dict, chat: int, msg: dict, ctx: Ctx, t: d
     acc = _account(db, user, chat)
     now = ctx.now()
     try:
-        premium.check_receipt_quota(acc, now)
-    except premium.QuotaExceeded:
+        premium.check_receipt_limit(acc, now)
+    except premium.ReceiptLimit:
         db.commit()
-        return [_send(chat, t["quota"].format(free=s.telegram_free_receipts_per_month, pack=s.telegram_pack_receipts))]
+        return [_send(chat, t["receipt_limit"].format(n=s.telegram_receipts_per_day))]
     file_id = msg["photo"][-1]["file_id"] if msg.get("photo") else msg["document"]["file_id"]  # largest size
     ctx.api("sendMessage", {"chat_id": chat, "text": t["ocr_busy"]})
     try:
@@ -235,9 +257,7 @@ def _receipt_photo(db: Session, user: dict, chat: int, msg: dict, ctx: Ctx, t: d
     rec = TelegramReceipt(tg_user_id=acc.tg_user_id, text=text[:20000], via="bot", created_at=now)
     db.add(rec)
     db.commit()
-    left = premium.receipts_left(acc, now)
-    left_text = t["left_unlimited"] if left is None else t["left_n"].format(n=left)
-    reply = t["ocr_done"].format(lines=len(lines), left=left_text)
+    reply = t["ocr_done"].format(lines=len(lines))
     if not ctx.webapp_url:
         return [_send(chat, reply + "\n\n" + t["no_url"])]
     url = _with_query(ctx.webapp_url, f"receipt={rec.id}")
@@ -265,6 +285,7 @@ def _callback(cb: dict, db: Session) -> list[Call]:
     calls: list[Call] = [("answerCallbackQuery", {"callback_query_id": cb["id"]})]
     if cb.get("data") == "delete:yes" and isinstance(user.get("id"), int):
         if acc := db.get(TelegramAccount, user["id"]):
+            family.leave(db, acc)
             db.delete(acc)
             db.commit()
         text = t["deleted"]
@@ -291,7 +312,10 @@ def stats_text(db: Session, now: datetime) -> str:
     for src in sorted(set(users) | set(money)):
         n, stars = money.get(src, (0, 0))
         lines.append(f"{src}: {users.get(src, 0)} / {n} / {stars}")
+    families = db.query(func.count()).select_from(TelegramFamily).scalar()
+    in_families = db.query(func.count()).select_from(TelegramAccount).filter(TelegramAccount.family_id.is_not(None))
     lines.append(f"Premium now: {active}. Total users: {sum(users.values())}.")
+    lines.append(f"Families: {families}, people in families: {in_families.scalar()}.")
     last = db.query(TelegramPayment).order_by(TelegramPayment.created_at.desc()).limit(5).all()
     if last:
         lines.append("Last payments (for /refund):")
@@ -324,17 +348,18 @@ def daily_messages(db: Session, now: datetime) -> list[tuple[int, Call]]:
     )
     for acc in accounts:
         t = T[lang_of(acc.language_code)]
+        snap = family.overlay(db, acc, acc.snapshot, now)  # family members see the shared pantry/list
         if acc.reminders and acc.last_reminder_on != today:
             acc.last_reminder_on = today
-            items = reminders.expiring_items(acc.snapshot, today, s.telegram_reminder_days)
+            items = reminders.expiring_items(snap, today, s.telegram_reminder_days)
             if items:
                 body = "\n".join(f"• {e.name} — {_day_text(t, e.days_left)}" for e in items[:15])
                 out.append((acc.tg_user_id, _send(acc.chat_id, t["expiring"].format(items=body))))
-        if acc.price_alerts and premium.is_premium(acc, now) and acc.last_alert_on != today:
+        if acc.price_alerts and premium.has_premium(db, acc, now) and acc.last_alert_on != today:
             acc.last_alert_on = today
             already = {int(k) for k in (acc.alerted or {})}
             alerts = reminders.promotions_for(
-                db, reminders.shopping_ingredients(acc.snapshot), today, s.telegram_alerts_include_demo, already
+                db, reminders.shopping_ingredients(snap), today, s.telegram_alerts_include_demo, already
             )
             if alerts:
                 lines = []

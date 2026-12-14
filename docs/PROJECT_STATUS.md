@@ -1,6 +1,15 @@
 # Project status
 
-_Last updated: 2026-12-13 (iteration 14 — Telegram stages 2–5)._ Read this first; it lets a new agent continue without re-research.
+_Last updated: 2026-12-14 (iteration 15 — free receipts, Premium Family, tips)._ Read this first; it lets a new agent continue without re-research.
+
+## Iteration 15 — free receipts, Premium Family, tips (D-040, D-041)
+- Server: `services/family.py` (create/join/leave/remove, snapshot overlay/absorb), `services/premium.py` (Premium
+  Family + tips, daily receipt limit), migration 0007, family endpoints `/tg/family*`, bot `/start fam_<code>`,
+  `/donate`, texts. Mobile: `engine/spending.dart` + `purchases` document, `features/profile/spending_screen.dart`,
+  new Premium screen (family, tips), pull every 30 s in a family.
+- Verified: backend 109 tests, Flutter 79; browser E2E with two signed Telegram users: the member sees the owner's
+  pantry instead of his own, and a change made by the owner appeared in his open app after 21 s.
+- Owner: nothing new in `.env` is required (defaults); optional `DK_TELEGRAM_TIP_STARS`, `DK_TELEGRAM_RECEIPTS_PER_DAY`.
 
 ## Iteration 14 — Telegram stages 2–5 (docs/TELEGRAM.md, docs/LAUNCH.md)
 - Server: `services/ocr.py` (Tesseract), `services/premium.py` (quota, Stars products, payments), `services/reminders.py`

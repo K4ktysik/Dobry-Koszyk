@@ -18,8 +18,8 @@ from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.errors import AppError
 from app.models.telegram import TelegramAccount, TelegramReceipt
-from app.services import ocr, premium
-from app.services.telegram import BotError, InvalidInitData, bot_api, invoice_link, verify_init_data
+from app.services import family, ocr, premium
+from app.services.telegram import BotError, InvalidInitData, bot_api, bot_username, invoice_link, verify_init_data
 
 router = APIRouter(prefix="/tg", tags=["telegram"])
 
@@ -48,15 +48,16 @@ def _account(db: Session, user: dict) -> TelegramAccount:
     acc.username = (user.get("username") or "")[:64] or None
     acc.language_code = (user.get("language_code") or "")[:16] or None
     acc.last_seen_at = clock.now()
-    if acc.receipt_credits is None:
-        acc.receipt_credits, acc.receipts_used = 0, 0
+    if acc.receipts_used is None:
+        acc.receipts_used = 0
     return acc
 
 
-def _me(acc: TelegramAccount) -> dict:
+def _me(db: Session, acc: TelegramAccount) -> dict:
     now = clock.now()
     s = get_settings()
     p = premium.products()
+    fam = family.family_of(db, acc)
     return {
         "id": acc.tg_user_id,
         "first_name": acc.first_name,
@@ -64,15 +65,17 @@ def _me(acc: TelegramAccount) -> dict:
         "language_code": acc.language_code,
         "has_snapshot": acc.snapshot is not None,
         "snapshot_updated_at": acc.snapshot_updated_at.isoformat() if acc.snapshot_updated_at else None,
-        "premium": premium.is_premium(acc, now),
+        "premium": premium.has_premium(db, acc, now),  # own or through the family
+        "premium_own": premium.is_premium(acc, now),
         "premium_until": acc.premium_until.isoformat() if acc.premium_until else None,
-        "receipts_left": premium.receipts_left(acc, now),  # null = unlimited
-        "receipt_credits": acc.receipt_credits or 0,
-        "free_receipts_per_month": s.telegram_free_receipts_per_month,
+        "in_family": fam is not None,
+        "family_owner": fam is not None and fam.owner_id == acc.tg_user_id,
+        "receipts_left_today": premium.receipts_left_today(acc, now),
+        "receipts_per_day": s.telegram_receipts_per_day,
         "reminders": acc.reminders is not False,
         "price_alerts": acc.price_alerts is not False,
         "bot_can_message": acc.chat_id is not None and not acc.blocked,
-        "offers": {code: {"stars": x.stars, "receipts": x.credits or None} for code, x in p.items()},
+        "offers": {code: {"stars": x.stars} for code, x in p.items()},
     }
 
 
@@ -80,15 +83,16 @@ def _me(acc: TelegramAccount) -> dict:
 def me(user: dict = Depends(tg_user), db: Session = Depends(get_db)):
     acc = _account(db, user)
     db.commit()
-    return _me(acc)
+    return _me(db, acc)
 
 
 @router.get("/snapshot")
 def get_snapshot(user: dict = Depends(tg_user), db: Session = Depends(get_db)):
     acc = db.get(TelegramAccount, user["id"])
-    if acc is None or acc.snapshot is None:
+    snap = family.overlay(db, acc, acc.snapshot, clock.now()) if acc is not None else None
+    if snap is None:
         return Response(status_code=204)
-    return acc.snapshot
+    return snap
 
 
 @router.put("/snapshot")
@@ -109,17 +113,19 @@ async def put_snapshot(request: Request, user: dict = Depends(tg_user), db: Sess
         acc.snapshot = data
         acc.snapshot_bytes = len(raw)
         acc.snapshot_updated_at = clock.now()
+        family.absorb(db, acc, data, clock.now())
         db.commit()
-        return _me(acc)
+        return _me(db, acc)
 
     return await run_in_threadpool(save)
 
 
 @router.delete("/me")
 def delete_me(user: dict = Depends(tg_user), db: Session = Depends(get_db)):
-    """Deletes everything the server keeps about this Telegram user."""
+    """Deletes everything the server keeps about this Telegram user (their family too, if they own one)."""
     acc = db.get(TelegramAccount, user["id"])
     if acc is not None:
+        family.leave(db, acc)
         db.delete(acc)
         db.commit()
     return {"deleted": True}
@@ -138,22 +144,22 @@ def update_settings(body: SettingsIn, user: dict = Depends(tg_user), db: Session
     if body.price_alerts is not None:
         acc.price_alerts = body.price_alerts
     db.commit()
-    return _me(acc)
+    return _me(db, acc)
 
 
 @router.post("/receipts/ocr")
 async def receipt_ocr(request: Request, user: dict = Depends(tg_user), db: Session = Depends(get_db)):
-    """Receipt photo from the Mini App (no on-device OCR in a browser) -> text for the review screen. Counts
-    against the free monthly receipts unless Premium. The image is not stored."""
+    """Receipt photo from the Mini App (no on-device OCR in a browser) -> text for the review screen. Free; only
+    a daily anti-abuse limit. The image is not stored."""
     s = get_settings()
     if _limits.add(f"tg-ocr:{user['id']}", 60) > 6:
         raise AppError("Too many photos, try again in a minute", code="rate_limited", status_code=429)
     acc = _account(db, user)
     try:
-        premium.check_receipt_quota(acc, clock.now())
-    except premium.QuotaExceeded as e:
+        premium.check_receipt_limit(acc, clock.now())
+    except premium.ReceiptLimit as e:
         db.commit()
-        raise AppError("No receipt scans left this month", code="receipt_quota", status_code=402) from e
+        raise AppError("Daily receipt limit reached, try tomorrow", code="receipt_limit", status_code=429) from e
     raw = await _read_limited(request, s.telegram_receipt_max_bytes)
     try:
         text = await run_in_threadpool(ocr.recognize, raw)
@@ -176,7 +182,7 @@ async def receipt_ocr(request: Request, user: dict = Depends(tg_user), db: Sessi
             "id": rec_id,
             "text": text,
             "lines": len(lines),
-            "receipts_left": premium.receipts_left(acc, clock.now()),
+            "receipts_left_today": premium.receipts_left_today(acc, clock.now()),
         }
 
     return await run_in_threadpool(save)
@@ -208,3 +214,66 @@ def create_invoice(body: InvoiceIn, user: dict = Depends(tg_user), db: Session =
             "Telegram payments are unavailable, try again later", code="payments_unavailable", status_code=503
         ) from e
     return {"link": link}
+
+
+# ---------------------------------------------------------------------------------------------------- family
+
+_FAMILY_STATUS = {"premium_required": 402, "not_found": 404, "inactive": 409, "full": 409, "owner_elsewhere": 409}
+
+
+def _family_error(e: family.FamilyError) -> AppError:
+    return AppError(f"Family: {e.code}", code=e.code, status_code=_FAMILY_STATUS.get(e.code, 403))
+
+
+def _family_view(db: Session, acc: TelegramAccount) -> dict:
+    name = bot_username(bot_api()) if family.family_of(db, acc) else None
+    return {"family": family.info(db, acc, clock.now(), name)}
+
+
+@router.get("/family")
+def get_family(user: dict = Depends(tg_user), db: Session = Depends(get_db)):
+    acc = _account(db, user)
+    db.commit()
+    return _family_view(db, acc)
+
+
+@router.post("/family")
+def create_family(user: dict = Depends(tg_user), db: Session = Depends(get_db)):
+    """Premium owner: create the family (idempotent) and get the invite link."""
+    acc = _account(db, user)
+    try:
+        family.create(db, acc, clock.now())
+    except family.FamilyError as e:
+        raise _family_error(e) from e
+    db.commit()
+    return _family_view(db, acc)
+
+
+class JoinIn(BaseModel):
+    code: str
+
+
+@router.post("/family/join")
+def join_family(body: JoinIn, user: dict = Depends(tg_user), db: Session = Depends(get_db)):
+    acc = _account(db, user)
+    try:
+        family.join(db, acc, body.code.removeprefix("fam_"), clock.now())
+    except family.FamilyError as e:
+        raise _family_error(e) from e
+    db.commit()
+    return _family_view(db, acc)
+
+
+@router.delete("/family/members/{member_id}")
+def remove_member(member_id: int, user: dict = Depends(tg_user), db: Session = Depends(get_db)):
+    """Your own id: leave (the owner leaving ends the family). Another id: the owner removes a member."""
+    acc = _account(db, user)
+    if member_id == acc.tg_user_id:
+        family.leave(db, acc)
+    else:
+        try:
+            family.remove(db, acc, member_id)
+        except family.FamilyError as e:
+            raise _family_error(e) from e
+    db.commit()
+    return _family_view(db, acc)

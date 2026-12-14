@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.14.0] — 2026-12-14 — Free receipts; Premium Family and tips
+### Changed
+- Receipt recognition in Telegram is free for everyone: no monthly quota and no receipt pack any more; only a daily
+  anti-abuse limit (30 per person, `DK_TELEGRAM_RECEIPTS_PER_DAY`).
+- Premium is now **Premium Family** (99 ⭐ / 30 days): shared shopping list and pantry for up to 6 people, spending
+  report, deal alerts. Family members get Premium while the owner has it.
+- Bot texts, `/premium`, privacy policy and terms updated; `/stats` shows families.
+### Added
+- Families: invite link `t.me/<bot>?start=fam_<code>` (shared from the app via Telegram's share sheet), join by the
+  bot, owner removes members or ends the family, members leave. Shared documents sync through the server; in a
+  family the app pulls every 30 s. Migration 0007 (`tg_families`, `tg_accounts.family_id`, `receipts_day`).
+- Tips: «Support the project» 5 / 25 / 100 ⭐ (`/donate`, Premium screen); unlock nothing.
+- Purchase history: every saved receipt is recorded (`purchases`, synced; deletion wins) → «Spending» screen:
+  month total, shops, top products, receipts. Free in the Android app, Premium in Telegram.
+### Fixed
+- Telegram unreachable (network/proxy) made `/tg/invoice` and the family screen fail with 500; now a clear 503 /
+  an invite code without the link.
+
 ## [0.13.0] — 2026-12-13 — Telegram stages 2–5: receipts, reminders, Stars, launch kit
 ### Added
 - Receipts in Telegram: send a receipt photo to the bot (or scan in the Mini App) → OCR on the server (Tesseract,

@@ -35,6 +35,10 @@ class FakeTelegram implements TelegramWebApp {
     invoices.add(url);
     return invoiceResult;
   }
+
+  final links = <String>[];
+  @override
+  void openTelegramLink(String url) => links.add(url);
 }
 
 /// Records what the Mini App sends to our server.
@@ -119,55 +123,52 @@ void main() {
     expect((sync.linked, server.uploads), (false, 1));
   });
 
-  Map<String, Object?> me({bool premium = false, int? left = 4}) => {
+  Map<String, Object?> me({bool premium = false, bool own = false, bool inFamily = false}) => {
     'id': 7,
     'premium': premium,
-    'premium_until': premium ? '2027-01-12T10:00:00+00:00' : null,
-    'receipts_left': left,
-    'free_receipts_per_month': 5,
+    'premium_own': own,
+    'premium_until': own ? '2027-01-12T10:00:00+00:00' : null,
+    'in_family': inFamily,
+    'family_owner': inFamily && own,
+    'receipts_left_today': 30,
+    'receipts_per_day': 30,
     'reminders': true,
     'price_alerts': true,
     'bot_can_message': true,
     'offers': {
-      'premium': {'stars': 99, 'receipts': null},
-      'receipts': {'stars': 49, 'receipts': 20},
+      'premium': {'stars': 99},
+      'tip1': {'stars': 5},
+      'tip2': {'stars': 25},
+      'tip3': {'stars': 100},
     },
   };
 
-  test('receipt photo goes to the server; an empty quota is a clear error', () async {
-    var quota = true;
+  test('receipt photo goes to the server; the daily anti-abuse limit is a clear error', () async {
+    var ok = true;
     final adapter = FakeAdapter({
-      'POST /tg/receipts/ocr': (o) => quota
+      'POST /tg/receipts/ocr': (o) => ok
           ? (200, {'text': 'PARAGON\nSUMA 1,00'})
           : (
-              402,
+              429,
               {
-                'error': {'code': 'receipt_quota'},
+                'error': {'code': 'receipt_limit'},
               },
             ),
     });
     final server = TelegramServer(fakeApi(adapter).dio, FakeTelegram().initData);
     expect(await server.ocr(Uint8List.fromList([1, 2, 3])), 'PARAGON\nSUMA 1,00');
-    quota = false;
-    await expectLater(server.ocr(Uint8List.fromList([1])), throwsA(isA<ReceiptQuotaException>()));
+    ok = false;
+    await expectLater(server.ocr(Uint8List.fromList([1])), throwsA(isA<ReceiptLimitException>()));
   });
 
-  testWidgets('Premium screen: status, buying with Stars, bot reminder switches', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
+  Future<(FakeTelegram, FakeAdapter)> premiumScreen(WidgetTester tester, Map<String, Handler> routes) async {
+    tester.view.physicalSize = const Size(1080, 3200);
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final cache = await LocalCache.open();
     final tg = FakeTelegram();
-    var premium = false;
-    final adapter = FakeAdapter({
-      'GET /tg/me': (o) => me(premium: premium, left: premium ? null : 4),
-      'POST /tg/invoice': (o) {
-        premium = true; // the bot gets the payment
-        return {'link': 'https://t.me/\$inv-${(o.data as Map)['product']}'};
-      },
-      'PATCH /tg/settings': (o) => me(),
-    });
+    final adapter = FakeAdapter(routes);
     await tester.pumpWidget(
       ProviderScope(
         retry: (_, _) => null,
@@ -185,19 +186,80 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    return (tg, adapter);
+  }
+
+  testWidgets('Premium screen: receipts free, buying Premium Family, tips, reminder switches', (tester) async {
+    var premium = false;
+    final (tg, adapter) = await premiumScreen(tester, {
+      'GET /tg/me': (o) => me(premium: premium, own: premium),
+      'GET /tg/family': (o) => {'family': null},
+      'POST /tg/invoice': (o) {
+        if ((o.data as Map)['product'] == 'premium') premium = true; // the bot gets the payment
+        return {'link': 'https://t.me/\$inv-${(o.data as Map)['product']}'};
+      },
+      'PATCH /tg/settings': (o) => me(),
+    });
     expect(find.text('Premium не подключён'), findsOneWidget);
-    expect(find.text('Распознаваний чеков в этом месяце осталось: 4'), findsOneWidget);
-    expect(find.text('20 чеков — 49 ⭐'), findsOneWidget);
+    expect(find.text('Распознавание чеков бесплатное.'), findsOneWidget);
+    expect(find.textContaining('чек', findRichText: true), findsWidgets);
+    expect(find.byKey(const Key('family-create')), findsNothing); // only for Premium owners
+    expect(find.text('25 ⭐'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('tip-tip2')));
+    await tester.pumpAndSettle();
+    expect(tg.invoices, [r'https://t.me/$inv-tip2']);
+    expect(find.text('Premium не подключён'), findsOneWidget); // a tip unlocks nothing
 
     await tester.tap(find.byKey(const Key('buy-premium')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    expect(tg.invoices, [r'https://t.me/$inv-premium']);
-    expect(find.text('Распознавание чеков: без лимита'), findsOneWidget);
+    expect(tg.invoices.last, r'https://t.me/$inv-premium');
+    expect(find.textContaining('Premium активен до'), findsOneWidget);
+    expect(find.byKey(const Key('family-create')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('tg-reminders')));
     await tester.pumpAndSettle();
     expect(adapter.calls, contains('PATCH /tg/settings'));
+  });
+
+  testWidgets('Premium screen: owner creates a family, invites through Telegram, removes a member', (tester) async {
+    Map<String, Object?>? fam;
+    Map<String, Object?> family(List<(int, String, bool)> members) => {
+      'active': true,
+      'owner': true,
+      'owner_name': 'Ola',
+      'members': [
+        for (final (id, name, owner) in members) {'id': id, 'name': name, 'owner': owner},
+      ],
+      'max_members': 6,
+      'invite_code': 'abc',
+      'invite_link': 'https://t.me/dk_bot?start=fam_abc',
+    };
+    final (tg, adapter) = await premiumScreen(tester, {
+      'GET /tg/me': (o) => me(premium: true, own: true, inFamily: fam != null),
+      'GET /tg/family': (o) => {'family': fam},
+      'POST /tg/family': (o) => {
+        'family': fam = family([(7, 'Ola', true), (8, 'Tata', false)]),
+      },
+      'DELETE /tg/family/members/8': (o) => {
+        'family': fam = family([(7, 'Ola', true)]),
+      },
+    });
+    await tester.tap(find.byKey(const Key('family-create')));
+    await tester.pumpAndSettle();
+    expect(find.text('Tata'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('family-invite')));
+    await tester.pumpAndSettle();
+    final share = Uri.parse(tg.links.single);
+    expect(share.path, '/share/url');
+    expect(share.queryParameters['url'], 'https://t.me/dk_bot?start=fam_abc');
+
+    await tester.tap(find.byTooltip('Убрать из семьи'));
+    await tester.pumpAndSettle();
+    expect(adapter.calls, contains('DELETE /tg/family/members/8'));
+    expect(find.text('Tata'), findsNothing);
   });
 }

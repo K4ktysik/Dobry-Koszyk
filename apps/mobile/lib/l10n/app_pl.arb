@@ -698,7 +698,7 @@
   "tgDeleteConfirm": "Usunąć z serwera wszystkie Twoje dane (spiżarnia, listy, ceny, ustawienia)? Dane na tym urządzeniu zostaną.",
   "tgDeleted": "Dane usunięte z serwera",
   "privacyPolicy": "Polityka prywatności",
-  "premiumTitle": "Premium i powiadomienia",
+  "premiumTitle": "Premium Rodzina",
   "premiumActive": "Premium aktywne do {date}",
   "@premiumActive": {
     "placeholders": {
@@ -708,39 +708,11 @@
     }
   },
   "premiumNone": "Nie masz Premium",
-  "premiumBenefits": "Premium: paragony bez limitu i powiadomienia o promocjach na produkty z Twojej listy zakupów. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.",
-  "premiumBuy": "Premium — {stars} ⭐ / 30 dni",
+  "premiumBenefits": "Rozpoznawanie paragonów, menu, spiżarnia i lista zakupów są zawsze za darmo. Premium Rodzina dodaje: wspólną listę zakupów i spiżarnię dla całej rodziny, raport wydatków i powiadomienia o promocjach z Twojej listy. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.",
+  "premiumBuy": "Premium Rodzina — {stars} ⭐ / 30 dni",
   "@premiumBuy": {
     "placeholders": {
       "stars": {
-        "type": "String"
-      }
-    }
-  },
-  "packBuy": "{n} paragonów — {stars} ⭐",
-  "@packBuy": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      },
-      "stars": {
-        "type": "String"
-      }
-    }
-  },
-  "receiptsLeft": "Rozpoznania paragonów w tym miesiącu: zostało {n}",
-  "@receiptsLeft": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "receiptsUnlimited": "Rozpoznania paragonów: bez limitu",
-  "receiptsFree": "Za darmo: {n} paragonów miesięcznie. Pakiet nie wygasa.",
-  "@receiptsFree": {
-    "placeholders": {
-      "n": {
         "type": "String"
       }
     }
@@ -750,8 +722,58 @@
   "botStartHint": "Aby bot mógł pisać, otwórz czat z botem i naciśnij /start.",
   "paymentDone": "Dziękuję! Płatność przyjęta.",
   "paymentNotDone": "Płatność nie została zakończona.",
-  "receiptQuotaTitle": "Limit paragonów",
-  "receiptQuotaBody": "Darmowe rozpoznania paragonów w tym miesiącu się skończyły. Weź Premium lub pakiet paragonów — albo wklej tekst ręcznie.",
+  "receiptQuotaTitle": "Dzienny limit paragonów",
+  "receiptQuotaBody": "Dziś rozpoznano już bardzo dużo paragonów — ten limit chroni serwer przed nadużyciami. Spróbuj jutro albo wklej tekst ręcznie.",
+  "spendingPremium": "Raport wydatków jest w Premium Rodzina. Paragony zapisują się i tak — raport pokaże też wcześniejsze.",
+  "spendingDeleteConfirm": "Usunąć ten paragon z wydatków? Zapisane ceny zostaną.",
+  "spendingReceipts": "Paragony",
+  "spendingProducts": "Najwięcej wydane na",
+  "spendingStores": "Sklepy",
+  "spendingSummary": "{total} · paragonów: {n}",
+  "@spendingSummary": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spendingEmpty": "Tu pojawią się wydatki z zapisanych paragonów: miesiące, sklepy i produkty.",
+  "spendingTitle": "Wydatki",
+  "familyJoinHint": "Masz zaproszenie? Otwórz link od bliskiej osoby — bot doda Cię do rodziny.",
+  "familyMemberOf": "Jesteś w rodzinie: {name}",
+  "@familyMemberOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyInactive": "Właściciel rodziny nie ma teraz Premium — wspólna lista jest wstrzymana, każdy widzi swoją kopię.",
+  "familyEndConfirm": "Wszyscy członkowie odłączą się od wspólnej listy i spiżarni (każdy zachowa swoją kopię). Kontynuować?",
+  "familyEnd": "Zakończ rodzinę",
+  "familyLeave": "Opuść rodzinę",
+  "familyRemove": "Usuń z rodziny",
+  "familyOwner": "właściciel",
+  "familyLinkCopied": "Link skopiowany",
+  "familyInviteText": "Dołącz do mojej rodziny w Dobrym Koszyku — wspólna lista zakupów i spiżarnia:",
+  "familyInvite": "Zaproś do rodziny",
+  "familyCreate": "Utwórz rodzinę i zaproś bliskich",
+  "familyHelp": "Wspólna lista zakupów i spiżarnia: zmiany widzą wszyscy w ciągu pół minuty. Do {n} osób.",
+  "@familyHelp": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "familyTitle": "Rodzina",
+  "tipsHelp": "Dobrowolnie, dowolną kwotą. Niczego nie odblokowuje — pomaga utrzymać serwer. Dziękujemy! ❤️",
+  "tipsTitle": "Wesprzyj projekt",
+  "receiptsAreFree": "Rozpoznawanie paragonów jest bezpłatne.",
+  "premiumViaFamily": "Masz Premium w rodzinie",
   "receiptFromBot": "Paragon wysłany do bota",
   "syncFailed": "Synchronizacja nie powiodła się: {error}",
   "@syncFailed": {

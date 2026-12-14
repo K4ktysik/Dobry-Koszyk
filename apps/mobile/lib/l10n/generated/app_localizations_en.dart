@@ -1328,7 +1328,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy policy';
 
   @override
-  String get premiumTitle => 'Premium & notifications';
+  String get premiumTitle => 'Premium Family';
 
   @override
   String premiumActive(String date) {
@@ -1340,29 +1340,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumBenefits =>
-      'Premium: unlimited receipts and alerts about deals on products from your shopping list. Renews every 30 days; cancel in Telegram settings.';
+      'Receipt scanning, menu, pantry and shopping list are always free. Premium Family adds: a shared shopping list and pantry for your whole family, a spending report and alerts about deals on your list. Renews every 30 days; cancel in Telegram settings.';
 
   @override
   String premiumBuy(String stars) {
-    return 'Premium — $stars ⭐ / 30 days';
-  }
-
-  @override
-  String packBuy(String n, String stars) {
-    return '$n receipts — $stars ⭐';
-  }
-
-  @override
-  String receiptsLeft(String n) {
-    return 'Receipt scans left this month: $n';
-  }
-
-  @override
-  String get receiptsUnlimited => 'Receipt scans: unlimited';
-
-  @override
-  String receiptsFree(String n) {
-    return 'Free: $n receipts a month. Packs never expire.';
+    return 'Premium Family — $stars ⭐ / 30 days';
   }
 
   @override
@@ -1382,11 +1364,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentNotDone => 'The payment was not completed.';
 
   @override
-  String get receiptQuotaTitle => 'Receipt limit';
+  String get receiptQuotaTitle => 'Daily receipt limit';
 
   @override
   String get receiptQuotaBody =>
-      'This month\'s free receipt scans are used up. Get Premium or a receipt pack — or paste the text by hand.';
+      'A lot of receipts were read today — this limit protects the server from abuse. Try tomorrow or paste the text by hand.';
+
+  @override
+  String get spendingPremium =>
+      'The spending report is part of Premium Family. Receipts are recorded anyway — the report will include earlier ones too.';
+
+  @override
+  String get spendingDeleteConfirm =>
+      'Remove this receipt from spending? Saved prices stay.';
+
+  @override
+  String get spendingReceipts => 'Receipts';
+
+  @override
+  String get spendingProducts => 'Most spent on';
+
+  @override
+  String get spendingStores => 'Shops';
+
+  @override
+  String spendingSummary(String total, String n) {
+    return '$total · receipts: $n';
+  }
+
+  @override
+  String get spendingEmpty =>
+      'Spending from saved receipts appears here: months, shops and products.';
+
+  @override
+  String get spendingTitle => 'Spending';
+
+  @override
+  String get familyJoinHint =>
+      'Got an invitation? Open the link you received — the bot will add you to the family.';
+
+  @override
+  String familyMemberOf(String name) {
+    return 'You\'re in $name\'s family';
+  }
+
+  @override
+  String get familyInactive =>
+      'The family owner has no Premium right now — sharing is paused, everyone sees their own copy.';
+
+  @override
+  String get familyEndConfirm =>
+      'All members will be disconnected from the shared list and pantry (everyone keeps their copy). Continue?';
+
+  @override
+  String get familyEnd => 'End the family';
+
+  @override
+  String get familyLeave => 'Leave the family';
+
+  @override
+  String get familyRemove => 'Remove from the family';
+
+  @override
+  String get familyOwner => 'owner';
+
+  @override
+  String get familyLinkCopied => 'Link copied';
+
+  @override
+  String get familyInviteText =>
+      'Join my family in Dobry Koszyk — a shared shopping list and pantry:';
+
+  @override
+  String get familyInvite => 'Invite to the family';
+
+  @override
+  String get familyCreate => 'Create a family and invite people';
+
+  @override
+  String familyHelp(String n) {
+    return 'Shared shopping list and pantry: everyone sees changes within half a minute. Up to $n people.';
+  }
+
+  @override
+  String get familyTitle => 'Family';
+
+  @override
+  String get tipsHelp =>
+      'Voluntary, any amount. It unlocks nothing — it helps keep the server running. Thank you! ❤️';
+
+  @override
+  String get tipsTitle => 'Support the project';
+
+  @override
+  String get receiptsAreFree => 'Receipt scanning is free.';
+
+  @override
+  String get premiumViaFamily => 'You have Premium through your family';
 
   @override
   String get receiptFromBot => 'Receipt sent to the bot';

@@ -247,7 +247,8 @@ TASKS = [
 ("S15-07", "Bot reminders: expiry, price alerts", "P1", "S15-02", D, "services/reminders.py, bot", "once a day; alerts Premium only, no demo", "test_telegram"),
 ("S15-08", "Telegram Stars: subscription + one-off purchases, server-side checks", "P1", "S15-02", D, "services/premium.py, premium_screen.dart", "idempotent, refunds; live payment not tested", "test_telegram, telegram_test"),
 ("S15-09", "Launch kit: /start sources, owner /stats, ad texts (docs/LAUNCH.md)", "P1", "S15-08", D, "bot, docs/LAUNCH.md", "-", "test_owner_stats_by_ad_source"),
-("S15-10", "Owner: test purchase + /refund with the live bot, then first paid post", "P1", "S15-09", T, "owner", "payment arrives, /stats shows the source", "manual"),
+("S15-10", "Owner: test purchase + family invite + /refund with the live bot, then first paid post", "P1", "S15-11", T, "owner", "payment arrives, family list shared, /stats shows the source", "manual"),
+("S15-11", "Free receipts; Premium Family (shared list + pantry), tips, spending report", "P1", "S15-08", D, "services/family.py, premium.py, spending_screen.dart", "family E2E in Chromium (21 s)", "test_telegram, spending_test, telegram_test"),
 ("S12-07", "Real prices preferred over demo (backend + app)", "P0", "S12-01", D, "planner.py, pricing.dart", "-", "test_real_price_beats_demo_for_same_store"),
 # ---------------- Stage 9 — release
 ("S9-01", "App icon & splash", "P1", "S1-12", T, "mobile", "-", "-"),

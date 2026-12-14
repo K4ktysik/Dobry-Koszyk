@@ -1332,7 +1332,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get privacyPolicy => 'Polityka prywatności';
 
   @override
-  String get premiumTitle => 'Premium i powiadomienia';
+  String get premiumTitle => 'Premium Rodzina';
 
   @override
   String premiumActive(String date) {
@@ -1344,29 +1344,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get premiumBenefits =>
-      'Premium: paragony bez limitu i powiadomienia o promocjach na produkty z Twojej listy zakupów. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.';
+      'Rozpoznawanie paragonów, menu, spiżarnia i lista zakupów są zawsze za darmo. Premium Rodzina dodaje: wspólną listę zakupów i spiżarnię dla całej rodziny, raport wydatków i powiadomienia o promocjach z Twojej listy. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.';
 
   @override
   String premiumBuy(String stars) {
-    return 'Premium — $stars ⭐ / 30 dni';
-  }
-
-  @override
-  String packBuy(String n, String stars) {
-    return '$n paragonów — $stars ⭐';
-  }
-
-  @override
-  String receiptsLeft(String n) {
-    return 'Rozpoznania paragonów w tym miesiącu: zostało $n';
-  }
-
-  @override
-  String get receiptsUnlimited => 'Rozpoznania paragonów: bez limitu';
-
-  @override
-  String receiptsFree(String n) {
-    return 'Za darmo: $n paragonów miesięcznie. Pakiet nie wygasa.';
+    return 'Premium Rodzina — $stars ⭐ / 30 dni';
   }
 
   @override
@@ -1386,11 +1368,103 @@ class AppLocalizationsPl extends AppLocalizations {
   String get paymentNotDone => 'Płatność nie została zakończona.';
 
   @override
-  String get receiptQuotaTitle => 'Limit paragonów';
+  String get receiptQuotaTitle => 'Dzienny limit paragonów';
 
   @override
   String get receiptQuotaBody =>
-      'Darmowe rozpoznania paragonów w tym miesiącu się skończyły. Weź Premium lub pakiet paragonów — albo wklej tekst ręcznie.';
+      'Dziś rozpoznano już bardzo dużo paragonów — ten limit chroni serwer przed nadużyciami. Spróbuj jutro albo wklej tekst ręcznie.';
+
+  @override
+  String get spendingPremium =>
+      'Raport wydatków jest w Premium Rodzina. Paragony zapisują się i tak — raport pokaże też wcześniejsze.';
+
+  @override
+  String get spendingDeleteConfirm =>
+      'Usunąć ten paragon z wydatków? Zapisane ceny zostaną.';
+
+  @override
+  String get spendingReceipts => 'Paragony';
+
+  @override
+  String get spendingProducts => 'Najwięcej wydane na';
+
+  @override
+  String get spendingStores => 'Sklepy';
+
+  @override
+  String spendingSummary(String total, String n) {
+    return '$total · paragonów: $n';
+  }
+
+  @override
+  String get spendingEmpty =>
+      'Tu pojawią się wydatki z zapisanych paragonów: miesiące, sklepy i produkty.';
+
+  @override
+  String get spendingTitle => 'Wydatki';
+
+  @override
+  String get familyJoinHint =>
+      'Masz zaproszenie? Otwórz link od bliskiej osoby — bot doda Cię do rodziny.';
+
+  @override
+  String familyMemberOf(String name) {
+    return 'Jesteś w rodzinie: $name';
+  }
+
+  @override
+  String get familyInactive =>
+      'Właściciel rodziny nie ma teraz Premium — wspólna lista jest wstrzymana, każdy widzi swoją kopię.';
+
+  @override
+  String get familyEndConfirm =>
+      'Wszyscy członkowie odłączą się od wspólnej listy i spiżarni (każdy zachowa swoją kopię). Kontynuować?';
+
+  @override
+  String get familyEnd => 'Zakończ rodzinę';
+
+  @override
+  String get familyLeave => 'Opuść rodzinę';
+
+  @override
+  String get familyRemove => 'Usuń z rodziny';
+
+  @override
+  String get familyOwner => 'właściciel';
+
+  @override
+  String get familyLinkCopied => 'Link skopiowany';
+
+  @override
+  String get familyInviteText =>
+      'Dołącz do mojej rodziny w Dobrym Koszyku — wspólna lista zakupów i spiżarnia:';
+
+  @override
+  String get familyInvite => 'Zaproś do rodziny';
+
+  @override
+  String get familyCreate => 'Utwórz rodzinę i zaproś bliskich';
+
+  @override
+  String familyHelp(String n) {
+    return 'Wspólna lista zakupów i spiżarnia: zmiany widzą wszyscy w ciągu pół minuty. Do $n osób.';
+  }
+
+  @override
+  String get familyTitle => 'Rodzina';
+
+  @override
+  String get tipsHelp =>
+      'Dobrowolnie, dowolną kwotą. Niczego nie odblokowuje — pomaga utrzymać serwer. Dziękujemy! ❤️';
+
+  @override
+  String get tipsTitle => 'Wesprzyj projekt';
+
+  @override
+  String get receiptsAreFree => 'Rozpoznawanie paragonów jest bezpłatne.';
+
+  @override
+  String get premiumViaFamily => 'Masz Premium w rodzinie';
 
   @override
   String get receiptFromBot => 'Paragon wysłany do bota';

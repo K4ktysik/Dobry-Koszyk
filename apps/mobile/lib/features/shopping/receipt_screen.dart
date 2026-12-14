@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/money.dart';
 import '../../core/ocr/ocr.dart';
@@ -11,6 +10,7 @@ import '../../design/buttons.dart';
 import '../../design/states.dart';
 import '../../engine/catalog.dart';
 import '../../engine/receipt.dart';
+import '../../engine/spending.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../shared/price_entry.dart' show ensureSharingAsked;
 import '../shared/product_picker.dart';
@@ -72,22 +72,17 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     }
   }
 
-  Future<void> _quotaDialog() async {
+  Future<void> _limitDialog() async {
     final t = AppLocalizations.of(context);
-    final go = await showDialog<bool>(
+    await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
         title: Text(t.receiptQuotaTitle),
         content: Text(t.receiptQuotaBody),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.receiptPasteText)),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Premium ⭐')),
-        ],
+        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(t.receiptPasteText))],
       ),
     );
-    if (!mounted) return;
-    setState(() => pasting = true);
-    if (go == true) await context.push('/premium');
+    if (mounted) setState(() => pasting = true);
   }
 
   Future<void> _scan(ReceiptImageSource source) async {
@@ -96,8 +91,8 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
       final lines = await recognizeReceipt(source);
       if (lines != null) await _parse(lines.join('\n'));
       ref.invalidate(tgMeProvider);
-    } on ReceiptQuotaException {
-      if (mounted) await _quotaDialog();
+    } on ReceiptLimitException {
+      if (mounted) await _limitDialog();
     } catch (e, st) {
       // Native OCR failure: keep the details in the log, show a plain message and offer the paste fallback.
       debugPrint('receipt OCR failed: $e\n$st');
@@ -174,6 +169,21 @@ class _ReceiptScreenState extends ConsumerState<ReceiptScreen> {
             storeName: store == _other ? otherStore.text : null,
             observedAt: DateTime.utc(date.year, date.month, date.day, 12),
           );
+      final r = receipt;
+      if (r != null) {
+        final now = ref.read(clockProvider)();
+        await ref
+            .read(purchasesProvider.notifier)
+            .add(
+              purchaseFromReceipt(
+                r,
+                id: 'p${now.microsecondsSinceEpoch}',
+                date: date,
+                storeCode: store == _other ? null : store,
+                storeName: store == _other ? otherStore.text : null,
+              ),
+            );
+      }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.receiptSaved('$n'))));
       Navigator.of(context).maybePop();

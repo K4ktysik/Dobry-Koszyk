@@ -6,10 +6,12 @@
 /// * `receipt_names`: union; on conflict the more recently changed side wins.
 /// * `counters`: maximum of each counter (ids created after a restore never collide).
 /// * `custom_stores`: union (ids are derived from the store name, so the same store has the same id everywhere).
+/// * `purchases`: union by id; a deletion on either side wins.
 /// * everything else (profile, plan, shopping list, pantry, favourites, ratings, history): the side changed last wins.
 /// Per-device documents (sharing consent + install id, outbox, sync state, caches) are never synced.
 library;
 
+import '../engine/spending.dart';
 import 'local_store.dart';
 
 const syncFormat = 1;
@@ -26,6 +28,7 @@ const syncedKeys = [
   'custom_stores',
   'my_products',
   'counters',
+  'purchases',
 ];
 
 /// {format, updated_at, keys: {key: {mtime, data}}}
@@ -67,6 +70,7 @@ MergeResult mergeSnapshots(Json local, Json? remote, DateTime now, {bool restore
         'receipt_names' => _mergeMaps(le['data'] as Map, re['data'] as Map, localWins: identical(newer, le)),
         'counters' => _maxCounters(le['data'] as Map, re['data'] as Map),
         'custom_stores' || 'my_products' => _unionById(le['data'] as Map, re['data'] as Map),
+        'purchases' => mergePurchases(le['data'] as Map, re['data'] as Map),
         _ => newer['data'] as Json,
       };
       entry = {'mtime': newer['mtime'], 'data': data};

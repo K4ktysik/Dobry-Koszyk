@@ -25,11 +25,14 @@ class TelegramAccount(TimestampMixin, Base):
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Where the user came from: the /start payload (t.me/<bot>?start=<source>), for measuring ads.
     source: Mapped[str | None] = mapped_column(String(64))
-    # Premium (Telegram Stars) and receipt quota.
+    # Premium (Telegram Stars) and the family it covers.
     premium_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    receipt_credits: Mapped[int] = mapped_column(Integer, default=0)
-    receipts_month: Mapped[str | None] = mapped_column(String(7))  # YYYY-MM of `receipts_used`
-    receipts_used: Mapped[int] = mapped_column(Integer, default=0)
+    family_id: Mapped[int | None] = mapped_column(
+        ForeignKey("tg_families.id", ondelete="SET NULL", name="tg_accounts_family_id_fkey"), index=True
+    )
+    # Anti-abuse limit for free receipt recognition.
+    receipts_day: Mapped[date | None] = mapped_column(Date)
+    receipts_used: Mapped[int] = mapped_column(Integer, default=0)  # on `receipts_day`
     # Bot messages.
     reminders: Mapped[bool] = mapped_column(Boolean, default=True)
     price_alerts: Mapped[bool] = mapped_column(Boolean, default=True)
@@ -37,6 +40,24 @@ class TelegramAccount(TimestampMixin, Base):
     last_alert_on: Mapped[date | None] = mapped_column(Date)
     alerted: Mapped[dict | None] = mapped_column(JSON)  # promotion ids already announced {id: valid_to}
     blocked: Mapped[bool] = mapped_column(Boolean, default=False)  # user blocked the bot (403)
+
+
+class TelegramFamily(Base):
+    """A family sharing the shopping list and the pantry. Works while the owner has Premium; members join with the
+    invite code (t.me/<bot>?start=fam_<code>). `snapshot` holds only the shared documents, in the sync format
+    {key: {mtime, data}}; every member's own snapshot also keeps a copy, so leaving loses nothing."""
+
+    __tablename__ = "tg_families"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("tg_accounts.tg_user_id", ondelete="CASCADE", use_alter=True, name="tg_families_owner_id_fkey"),
+        unique=True,
+    )
+    invite_code: Mapped[str] = mapped_column(String(16), unique=True)
+    snapshot: Mapped[dict | None] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class TelegramReceipt(Base):

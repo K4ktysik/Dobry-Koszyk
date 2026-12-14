@@ -9,7 +9,7 @@ from app.bot import Ctx, daily_messages, handle_update, run_once, send_daily, st
 from app.core.config import get_settings
 from app.core.db import SessionLocal
 from app.models.catalog import Ingredient, Product, ProductOffer, Promotion
-from app.models.telegram import TelegramAccount, TelegramPayment, TelegramReceipt
+from app.models.telegram import TelegramAccount, TelegramFamily, TelegramPayment, TelegramReceipt
 from app.services import ocr, premium, telegram
 from app.services.telegram import BotError, InvalidInitData, sign_init_data, verify_init_data
 from tests.conftest import FROZEN
@@ -23,6 +23,8 @@ def bot_token(monkeypatch):
     with SessionLocal() as db:
         db.query(TelegramReceipt).delete()
         db.query(TelegramPayment).delete()
+        db.query(TelegramAccount).update({TelegramAccount.family_id: None})
+        db.query(TelegramFamily).delete()
         db.query(TelegramAccount).delete()
         db.commit()
 
@@ -98,6 +100,8 @@ class FakeApi:
         self.calls.append((method, params))
         if method == "createInvoiceLink":
             return f"https://t.me/$inv-{params['payload']}-{params['prices'][0]['amount']}"
+        if method == "getMe":
+            return {"username": "dk_test_bot"}
         return True
 
 
@@ -186,7 +190,7 @@ def test_receipt_photo_via_bot_then_review_in_the_app(client):
         assert (rec.text, rec.via) == (RECEIPT, "bot")
         button = p["reply_markup"]["inline_keyboard"][0][0]
         assert button["web_app"]["url"] == f"https://x.example/app/?receipt={rec.id}"
-        assert "осталось распознаваний: 4" in p["text"]
+        assert p["text"].startswith("Чек распознан")
     r = client.get(f"/api/v1/tg/receipts/{rec.id}", headers=auth())
     assert r.json()["text"] == RECEIPT
     assert client.get(f"/api/v1/tg/receipts/{rec.id}", headers=auth(user_id=888)).status_code == 404
@@ -197,29 +201,20 @@ def test_receipt_photo_via_bot_then_review_in_the_app(client):
         assert db.get(TelegramAccount, 777).receipts_used == 1
 
 
-def test_free_receipts_then_pack_then_premium():
+def test_receipts_are_free_with_a_daily_anti_abuse_limit():
     s = get_settings()
     with SessionLocal() as db:
-        for _ in range(s.telegram_free_receipts_per_month):
+        for _ in range(s.telegram_receipts_per_day):
             handle_update(photo(), db, ctx())
         [(_, p)] = handle_update(photo(), db, ctx())
-        assert "закончились" in p["text"] and "/premium" in p["text"]
-        assert db.query(TelegramReceipt).count() == s.telegram_free_receipts_per_month
-
+        assert "ограничение защищает сервер" in p["text"]
+        assert db.query(TelegramReceipt).count() == s.telegram_receipts_per_day
         acc = db.get(TelegramAccount, 777)
-        premium.apply_payment(db, 777, "receipts:777", s.telegram_pack_stars, "ch-pack", FROZEN)
-        assert acc.receipt_credits == s.telegram_pack_receipts
-        handle_update(photo(), db, ctx())
-        assert acc.receipt_credits == s.telegram_pack_receipts - 1
-
-        acc.receipt_credits = 0
-        premium.apply_payment(db, 777, "premium:777", s.telegram_premium_stars, "ch-prem", FROZEN)
-        assert premium.receipts_left(acc, FROZEN) is None
-        [(_, p)] = handle_update(photo(), db, ctx())
-        assert "без лимита" in p["text"]
-        # next month the free receipts are back
-        acc.premium_until = FROZEN
-        assert premium.receipts_left(acc, FROZEN + timedelta(days=31)) == s.telegram_free_receipts_per_month
+        assert premium.receipts_left_today(acc, FROZEN) == 0
+        assert premium.receipts_left_today(acc, FROZEN + timedelta(days=1)) == s.telegram_receipts_per_day
+        tomorrow = FROZEN + timedelta(days=1)
+        [(_, p)] = handle_update(photo(), db, Ctx(**{**ctx().__dict__, "now": lambda: tomorrow}))
+        assert p["text"].startswith("Чек распознан")
 
 
 def test_stars_payment_flow_and_refund():
@@ -227,11 +222,11 @@ def test_stars_payment_flow_and_refund():
     api = FakeApi()
     with SessionLocal() as db:
         [(_, p)] = handle_update(msg("/premium", lang="pl"), db, ctx(api=api))
-        links = [row[0]["url"] for row in p["reply_markup"]["inline_keyboard"]]
-        assert links == [
-            f"https://t.me/$inv-premium:777-{s.telegram_premium_stars}",
-            f"https://t.me/$inv-receipts:777-{s.telegram_pack_stars}",
+        links = [b["url"] for row in p["reply_markup"]["inline_keyboard"] for b in row]
+        assert links == [f"https://t.me/$inv-premium:777-{s.telegram_premium_stars}"] + [
+            f"https://t.me/$inv-tip{i}:777-{stars}" for i, stars in enumerate(s.telegram_tip_stars, 1)
         ]
+        assert "Premium Rodzina" in p["text"] and "Za darmo zawsze: paragony" in p["text"]
         sub = [c for m, c in api.calls if m == "createInvoiceLink"][0]
         assert (sub["currency"], sub["subscription_period"]) == ("XTR", 30 * 24 * 3600)
 
@@ -254,6 +249,15 @@ def test_stars_payment_flow_and_refund():
         handle_update(msg(lang="pl", successful_payment=paid), db, ctx())  # duplicate delivery
         assert db.query(TelegramPayment).count() == 1
         assert premium.is_premium(db.get(TelegramAccount, 777), FROZEN)
+
+        tip = {**paid, "invoice_payload": "tip2:777", "total_amount": s.telegram_tip_stars[1]}
+        tip.pop("subscription_expiration_date")
+        [(_, p)] = handle_update(
+            msg(lang="pl", successful_payment={**tip, "telegram_payment_charge_id": "t"}), db, ctx()
+        )
+        assert p["text"].startswith("Dziękuję za wsparcie")
+        [(_, p)] = handle_update(msg("/donate", lang="pl"), db, ctx(api=api))
+        assert len(p["reply_markup"]["inline_keyboard"][0]) == len(s.telegram_tip_stars)
 
         monkey = []
         s.telegram_admin_id = 1
@@ -358,27 +362,31 @@ def test_premium_deal_alerts_for_the_shopping_list(monkeypatch):
         assert not [c for c in daily_messages(db, tomorrow + timedelta(days=1)) if "Акции" in c[1][1]["text"]]
 
 
-def test_app_receipt_ocr_quota_and_invoice(client, monkeypatch):
+def test_app_receipt_ocr_limit_and_invoice(client, monkeypatch):
+    s = get_settings()
     monkeypatch.setattr(ocr, "recognize", lambda data: RECEIPT)
     r = client.post("/api/v1/tg/receipts/ocr", headers=auth(), content=b"jpeg")
-    assert r.status_code == 200 and r.json()["text"] == RECEIPT and r.json()["receipts_left"] == 4
+    assert r.status_code == 200 and r.json()["text"] == RECEIPT
+    assert r.json()["receipts_left_today"] == s.telegram_receipts_per_day - 1
     me = client.get("/api/v1/tg/me", headers=auth()).json()
-    assert (me["premium"], me["receipts_left"], me["offers"]["premium"]["stars"]) == (
+    assert (me["premium"], me["in_family"], me["offers"]["premium"]["stars"]) == (
         False,
-        4,
-        get_settings().telegram_premium_stars,
+        False,
+        s.telegram_premium_stars,
     )
+    assert [me["offers"][f"tip{i}"]["stars"] for i in (1, 2, 3)] == s.telegram_tip_stars
     with SessionLocal() as db:
         db.get(TelegramAccount, 777).receipts_used = 99
         db.commit()
     r = client.post("/api/v1/tg/receipts/ocr", headers=auth(), content=b"jpeg")
-    assert (r.status_code, r.json()["error"]["code"]) == (402, "receipt_quota")
+    assert (r.status_code, r.json()["error"]["code"]) == (429, "receipt_limit")
 
     api = FakeApi()
     monkeypatch.setattr(telegram, "bot_api", lambda: api)
     monkeypatch.setattr("app.api.v1.telegram.bot_api", lambda: api)
-    r = client.post("/api/v1/tg/invoice", headers=auth(), json={"product": "receipts"})
-    assert r.json()["link"].startswith("https://t.me/$inv-receipts:777")
+    r = client.post("/api/v1/tg/invoice", headers=auth(), json={"product": "tip1"})
+    assert r.json()["link"].startswith("https://t.me/$inv-tip1:777")
+    assert client.post("/api/v1/tg/invoice", headers=auth(), json={"product": "receipts"}).status_code == 422
     assert client.post("/api/v1/tg/invoice", headers=auth(), json={"product": "gold"}).status_code == 422
 
     r = client.patch("/api/v1/tg/settings", headers=auth(), json={"reminders": False})
@@ -407,3 +415,103 @@ def test_real_ocr_reads_a_rendered_receipt():
     assert "PARAGON" in text and "8,35" in text and "SUMA" in text
     with pytest.raises(ValueError):
         ocr.recognize(b"not an image")
+
+
+def doc(shopping_mtime, items, pantry=None):
+    keys = {
+        "shopping": {"mtime": shopping_mtime, "data": {"items": items}},
+        "plan": {"mtime": shopping_mtime, "data": {}},
+    }
+    if pantry is not None:
+        keys["pantry"] = {"mtime": shopping_mtime, "data": {"items": pantry}}
+    return json.dumps({"format": 1, "keys": keys})
+
+
+def test_premium_family_shares_shopping_list_and_pantry(client, monkeypatch):
+    s = get_settings()
+    api = FakeApi()
+    monkeypatch.setattr("app.api.v1.telegram.bot_api", lambda: api)
+    mom, dad, kid = auth(user_id=1, first_name="Mama"), auth(user_id=2, first_name="Tata"), auth(user_id=3)
+    client.put("/api/v1/tg/snapshot", headers=mom, content=doc("2026-12-07T08:00:00+00:00", ["mleko"], ["ser"]))
+    client.put("/api/v1/tg/snapshot", headers=dad, content=doc("2026-12-07T09:00:00+00:00", ["piwo"]))
+
+    r = client.post("/api/v1/tg/family", headers=mom)  # needs Premium
+    assert (r.status_code, r.json()["error"]["code"]) == (402, "premium_required")
+    with SessionLocal() as db:
+        premium.apply_payment(db, 1, "premium:1", s.telegram_premium_stars, "fam-1", FROZEN)
+        db.commit()
+    fam = client.post("/api/v1/tg/family", headers=mom).json()["family"]
+    assert (
+        fam["owner"]
+        and fam["active"]
+        and fam["invite_link"] == f"https://t.me/dk_test_bot?start=fam_{fam['invite_code']}"
+    )
+
+    with SessionLocal() as db:  # dad joins through the bot link
+        [(_, p)] = handle_update(msg(f"/start fam_{fam['invite_code']}", uid=2, lang="pl"), db, ctx())
+        assert p["text"].startswith("Dołączyłeś") and db.get(TelegramAccount, 2).source == "family"
+        [(_, p)] = handle_update(msg("/start fam_nope", uid=3), db, ctx())
+        assert "устарело" in p["text"]
+
+    # dad now sees the family list (it replaces his own), and his other documents stay his
+    got = client.get("/api/v1/tg/snapshot", headers=dad).json()["keys"]
+    assert got["shopping"]["data"]["items"] == ["mleko"] and got["pantry"]["data"]["items"] == ["ser"]
+    assert "plan" in got
+    me = client.get("/api/v1/tg/me", headers=dad).json()
+    assert (me["premium"], me["premium_own"], me["in_family"], me["family_owner"]) == (True, False, True, False)
+
+    # dad ticks something: newer -> the family's; mom sees it; an older save does not overwrite it
+    client.put("/api/v1/tg/snapshot", headers=dad, content=doc("2026-12-14T10:00:00+00:00", ["mleko", "chleb"]))
+    assert client.get("/api/v1/tg/snapshot", headers=mom).json()["keys"]["shopping"]["data"]["items"] == [
+        "mleko",
+        "chleb",
+    ]
+    client.put("/api/v1/tg/snapshot", headers=mom, content=doc("2026-12-01T00:00:00+00:00", ["stare"]))
+    assert client.get("/api/v1/tg/snapshot", headers=dad).json()["keys"]["shopping"]["data"]["items"] == [
+        "mleko",
+        "chleb",
+    ]
+    assert client.get("/api/v1/tg/snapshot", headers=kid).status_code == 204  # outsiders see nothing
+
+    info = client.get("/api/v1/tg/family", headers=dad).json()["family"]
+    assert [m["name"] for m in info["members"]] == ["Mama", "Tata"] and info["invite_code"] is None
+    assert client.delete("/api/v1/tg/family/members/1", headers=dad).status_code == 403  # only the owner removes
+
+    # Premium ends: everyone falls back to their own copy (dad keeps the last family list)
+    with SessionLocal() as db:
+        db.get(TelegramAccount, 1).premium_until = FROZEN
+        db.commit()
+    assert client.get("/api/v1/tg/me", headers=dad).json()["premium"] is False
+    assert client.get("/api/v1/tg/snapshot", headers=dad).json()["keys"]["shopping"]["data"]["items"] == [
+        "mleko",
+        "chleb",
+    ]
+    r = client.post("/api/v1/tg/family/join", headers=kid, json={"code": fam["invite_code"]})
+    assert (r.status_code, r.json()["error"]["code"]) == (409, "inactive")
+
+    with SessionLocal() as db:
+        db.get(TelegramAccount, 1).premium_until = FROZEN + timedelta(days=5)
+        db.commit()
+    r = client.post("/api/v1/tg/family/join", headers=kid, json={"code": "fam_" + fam["invite_code"]})
+    assert len(r.json()["family"]["members"]) == 3
+    r = client.delete("/api/v1/tg/family/members/3", headers=mom)  # owner removes the kid
+    assert len(r.json()["family"]["members"]) == 2
+    assert client.delete("/api/v1/tg/family/members/2", headers=dad).json()["family"] is None  # dad leaves
+
+    # the owner deleting their data ends the family
+    client.post("/api/v1/tg/family/join", headers=dad, json={"code": fam["invite_code"]})
+    client.delete("/api/v1/tg/me", headers=mom)
+    with SessionLocal() as db:
+        assert db.query(TelegramFamily).count() == 0 and db.get(TelegramAccount, 2).family_id is None
+
+
+def test_unreachable_telegram_is_a_bot_error_and_invites_still_work():
+    import httpx
+
+    def down(request):
+        raise httpx.ConnectError("refused", request=request)
+
+    api = telegram.BotApi("9:down", client=httpx.Client(transport=httpx.MockTransport(down)))
+    with pytest.raises(BotError):
+        api("getMe", {})
+    assert telegram.bot_username(api) is None  # family screen shows the code instead of a link

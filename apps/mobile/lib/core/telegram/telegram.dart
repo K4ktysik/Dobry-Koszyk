@@ -17,6 +17,9 @@ abstract class TelegramWebApp {
 
   /// Opens a Telegram Stars invoice link; completes with paid | cancelled | failed | pending.
   Future<String> openInvoice(String url);
+
+  /// Opens a t.me link inside Telegram (e.g. the share sheet `https://t.me/share/url?url=…`).
+  void openTelegramLink(String url);
 }
 
 /// pl / ru / en from a Telegram `language_code` (Ukrainian and Belarusian users get Russian, others English).

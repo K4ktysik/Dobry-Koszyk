@@ -10,9 +10,9 @@ import 'ocr_stub.dart' if (dart.library.io) 'ocr_mlkit.dart' as impl;
 
 enum ReceiptImageSource { camera, gallery }
 
-/// No receipt scans left this month (Telegram: free limit reached, no Premium or pack).
-class ReceiptQuotaException implements Exception {
-  const ReceiptQuotaException();
+/// Too many receipts today (Telegram server's anti-abuse limit; receipt scanning itself is free).
+class ReceiptLimitException implements Exception {
+  const ReceiptLimitException();
 }
 
 /// Photo -> receipt text on a server; set in main() inside Telegram.

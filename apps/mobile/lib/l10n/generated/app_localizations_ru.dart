@@ -1331,7 +1331,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get privacyPolicy => 'Политика конфиденциальности';
 
   @override
-  String get premiumTitle => 'Premium и уведомления';
+  String get premiumTitle => 'Premium Семья';
 
   @override
   String premiumActive(String date) {
@@ -1343,29 +1343,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get premiumBenefits =>
-      'Premium: чеки без лимита и уведомления об акциях на продукты из вашего списка покупок. Продлевается каждые 30 дней; отменить можно в настройках Telegram.';
+      'Распознавание чеков, меню, запасы и список покупок всегда бесплатны. Premium Семья добавляет: общий список покупок и запасы на всю семью, отчёт о тратах и уведомления об акциях из вашего списка. Продлевается каждые 30 дней; отменить можно в настройках Telegram.';
 
   @override
   String premiumBuy(String stars) {
-    return 'Premium — $stars ⭐ / 30 дней';
-  }
-
-  @override
-  String packBuy(String n, String stars) {
-    return '$n чеков — $stars ⭐';
-  }
-
-  @override
-  String receiptsLeft(String n) {
-    return 'Распознаваний чеков в этом месяце осталось: $n';
-  }
-
-  @override
-  String get receiptsUnlimited => 'Распознавание чеков: без лимита';
-
-  @override
-  String receiptsFree(String n) {
-    return 'Бесплатно: $n чеков в месяц. Пакет не сгорает.';
+    return 'Premium Семья — $stars ⭐ / 30 дней';
   }
 
   @override
@@ -1385,11 +1367,103 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paymentNotDone => 'Оплата не завершена.';
 
   @override
-  String get receiptQuotaTitle => 'Лимит чеков';
+  String get receiptQuotaTitle => 'Дневной лимит чеков';
 
   @override
   String get receiptQuotaBody =>
-      'Бесплатные распознавания чеков в этом месяце закончились. Возьмите Premium или пакет чеков — или вставьте текст вручную.';
+      'Сегодня распознано уже очень много чеков — этот лимит защищает сервер от злоупотреблений. Попробуйте завтра или вставьте текст вручную.';
+
+  @override
+  String get spendingPremium =>
+      'Отчёт о тратах входит в Premium Семья. Чеки записываются в любом случае — отчёт покажет и прежние.';
+
+  @override
+  String get spendingDeleteConfirm =>
+      'Убрать этот чек из трат? Сохранённые цены останутся.';
+
+  @override
+  String get spendingReceipts => 'Чеки';
+
+  @override
+  String get spendingProducts => 'Больше всего потрачено на';
+
+  @override
+  String get spendingStores => 'Магазины';
+
+  @override
+  String spendingSummary(String total, String n) {
+    return '$total · чеков: $n';
+  }
+
+  @override
+  String get spendingEmpty =>
+      'Здесь появятся траты из сохранённых чеков: месяцы, магазины и продукты.';
+
+  @override
+  String get spendingTitle => 'Траты';
+
+  @override
+  String get familyJoinHint =>
+      'Есть приглашение? Откройте ссылку от близкого человека — бот добавит вас в семью.';
+
+  @override
+  String familyMemberOf(String name) {
+    return 'Вы в семье: $name';
+  }
+
+  @override
+  String get familyInactive =>
+      'У владельца семьи сейчас нет Premium — общий доступ приостановлен, каждый видит свою копию.';
+
+  @override
+  String get familyEndConfirm =>
+      'Все участники отключатся от общего списка и запасов (у каждого останется своя копия). Продолжить?';
+
+  @override
+  String get familyEnd => 'Завершить семью';
+
+  @override
+  String get familyLeave => 'Выйти из семьи';
+
+  @override
+  String get familyRemove => 'Убрать из семьи';
+
+  @override
+  String get familyOwner => 'владелец';
+
+  @override
+  String get familyLinkCopied => 'Ссылка скопирована';
+
+  @override
+  String get familyInviteText =>
+      'Присоединяйтесь к моей семье в Dobry Koszyk — общий список покупок и запасы:';
+
+  @override
+  String get familyInvite => 'Пригласить в семью';
+
+  @override
+  String get familyCreate => 'Создать семью и пригласить близких';
+
+  @override
+  String familyHelp(String n) {
+    return 'Общий список покупок и запасы: изменения видны всем в течение полуминуты. До $n человек.';
+  }
+
+  @override
+  String get familyTitle => 'Семья';
+
+  @override
+  String get tipsHelp =>
+      'Добровольно, любой суммой. Ничего не открывает — помогает держать сервер. Спасибо! ❤️';
+
+  @override
+  String get tipsTitle => 'Поддержать проект';
+
+  @override
+  String get receiptsAreFree => 'Распознавание чеков бесплатное.';
+
+  @override
+  String get premiumViaFamily => 'У вас Premium через семью';
 
   @override
   String get receiptFromBot => 'Чек, отправленный боту';

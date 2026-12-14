@@ -65,7 +65,7 @@ class TelegramServer {
               as Map)
           .cast<String, dynamic>();
 
-  /// Receipt photo -> text (server OCR). Throws [ReceiptQuotaException] when no scans are left.
+  /// Receipt photo -> text (server OCR, free). Throws [ReceiptLimitException] at the daily anti-abuse limit.
   Future<String> ocr(Uint8List image) async {
     try {
       final r = await dio.post<Object?>(
@@ -78,13 +78,26 @@ class TelegramServer {
       );
       return ((r.data as Map)['text'] as String?) ?? '';
     } on DioException catch (e) {
-      if (e.response?.statusCode == 402) throw const ReceiptQuotaException();
+      if (e.response?.statusCode == 429) throw const ReceiptLimitException();
       rethrow;
     }
   }
 
   Future<String> receiptText(int id) async =>
       ((await dio.get<Object?>('/tg/receipts/$id', options: _auth())).data as Map)['text'] as String;
+
+  Future<Map<String, dynamic>?> _family(Future<Response<Object?>> call) async =>
+      ((await call).data as Map)['family'] as Map<String, dynamic>?;
+
+  /// Premium family: null when the user is in none.
+  Future<Map<String, dynamic>?> family() => _family(dio.get<Object?>('/tg/family', options: _auth()));
+  Future<Map<String, dynamic>?> createFamily() => _family(dio.post<Object?>('/tg/family', options: _auth()));
+  Future<Map<String, dynamic>?> joinFamily(String code) =>
+      _family(dio.post<Object?>('/tg/family/join', data: {'code': code}, options: _auth()));
+
+  /// Own id: leave (the owner ends the family); another id: the owner removes that member.
+  Future<Map<String, dynamic>?> removeFromFamily(int memberId) =>
+      _family(dio.delete<Object?>('/tg/family/members/$memberId', options: _auth()));
 
   Future<String> invoiceLink(String product) async =>
       ((await dio.post<Object?>('/tg/invoice', data: {'product': product}, options: _auth())).data as Map)['link']

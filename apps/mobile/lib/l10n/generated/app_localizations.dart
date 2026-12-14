@@ -2509,7 +2509,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Premium i powiadomienia'**
+  /// **'Premium Rodzina'**
   String get premiumTitle;
 
   /// No description provided for @premiumActive.
@@ -2527,38 +2527,14 @@ abstract class AppLocalizations {
   /// No description provided for @premiumBenefits.
   ///
   /// In pl, this message translates to:
-  /// **'Premium: paragony bez limitu i powiadomienia o promocjach na produkty z Twojej listy zakupów. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.'**
+  /// **'Rozpoznawanie paragonów, menu, spiżarnia i lista zakupów są zawsze za darmo. Premium Rodzina dodaje: wspólną listę zakupów i spiżarnię dla całej rodziny, raport wydatków i powiadomienia o promocjach z Twojej listy. Odnawia się co 30 dni; anulujesz w ustawieniach Telegrama.'**
   String get premiumBenefits;
 
   /// No description provided for @premiumBuy.
   ///
   /// In pl, this message translates to:
-  /// **'Premium — {stars} ⭐ / 30 dni'**
+  /// **'Premium Rodzina — {stars} ⭐ / 30 dni'**
   String premiumBuy(String stars);
-
-  /// No description provided for @packBuy.
-  ///
-  /// In pl, this message translates to:
-  /// **'{n} paragonów — {stars} ⭐'**
-  String packBuy(String n, String stars);
-
-  /// No description provided for @receiptsLeft.
-  ///
-  /// In pl, this message translates to:
-  /// **'Rozpoznania paragonów w tym miesiącu: zostało {n}'**
-  String receiptsLeft(String n);
-
-  /// No description provided for @receiptsUnlimited.
-  ///
-  /// In pl, this message translates to:
-  /// **'Rozpoznania paragonów: bez limitu'**
-  String get receiptsUnlimited;
-
-  /// No description provided for @receiptsFree.
-  ///
-  /// In pl, this message translates to:
-  /// **'Za darmo: {n} paragonów miesięcznie. Pakiet nie wygasa.'**
-  String receiptsFree(String n);
 
   /// No description provided for @remindersSwitch.
   ///
@@ -2593,14 +2569,170 @@ abstract class AppLocalizations {
   /// No description provided for @receiptQuotaTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Limit paragonów'**
+  /// **'Dzienny limit paragonów'**
   String get receiptQuotaTitle;
 
   /// No description provided for @receiptQuotaBody.
   ///
   /// In pl, this message translates to:
-  /// **'Darmowe rozpoznania paragonów w tym miesiącu się skończyły. Weź Premium lub pakiet paragonów — albo wklej tekst ręcznie.'**
+  /// **'Dziś rozpoznano już bardzo dużo paragonów — ten limit chroni serwer przed nadużyciami. Spróbuj jutro albo wklej tekst ręcznie.'**
   String get receiptQuotaBody;
+
+  /// No description provided for @spendingPremium.
+  ///
+  /// In pl, this message translates to:
+  /// **'Raport wydatków jest w Premium Rodzina. Paragony zapisują się i tak — raport pokaże też wcześniejsze.'**
+  String get spendingPremium;
+
+  /// No description provided for @spendingDeleteConfirm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć ten paragon z wydatków? Zapisane ceny zostaną.'**
+  String get spendingDeleteConfirm;
+
+  /// No description provided for @spendingReceipts.
+  ///
+  /// In pl, this message translates to:
+  /// **'Paragony'**
+  String get spendingReceipts;
+
+  /// No description provided for @spendingProducts.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najwięcej wydane na'**
+  String get spendingProducts;
+
+  /// No description provided for @spendingStores.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sklepy'**
+  String get spendingStores;
+
+  /// No description provided for @spendingSummary.
+  ///
+  /// In pl, this message translates to:
+  /// **'{total} · paragonów: {n}'**
+  String spendingSummary(String total, String n);
+
+  /// No description provided for @spendingEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tu pojawią się wydatki z zapisanych paragonów: miesiące, sklepy i produkty.'**
+  String get spendingEmpty;
+
+  /// No description provided for @spendingTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wydatki'**
+  String get spendingTitle;
+
+  /// No description provided for @familyJoinHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Masz zaproszenie? Otwórz link od bliskiej osoby — bot doda Cię do rodziny.'**
+  String get familyJoinHint;
+
+  /// No description provided for @familyMemberOf.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jesteś w rodzinie: {name}'**
+  String familyMemberOf(String name);
+
+  /// No description provided for @familyInactive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Właściciel rodziny nie ma teraz Premium — wspólna lista jest wstrzymana, każdy widzi swoją kopię.'**
+  String get familyInactive;
+
+  /// No description provided for @familyEndConfirm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszyscy członkowie odłączą się od wspólnej listy i spiżarni (każdy zachowa swoją kopię). Kontynuować?'**
+  String get familyEndConfirm;
+
+  /// No description provided for @familyEnd.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończ rodzinę'**
+  String get familyEnd;
+
+  /// No description provided for @familyLeave.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opuść rodzinę'**
+  String get familyLeave;
+
+  /// No description provided for @familyRemove.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń z rodziny'**
+  String get familyRemove;
+
+  /// No description provided for @familyOwner.
+  ///
+  /// In pl, this message translates to:
+  /// **'właściciel'**
+  String get familyOwner;
+
+  /// No description provided for @familyLinkCopied.
+  ///
+  /// In pl, this message translates to:
+  /// **'Link skopiowany'**
+  String get familyLinkCopied;
+
+  /// No description provided for @familyInviteText.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dołącz do mojej rodziny w Dobrym Koszyku — wspólna lista zakupów i spiżarnia:'**
+  String get familyInviteText;
+
+  /// No description provided for @familyInvite.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproś do rodziny'**
+  String get familyInvite;
+
+  /// No description provided for @familyCreate.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz rodzinę i zaproś bliskich'**
+  String get familyCreate;
+
+  /// No description provided for @familyHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wspólna lista zakupów i spiżarnia: zmiany widzą wszyscy w ciągu pół minuty. Do {n} osób.'**
+  String familyHelp(String n);
+
+  /// No description provided for @familyTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rodzina'**
+  String get familyTitle;
+
+  /// No description provided for @tipsHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dobrowolnie, dowolną kwotą. Niczego nie odblokowuje — pomaga utrzymać serwer. Dziękujemy! ❤️'**
+  String get tipsHelp;
+
+  /// No description provided for @tipsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wesprzyj projekt'**
+  String get tipsTitle;
+
+  /// No description provided for @receiptsAreFree.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozpoznawanie paragonów jest bezpłatne.'**
+  String get receiptsAreFree;
+
+  /// No description provided for @premiumViaFamily.
+  ///
+  /// In pl, this message translates to:
+  /// **'Masz Premium w rodzinie'**
+  String get premiumViaFamily;
 
   /// No description provided for @receiptFromBot.
   ///

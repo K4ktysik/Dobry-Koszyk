@@ -22,6 +22,8 @@ _TEXT = {
             "przechowujemy także po usunięciu konta — jest potrzebny do zwrotów i rozliczeń "
             "(art. 6 ust. 1 lit. c i f RODO).",
             "Ceny, które dobrowolnie udostępniasz innym, są anonimowe i nie są powiązane z Twoim kontem.",
+            "Rodzina (Premium): lista zakupów i spiżarnia są widoczne dla członków rodziny, do której dołączysz; "
+            "widzą też Twoje imię z Telegrama. Możesz w każdej chwili opuścić rodzinę.",
             "Możesz w każdej chwili pobrać lub usunąć swoje dane: Profil → „Usuń moje dane z serwera” albo "
             "komenda /delete w bocie. "
             "Usunięcie jest natychmiastowe; kopie zapasowe serwera nadpisują się w ciągu 14 dni.",
@@ -42,6 +44,8 @@ _TEXT = {
             "удаляется вместе с аккаунтом. Запись о платеже (id, товар, количество звёзд, дата) хранится и после "
             "удаления аккаунта — она нужна для возвратов и учёта (ст. 6 п. 1 c и f).",
             "Цены, которыми вы добровольно делитесь, анонимны и не связаны с вашим аккаунтом.",
+            "Семья (Premium): список покупок и запасы видны участникам семьи, в которую вы вступили; они видят и ваше "
+            "имя из Telegram. Выйти из семьи можно в любой момент.",
             "Вы можете в любой момент скачать или удалить свои данные: Профиль → «Удалить мои данные с сервера» или "
             "команда /delete в боте. Удаление сразу; резервные копии сервера перезаписываются в течение 14 дней.",
             "Вы вправе подать жалобу в UODO (польский орган по защите данных).",
@@ -60,6 +64,8 @@ _TEXT = {
             "deleted with your account. Payment records (id, product, number of Stars, date) are kept after account "
             "deletion for refunds and bookkeeping (Art. 6(1)(c) and (f)).",
             "Prices you choose to share with others are anonymous and not linked to your account.",
+            "Family (Premium): the shopping list and pantry are visible to members of a family you join; they also see "
+            "your Telegram first name. You can leave the family at any time.",
             "You can download or delete your data at any time: Profile → “Delete my data from the server” or the "
             "/delete command in the bot. Deletion is immediate; server backups are overwritten within 14 days.",
             "You may lodge a complaint with the Polish supervisory authority (UODO).",
@@ -74,9 +80,12 @@ _TERMS = {
         [
             "Usługodawca: {controller}. Usługa: aplikacja Dobry Koszyk w Telegramie (planowanie posiłków, spiżarnia, "
             "lista zakupów, rozpoznawanie paragonów).",
-            "Aplikacja jest bezpłatna. Płatne (Telegram Stars): Premium na 30 dni (paragony bez limitu, powiadomienia "
-            "o promocjach z Twojej listy) — odnawia się co 30 dni, możesz je anulować w ustawieniach Telegrama; "
-            "pakiet rozpoznań paragonów (nie wygasa).",
+            "Aplikacja jest bezpłatna, także rozpoznawanie paragonów (z dziennym limitem chroniącym przed "
+            "nadużyciami). "
+            "Płatne (Telegram Stars): Premium Rodzina na 30 dni (wspólna lista zakupów i spiżarnia dla rodziny, raport "
+            "wydatków, powiadomienia o promocjach z Twojej listy; członkowie rodziny korzystają z Premium właściciela) "
+            "— odnawia się co 30 dni, możesz je anulować w ustawieniach Telegrama. Dobrowolne wsparcie projektu "
+            "gwiazdkami niczego nie odblokowuje.",
             "Ceny i promocje pochodzą od użytkowników, ze sklepów i z danych przykładowych (oznaczonych DEMO). "
             "Mogą się różnić od cen w sklepie — sprawdzaj przy kasie.",
             "Rozpoznawanie paragonów może się mylić — przed zapisaniem sprawdzasz każdą linię.",
@@ -91,9 +100,11 @@ _TERMS = {
         [
             "Исполнитель: {controller}. Услуга: приложение Dobry Koszyk в Telegram (меню, запасы, список покупок, "
             "распознавание чеков).",
-            "Приложение бесплатно. Платно (Telegram Stars): Premium на 30 дней (чеки без лимита, уведомления об "
-            "акциях из вашего списка) — продлевается каждые 30 дней, отменить можно в настройках Telegram; пакет "
-            "распознаваний чеков (не сгорает).",
+            "Приложение бесплатно, включая распознавание чеков (с дневным лимитом от злоупотреблений). Платно "
+            "(Telegram Stars): Premium Семья на 30 дней (общий список покупок и запасы для семьи, отчёт о тратах, "
+            "уведомления об акциях из вашего списка; члены семьи пользуются Premium владельца) — продлевается каждые "
+            "30 дней, отменить можно в настройках Telegram. Добровольная поддержка проекта звёздами ничего не "
+            "открывает.",
             "Цены и акции — от пользователей, магазинов и примерные данные (помечены ДЕМО). Они могут отличаться от "
             "цен в магазине — проверяйте на кассе.",
             "Распознавание чеков может ошибаться — перед сохранением вы проверяете каждую строку.",
@@ -108,9 +119,10 @@ _TERMS = {
         [
             "Provider: {controller}. Service: the Dobry Koszyk app in Telegram (meal plans, pantry, shopping list, "
             "receipt reading).",
-            "The app is free. Paid (Telegram Stars): Premium for 30 days (unlimited receipts, deal alerts for your "
-            "list) — renews every 30 days, cancel any time in Telegram settings; a pack of receipt scans (never "
-            "expires).",
+            "The app is free, including receipt reading (with a daily anti-abuse limit). Paid (Telegram Stars): "
+            "Premium Family for 30 days (shared shopping list and pantry for your family, spending report, deal alerts "
+            "for your list; family members use the owner's Premium) — renews every 30 days, cancel any time in "
+            "Telegram settings. Voluntary tips in Stars unlock nothing.",
             "Prices and deals come from users, shops and sample data (marked DEMO). They may differ from the shelf "
             "price — check at the till.",
             "Receipt reading can make mistakes — you review every line before saving.",

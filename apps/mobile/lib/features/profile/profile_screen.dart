@@ -193,6 +193,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/premium'),
                 ),
+              ListTile(
+                key: const Key('open-spending'),
+                leading: const Icon(Icons.bar_chart),
+                title: Text(t.spendingTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/spending'),
+              ),
               const GoogleSyncSection(),
               section(t.dataSources),
               Padding(

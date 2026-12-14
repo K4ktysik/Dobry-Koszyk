@@ -113,6 +113,7 @@ class LocalStore {
     'my_products',
     'custom_stores',
     'counters',
+    'purchases',
   ];
 
   /// Full local data export (RODO: the data never leaves the device unless the user exports it).

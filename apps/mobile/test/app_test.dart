@@ -6,6 +6,7 @@ import 'package:dobry_koszyk/data/local_store.dart';
 import 'package:dobry_koszyk/data/providers.dart';
 import 'package:dobry_koszyk/design/badges.dart';
 import 'package:dobry_koszyk/design/cards.dart';
+import 'package:dobry_koszyk/engine/receipt.dart' show parseReceipt;
 import 'package:dobry_koszyk/features/recipe/recipe_screen.dart';
 import 'package:dobry_koszyk/l10n/generated/app_localizations.dart';
 import 'package:dobry_koszyk/router.dart';
@@ -242,6 +243,17 @@ void main() {
     expect(queued.first.keys, isNot(contains('device_id'))); // the install id travels once per batch, not per item
     expect(queued.map((q) => q['ingredient_code']), containsAll(['milk', 'banana', 'butter', 'eggs']));
     expect(queued.firstWhere((q) => q['ingredient_code'] == 'butter')['discounted'], isTrue);
+
+    // The whole receipt is also recorded as a purchase → spending report (free outside Telegram).
+    final purchase = container.read(purchasesProvider).single;
+    expect((purchase['date'], purchase['store_code']), ('2026-11-28', 'biedronka'));
+    expect(purchase['total_grosze'], parseReceipt(receiptSample).totalGrosze);
+    container.read(routerProvider).push('/spending');
+    await settle(tester);
+    expect(find.text('Spending'), findsWidgets);
+    expect(find.byKey(const Key('month-total')), findsOneWidget);
+    expect(find.text('November 2026'), findsOneWidget);
+    expect(find.text('Biedronka'), findsWidgets);
   });
 
   testWidgets('adding a product with its price: store, discount, loyalty card; no sharing without consent', (

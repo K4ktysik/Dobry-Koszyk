@@ -45,3 +45,6 @@
 | K-41 | Deal alerts need real promotions in the server database; without them Premium gives only unlimited receipts | Premium value depends on data | import promotions (store integrations) |
 | K-42 | Stars → money: Telegram's withdrawal rules/delays apply; refunds only by the owner via `/refund` | — | — |
 | K-43 | Daily messages are checked every 10 min in one process; no retry queue if Telegram is down at that moment | A reminder can be skipped that day | — |
+| K-44 | Family list/pantry are whole documents ("newer wins"): two people editing within the same ~30 s keep the later change | Rare lost tick/item in a family | per-item merge of shopping/pantry |
+| K-45 | Spending report includes only receipts saved from version 0.14 on; the Premium check for it is in the app (data is the user's own anyway) | Earlier receipts are not in the report | — |
+| K-46 | Invite link needs the bot's username (getMe); if Telegram is unreachable the app copies `fam_<code>` instead, to send as `/start fam_<code>` | Rare | — |
